@@ -384,16 +384,24 @@
         <div id="pyq-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- TAB 5: SAVED TOPICS -->
+      <!-- TAB 5: SAVED REVISION HUB (Topics + Subtopics + Statements) -->
       <section id="tab-saved" class="hidden space-y-4">
-        <div class="rounded-2xl bg-[#161920] border border-[#252932] p-5 space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f5b82e] text-[#111318]">Saved</span>
-            <span class="text-xs text-[#9ca3af]" id="saved-subtitle">Bookmarked topics for quick revision</span>
+        <div class="rounded-2xl bg-[#161920] border border-[#252932] p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f5b82e] text-[#111318]">Saved Revision</span>
+              <span class="text-xs sm:text-sm text-[#9ca3af]" id="saved-subtitle">Starred topics, subtopics &amp; statements</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs" id="saved-filter-pills">
+              <button type="button" data-saved-filter="all" class="saved-f-btn nav-pill-active px-3 py-1 rounded-full border border-[#2b303a] transition cursor-pointer">All (<span id="sf-all">0</span>)</button>
+              <button type="button" data-saved-filter="topics" class="saved-f-btn px-3 py-1 rounded-full border border-[#2b303a] text-[#9ca3af] hover:text-white transition cursor-pointer">Topics (<span id="sf-topics">0</span>)</button>
+              <button type="button" data-saved-filter="subtopics" class="saved-f-btn px-3 py-1 rounded-full border border-[#2b303a] text-[#9ca3af] hover:text-white transition cursor-pointer">Subtopics (<span id="sf-subs">0</span>)</button>
+              <button type="button" data-saved-filter="statements" class="saved-f-btn px-3 py-1 rounded-full border border-[#2b303a] text-[#9ca3af] hover:text-white transition cursor-pointer">Statements (<span id="sf-bullets">0</span>)</button>
+            </div>
           </div>
           <div class="amber-line"></div>
         </div>
-        <div id="saved-container" class="space-y-4"></div>
+        <div id="saved-container" class="space-y-5"></div>
       </section>
     </main>
   </div>
@@ -420,6 +428,9 @@
       pyqSprintMode: false,
       mastered: {},
       bookmarked: {},
+      savedSubtopics: {},
+      savedBullets: {},
+      savedFilter: 'all',
       subtopicDone: {},
       subtopicCollapsed: {},
       hiddenSubtopics: {},
@@ -436,6 +447,8 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       if (saved.mastered) state.mastered = saved.mastered;
       if (saved.bookmarked) state.bookmarked = saved.bookmarked;
+      if (saved.savedSubtopics) state.savedSubtopics = saved.savedSubtopics;
+      if (saved.savedBullets) state.savedBullets = saved.savedBullets;
       if (saved.subtopicDone) state.subtopicDone = saved.subtopicDone;
       if (saved.subtopicCollapsed) state.subtopicCollapsed = saved.subtopicCollapsed;
       if (saved.hiddenSubtopics) state.hiddenSubtopics = saved.hiddenSubtopics;
@@ -450,6 +463,10 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           mastered: state.mastered,
           bookmarked: state.bookmarked,
+        savedSubtopics: state.savedSubtopics,
+        savedBullets: state.savedBullets,
+          savedSubtopics: state.savedSubtopics,
+          savedBullets: state.savedBullets,
           subtopicDone: state.subtopicDone,
           subtopicCollapsed: state.subtopicCollapsed,
           hiddenSubtopics: state.hiddenSubtopics,
@@ -733,7 +750,10 @@
         });
       });
       const mCount = ALL_TOPICS.filter(t => state.mastered[t.id]).length;
-      const sCount = ALL_TOPICS.filter(t => state.bookmarked[t.id]).length;
+      const sTopicCount = ALL_TOPICS.filter(t => state.bookmarked[t.id]).length;
+      const sSubCount = Object.values(state.savedSubtopics).filter(Boolean).length;
+      const sBulletCount = Object.values(state.savedBullets).filter(Boolean).length;
+      const sCount = sTopicCount + sSubCount + sBulletCount;
       const pct = totalSubs > 0 ? Math.round((doneSubs / totalSubs) * 100) : Math.round((mCount / ALL_TOPICS.length) * 100);
       const isComplete = pct === 100;
       const accent = isComplete ? '#22c55e' : '#f5b82e';
@@ -877,7 +897,10 @@
             itemsHtml += `<li class="flex items-start gap-2.5 text-[16px] sm:text-[17px] leading-relaxed text-[#e9ecf2] group">
               <span class="font-bold text-[#f5b82e] font-mono text-sm mt-0.5 w-6 shrink-0">${bulletNum}.</span>
               <span class="min-w-0 flex-1">${bodyHtml}</span>
-              <button type="button" class="eye-btn mt-0.5 no-print ${isMasked ? 'active' : ''}" data-toggle-bullet="${bKey}" title="${isMasked ? 'Show key data' : 'Hide key data of this sentence'}" aria-label="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
+              <div class="flex items-center gap-1 mt-0.5 shrink-0 no-print">
+                <button type="button" class="eye-btn ${state.savedBullets[bKey] ? 'active' : ''}" data-star-bullet="${bKey}" title="${state.savedBullets[bKey] ? 'Remove from Saved' : 'Star statement for revision'}" aria-label="Star statement">${state.savedBullets[bKey] ? '★' : '☆'}</button>
+                <button type="button" class="eye-btn ${isMasked ? 'active' : ''}" data-toggle-bullet="${bKey}" title="${isMasked ? 'Show key data' : 'Hide key data of this sentence'}" aria-label="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
+              </div>
             </li>`;
             bulletNum++;
           } else if (it.type === 'alert') {
@@ -885,7 +908,10 @@
             const alertTxt = (isMasked ? formatMaskedText(it.text, q) : highlight(it.text, q)).replace(/^Do not confuse:/i, '<strong class="font-bold text-[#f87171]">Do not confuse:</strong>');
             itemsHtml += `<div class="rounded-xl border-l-4 border-[#ef4444] bg-[#ef4444]/10 px-4 py-3 text-[15px] sm:text-[16px] leading-relaxed text-[#fee2e2] flex items-start gap-2.5">
               <div class="flex-1 min-w-0">${alertTxt}</div>
-              <button type="button" class="eye-btn no-print ${isMasked ? 'active' : ''}" data-toggle-bullet="${bKey}" title="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
+              <div class="flex items-center gap-1 shrink-0 no-print">
+                <button type="button" class="eye-btn ${state.savedBullets[bKey] ? 'active' : ''}" data-star-bullet="${bKey}" title="${state.savedBullets[bKey] ? 'Remove from Saved' : 'Star alert for revision'}" aria-label="Star alert">${state.savedBullets[bKey] ? '★' : '☆'}</button>
+                <button type="button" class="eye-btn ${isMasked ? 'active' : ''}" data-toggle-bullet="${bKey}" title="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
+              </div>
             </div>`;
           } else if (it.type === 'table') {
             closeList();
@@ -911,6 +937,7 @@
               <span class="text-[11px] font-mono text-[#6b7280] shrink-0">(${sec.items.length})</span>
             </label>
             <div class="flex items-center gap-1.5 shrink-0 no-print">
+              <button type="button" class="eye-btn ${state.savedSubtopics[subKey] ? 'active' : ''}" data-star-sub="${subKey}" title="${state.savedSubtopics[subKey] ? 'Remove subtopic from Saved' : 'Star subtopic for revision'}" aria-label="Star subtopic">${state.savedSubtopics[subKey] ? '★' : '☆'}</button>
               <button type="button" class="eye-btn ${subHidden ? 'active' : ''}" data-sub-hide="${subKey}" title="${subHidden ? 'Show key data in this subtopic' : 'Hide key data in this subtopic'}" aria-label="Toggle hide subtopic key data">${subHidden ? ICON_EYE_OFF : ICON_EYE}</button>
               <button type="button" class="eye-btn" data-sub-collapse="${subKey}" title="${subCollapsed ? 'Expand subtopic' : 'Collapse subtopic'}" aria-label="Collapse subtopic">${ICON_CHEVRON(subCollapsed)}</button>
             </div>
@@ -1069,6 +1096,28 @@
           const key = btn.dataset.subCollapse;
           state.subtopicCollapsed[key] = !state.subtopicCollapsed[key];
           persist();
+          if (state.activeTab === 'notes') renderNotesTab();
+          if (state.activeTab === 'saved') renderSavedTab();
+        });
+      });
+      root.querySelectorAll('[data-star-sub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.starSub;
+          state.savedSubtopics[key] = !state.savedSubtopics[key];
+          if (!state.savedSubtopics[key]) delete state.savedSubtopics[key];
+          persist();
+          updateProgressUI();
+          if (state.activeTab === 'notes') renderNotesTab();
+          if (state.activeTab === 'saved') renderSavedTab();
+        });
+      });
+      root.querySelectorAll('[data-star-bullet]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.starBullet;
+          state.savedBullets[key] = !state.savedBullets[key];
+          if (!state.savedBullets[key]) delete state.savedBullets[key];
+          persist();
+          updateProgressUI();
           if (state.activeTab === 'notes') renderNotesTab();
           if (state.activeTab === 'saved') renderSavedTab();
         });
@@ -1375,15 +1424,185 @@
     }
 
     function renderSavedTab() {
-      const savedTopics = ALL_TOPICS.filter(t => state.bookmarked[t.id]);
-      document.getElementById('saved-subtitle').textContent = `${savedTopics.length} bookmarked topic${savedTopics.length === 1 ? '' : 's'}`;
+      const q = state.search.trim();
+      const ql = q.toLowerCase();
+      const topicMap = new Map(ALL_TOPICS.map(t => [t.id, t]));
+
+      const savedTopics = ALL_TOPICS.filter(t => state.bookmarked[t.id] && (!ql || t.title.toLowerCase().includes(ql) || t.category.toLowerCase().includes(ql)));
+
+      const savedSubEntries = [];
+      Object.keys(state.savedSubtopics).forEach(subKey => {
+        if (!state.savedSubtopics[subKey]) return;
+        const [tidStr, sIdxStr] = subKey.split('::');
+        const t = topicMap.get(Number(tidStr));
+        const sIdx = Number(sIdxStr);
+        if (!t || !t.sections[sIdx]) return;
+        const sec = t.sections[sIdx];
+        if (ql && !sec.heading.toLowerCase().includes(ql) && !t.title.toLowerCase().includes(ql) && !sec.items.some(it => (it.text || '').toLowerCase().includes(ql))) return;
+        savedSubEntries.push({ subKey, topic: t, sIdx, sec });
+      });
+
+      const savedBulletEntries = [];
+      Object.keys(state.savedBullets).forEach(bKey => {
+        if (!state.savedBullets[bKey]) return;
+        const [tidStr, sIdxStr, iIdxStr] = bKey.split('::');
+        const t = topicMap.get(Number(tidStr));
+        const sIdx = Number(sIdxStr);
+        const iIdx = Number(iIdxStr);
+        if (!t || !t.sections[sIdx] || !t.sections[sIdx].items[iIdx]) return;
+        const sec = t.sections[sIdx];
+        const it = sec.items[iIdx];
+        if (ql && !(it.text || '').toLowerCase().includes(ql) && !sec.heading.toLowerCase().includes(ql) && !t.title.toLowerCase().includes(ql)) return;
+        savedBulletEntries.push({ bKey, topic: t, sIdx, sec, it });
+      });
+
+      const totalSaved = savedTopics.length + savedSubEntries.length + savedBulletEntries.length;
+      document.getElementById('sf-all').textContent = totalSaved;
+      document.getElementById('sf-topics').textContent = savedTopics.length;
+      document.getElementById('sf-subs').textContent = savedSubEntries.length;
+      document.getElementById('sf-bullets').textContent = savedBulletEntries.length;
+      document.getElementById('saved-subtitle').textContent = `${savedTopics.length} topic${savedTopics.length === 1 ? '' : 's'} · ${savedSubEntries.length} subtopic${savedSubEntries.length === 1 ? '' : 's'} · ${savedBulletEntries.length} statement${savedBulletEntries.length === 1 ? '' : 's'}`;
+
+      document.querySelectorAll('.saved-f-btn').forEach(b => {
+        const active = b.dataset.savedFilter === state.savedFilter;
+        b.classList.toggle('nav-pill-active', active);
+        b.classList.toggle('text-[#9ca3af]', !active);
+      });
+
       const container = document.getElementById('saved-container');
-      if (!savedTopics.length) {
-        container.innerHTML = `<div class="rounded-2xl bg-[#161920] border border-[#252932] p-10 text-center text-sm text-[#9ca3af]">No saved topics yet. Click the <span class="text-[#f5b82e]">☆</span> icon on any topic card to bookmark it here.</div>`;
+      if (!totalSaved) {
+        container.innerHTML = `<div class="rounded-2xl bg-[#161920] border border-[#252932] p-10 text-center text-base text-[#9ca3af] leading-relaxed">
+          No saved items yet.<br/>Click the <span class="text-[#f5b82e] font-bold">☆</span> star icon on any <strong class="text-white">topic</strong>, <strong class="text-white">subtopic</strong>, or <strong class="text-white">statement</strong> in Notes to collect it here for quick revision.
+        </div>`;
         return;
       }
-      container.innerHTML = savedTopics.map(t => renderTopicCard(t, state.search.trim(), false)).join('');
+
+      let html = '';
+
+      // 1. Saved Statements
+      if ((state.savedFilter === 'all' || state.savedFilter === 'statements') && savedBulletEntries.length) {
+        html += `<div class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-1.5 h-5 rounded-full bg-[#f5b82e]"></span>
+            <h3 class="text-base font-extrabold uppercase tracking-wider text-white">Starred Statements (${savedBulletEntries.length})</h3>
+          </div>
+          <div class="grid grid-cols-1 gap-3">
+            ${savedBulletEntries.map(e => {
+              const isMasked = state.hideAllData || !!state.hiddenBullets[e.bKey];
+              const isAlert = e.it.type === 'alert';
+              const body = isMasked ? formatMaskedText(e.it.text, q) : (isAlert ? highlight(e.it.text, q).replace(/^Do not confuse:/i, '<strong class="font-bold text-[#f87171]">Do not confuse:</strong>') : formatRichText(e.it.text, q));
+              return `<div class="rounded-2xl bg-[#161920] border border-[#252932] ${isAlert ? 'border-l-4 border-l-[#ef4444]' : ''} p-4 sm:p-5 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex flex-wrap items-center gap-2 min-w-0">
+                    <span class="px-2 py-0.5 rounded-full font-bold bg-[#f5b82e] text-[#111318]">${esc(e.topic.category)}</span>
+                    <button type="button" data-saved-jump="${e.topic.id}" class="text-[#60a5fa] hover:underline font-semibold truncate">Topic ${e.topic.id} · ${esc(e.sec.heading)} →</button>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0 no-print">
+                    <button type="button" class="eye-btn active" data-star-bullet="${e.bKey}" title="Remove from Saved">★</button>
+                    <button type="button" class="eye-btn ${isMasked ? 'active' : ''}" data-toggle-bullet="${e.bKey}" title="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
+                  </div>
+                </div>
+                <p class="text-[16px] sm:text-[17px] leading-relaxed ${isAlert ? 'text-[#fee2e2]' : 'text-[#e9ecf2]'}">${body}</p>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+
+      // 2. Saved Subtopics
+      if ((state.savedFilter === 'all' || state.savedFilter === 'subtopics') && savedSubEntries.length) {
+        html += `<div class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-1.5 h-5 rounded-full bg-[#60a5fa]"></span>
+            <h3 class="text-base font-extrabold uppercase tracking-wider text-white">Starred Subtopics (${savedSubEntries.length})</h3>
+          </div>
+          ${savedSubEntries.map(e => {
+            const subHidden = !!state.hiddenSubtopics[e.subKey] || state.hideAllData;
+            const itemsHtml = e.sec.items.map((it, iIdx) => {
+              const bKey = `${e.topic.id}::${e.sIdx}::${iIdx}`;
+              const isMasked = subHidden || !!state.hiddenBullets[bKey];
+              if (it.type === 'bullet') {
+                return `<li class="flex items-start gap-2.5 text-[16px] sm:text-[17px] leading-relaxed text-[#e9ecf2]">
+                  <span class="font-bold text-[#f5b82e] font-mono text-sm mt-0.5 w-6 shrink-0">${iIdx + 1}.</span>
+                  <span class="min-w-0 flex-1">${isMasked ? formatMaskedText(it.text, q) : formatRichText(it.text, q)}</span>
+                  <div class="flex items-center gap-1 mt-0.5 shrink-0 no-print">
+                    <button type="button" class="eye-btn ${state.savedBullets[bKey] ? 'active' : ''}" data-star-bullet="${bKey}" title="${state.savedBullets[bKey] ? 'Remove statement from Saved' : 'Star statement'}">${state.savedBullets[bKey] ? '★' : '☆'}</button>
+                    <button type="button" class="eye-btn ${isMasked ? 'active' : ''}" data-toggle-bullet="${bKey}" title="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
+                  </div>
+                </li>`;
+              } else if (it.type === 'alert') {
+                const alertTxt = (isMasked ? formatMaskedText(it.text, q) : highlight(it.text, q)).replace(/^Do not confuse:/i, '<strong class="font-bold text-[#f87171]">Do not confuse:</strong>');
+                return `<div class="rounded-xl border-l-4 border-[#ef4444] bg-[#ef4444]/10 px-4 py-3 text-[15px] sm:text-[16px] leading-relaxed text-[#fee2e2] flex items-start gap-2.5">
+                  <div class="flex-1 min-w-0">${alertTxt}</div>
+                  <button type="button" class="eye-btn active shrink-0 no-print" data-star-bullet="${bKey}" title="Star alert">${state.savedBullets[bKey] ? '★' : '☆'}</button>
+                </div>`;
+              } else if (it.type === 'table') {
+                return `<div class="overflow-x-auto scroll-thin rounded-xl border border-[#282d38] bg-[#101218]">
+                  <table class="w-full text-sm sm:text-[15px] text-left border-collapse">
+                    <thead class="bg-[#0b0d11] border-b border-[#282d38]">
+                      <tr>${it.headers.map(h => `<th class="py-2.5 px-3 font-bold text-[#f5b82e] whitespace-nowrap">${highlight(h, q)}</th>`).join('')}</tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#1f232d]">
+                      ${it.rows.map(r => `<tr class="hover:bg-[#171b23] transition">${r.map((cell, ci) => `<td class="py-2.5 px-3 align-top ${ci === 0 ? 'font-semibold text-white' : 'text-[#d8dde6]'}">${(isMasked && ci > 0) ? formatMaskedText(cell, q) : formatRichText(cell, q)}</td>`).join('')}</tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>`;
+              }
+              return '';
+            }).join('');
+
+            return `<div class="rounded-2xl bg-[#161920] border border-[#252932] p-4 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#252932]">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f5b82e] text-[#111318]">${esc(e.topic.category)}</span>
+                  <h4 class="text-sm sm:text-[15px] font-bold uppercase tracking-wider text-[#60a5fa]">${highlight(e.sec.heading, q)}</h4>
+                  <button type="button" data-saved-jump="${e.topic.id}" class="text-xs text-[#9ca3af] hover:text-[#f5b82e] transition">from Topic ${e.topic.id} →</button>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 no-print">
+                  <button type="button" class="eye-btn active" data-star-sub="${e.subKey}" title="Remove subtopic from Saved">★</button>
+                  <button type="button" class="eye-btn ${subHidden ? 'active' : ''}" data-sub-hide="${e.subKey}" title="${subHidden ? 'Show key data' : 'Hide key data'}">${subHidden ? ICON_EYE_OFF : ICON_EYE}</button>
+                </div>
+              </div>
+              <ol class="space-y-2.5 list-none pl-0">${itemsHtml}</ol>
+            </div>`;
+          }).join('')}
+        </div>`;
+      }
+
+      // 3. Saved Topics
+      if ((state.savedFilter === 'all' || state.savedFilter === 'topics') && savedTopics.length) {
+        html += `<div class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-1.5 h-5 rounded-full bg-[#22c55e]"></span>
+            <h3 class="text-base font-extrabold uppercase tracking-wider text-white">Starred Topics (${savedTopics.length})</h3>
+          </div>
+          ${savedTopics.map(t => renderTopicCard(t, q, false)).join('')}
+        </div>`;
+      }
+
+      if (!html) {
+        html = `<div class="rounded-2xl bg-[#161920] border border-[#252932] p-8 text-center text-sm text-[#9ca3af]">No saved items in this filter yet.</div>`;
+      }
+
+      container.innerHTML = html;
       bindCardActions(container);
+      container.querySelectorAll('[data-saved-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.savedJump);
+          state.selectedTopicId = id;
+          state.categoryFilter = 'all';
+          state.priorityFilter = 'all';
+          state.statusFilter = 'all';
+          syncSidebarDropdowns();
+          switchTab('notes');
+          if (state.viewMode === 'all') {
+            setTimeout(() => {
+              const el = document.getElementById('topic-card-' + id);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          }
+        });
+      });
     }
 
     function syncSidebarDropdowns() {
@@ -1551,7 +1770,7 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || '{}'));
-          ['mastered', 'bookmarked', 'subtopicDone', 'subtopicCollapsed', 'hiddenSubtopics', 'hiddenBullets', 'topicNotes', 'dailyLog'].forEach(k => {
+          ['mastered', 'bookmarked', 'savedSubtopics', 'savedBullets', 'subtopicDone', 'subtopicCollapsed', 'hiddenSubtopics', 'hiddenBullets', 'topicNotes', 'dailyLog'].forEach(k => {
             if (parsed[k] && typeof parsed[k] === 'object') state[k] = parsed[k];
           });
           if (typeof parsed.dailyGoal === 'number') state.dailyGoal = parsed.dailyGoal;
@@ -1563,6 +1782,14 @@
         }
       };
       reader.readAsText(file);
+    });
+
+
+    document.querySelectorAll('.saved-f-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.savedFilter = btn.dataset.savedFilter;
+        renderSavedTab();
+      });
     });
 
     // Init
