@@ -462,57 +462,115 @@
     const ICON_EYE_OFF = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
     const ICON_CHEVRON = (collapsed) => '<svg class="w-3.5 h-3.5 transition-transform duration-150 ' + (collapsed ? '-rotate-90' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
 
-    // Smartly mask the important data / key point of any sentence for active recall
+    // Smartly mask key data, places, districts, states, people & important terms for active recall
     function formatMaskedText(text, query) {
-      // Regex capturing high-yield factual data (currency, quantities, %, dates, ordinals, years)
-      const DATA_RE = /(?:Rs\.?\s?[\d,]+(?:\.\d+)?(?:\s*(?:lakh\s+crore|crore|lakh|thousand|million|billion|tonnes?))?|₹\s?[\d,]+(?:\.\d+)?(?:\s*(?:lakh\s+crore|crore|lakh|million|billion))?|\$\s?[\d,]+(?:\.\d+)?(?:\s*(?:trillion|billion|million|thousand))?|\b\d+(?:\.\d+)?%|\b\d{1,2}(?:[–-]\d{1,2})?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)(?:\s+\d{4})?|\b\d+(?:,\d+)*(?:\.\d+)?\s*(?:lakh\s+tonnes?|million\s+tonnes?|tonnes?|GW|MW|km|m|ha|crore|lakh|billion|million)\b|\b(?:19|20)\d{2}(?:[–-]\d{2,4})?\b|\b(?:\d+(?:st|nd|rd|th)|first|second|third|fourth|fifth|highest|lowest)\b)/gi;
+      const DATA_RE = /(?:Rs\.?\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s*(?:lakh\s+crore|crore|lakh|thousand|million|billion|tonnes?))?|₹\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s*(?:lakh\s+crore|crore|lakh|million|billion))?|\$\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s*(?:trillion|billion|million|thousand))?|\b\d+(?:\.\d+)?%|\b\d{1,2}(?:[–-]\d{1,2})?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)(?:\s+\d{4})?|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b|\b\d+(?:,\d+)*(?:\.\d+)?\s*(?:lakh\s+tonnes?|million\s+tonnes?|tonnes?|GW|MW|km|m|ha|crore|lakh|billion|million|seats?|beds?|years?|months?|days?)\b|\b(?:19|20)\d{2}(?:[–-]\d{2,4})?\b|\b(?:\d+(?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|highest|lowest|largest|smallest|richest|poorest|fastest-growing|longest|tallest|deepest|biggest|oldest|youngest)\b)/gi;
+
+      // Explicit Bihar districts, Indian states, UTs & key Indian/world places
+      const PLACES_RE = /\b(?:Araria|Arwal|Aurangabad|Banka|Begusarai|Bhagalpur|Bhojpur|Buxar|Darbhanga|East Champaran|West Champaran|Gaya|Gopalganj|Jamui|Jehanabad|Kaimur|Katihar|Khagaria|Kishanganj|Lakhisarai|Madhepura|Madhubani|Munger|Muzaffarpur|Nalanda|Nawada|Patna|Purnia|Rohtas|Saharsa|Samastipur|Saran|Sheikhpura|Sheohar|Sitamarhi|Siwan|Supaul|Vaishali|Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chhattisgarh|Goa|Gujarat|Haryana|Himachal Pradesh|Jharkhand|Karnataka|Kerala|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal|Delhi|New Delhi|Ladakh|Jammu|Kashmir|Puducherry|Chandigarh|Lakshadweep|Andaman|Nicobar|Dadra|Daman|Diu|Kolkata|Mumbai|Chennai|Bengaluru|Hyderabad|Ahmedabad|Pune|Jaipur|Lucknow|Kochi|Thiruvananthapuram|Visakhapatnam|Guwahati|Shillong|Bhopal|Indore|Nagpur|Surat|Varanasi|Ayodhya|Haridwar|Dehradun|Jodhpur|Udaipur|Shimla|Ranchi|Raipur|Bhubaneswar|Cuttack|Puri|Auli|Mahajan|Bakloh|Chaubattia|Missamari|Pithoragarh|Rajgir|Bodh Gaya|Kadirabad|Bettiah|Motihari|Mithila|Seemanchal|Magadh|Kosi|Mechi|Sone|Gandak|Ganga)\b/g;
+
+      const STOP_PROPER = new Set([
+        'The','A','An','In','On','At','By','For','With','From','To','Of','And','Or','As','Is','Are','Was','Were','Be','Been','It','Its','Up','Down',
+        'Per','Real','Total','Gross','Net','Still','Also','Only','Both','More','Most','Least','New','Old','Data','Growth','Sector','Sectors','Secondary','Primary','Tertiary','Shares','Share',
+        'Survey','Budget','Report','Reports','Index','Indices','Ranking','Rankings','Scheme','Schemes','Tabled','Signed','Launched','Approved','Held','Hosted',
+        'Won','Awarded','Named','Chose','Finance','Minister','Ministers','Chief','Deputy','Governor','Speaker','Chairman','Chair','President','Prime','Director',
+        'Secretary','Justice','States','State','Districts','District','India','Indian','National','Union','Central','World','Global','First','Second','Third',
+        'Fourth','Fifth','Sixth','Seventh','Eighth','Ninth','Tenth','Highest','Lowest','Largest','Smallest','Richest','Poorest','Leading','Main','Key','Note',
+        'Do','Read','Foodgrains','Agriculture','Crops','Livestock','Fish','Eggs','Rice','Wheat','Maize','Service','Army','Navy','Air','Force','Theme','Place',
+        'Date','Next','Partner','Exercise','Post','Holder','Cabinet','Ministry','Earth','Sciences','Plastic','Loss','Damage','Fund','Grant','Idea','Begun',
+        'Nodal','Joint','Bid','Secretariat','Current','Constant','Prices','Year','Years','Earlier','Trend','Mix','Cropped','Land','Producer','Cover','Over'
+      ]);
+
+      const PROPER_RE = /\b(?:[A-Z]{2,}[-–]?\d+|[A-Z][A-Za-zÀ-ÿ'’-]+(?:\s+[A-Z][A-Za-zÀ-ÿ'’-]+){0,3})\b/g;
 
       const wrapMask = (chunk) => '<span class="cloze-mask" data-cloze title="Click to reveal">' + highlight(chunk, query) + '</span>';
+      const styleDagger = (s) => s.replace(/†/g, '<span title="Recent fact not yet matched to a source" class="inline-block text-[10px] font-bold px-1 ml-0.5 rounded bg-[#f5b82e]/20 text-[#fbbf24] align-middle">†</span>');
 
-      // Case 1: Check for "Label: value" structure first
+      function applyMaskToSegment(seg, isValueAfterColon) {
+        const spans = [];
+        let m;
+
+        // Pass 1: numbers, currency, quantities, %, dates, years, ordinals, superlatives
+        DATA_RE.lastIndex = 0;
+        while ((m = DATA_RE.exec(seg)) !== null) {
+          spans.push([m.index, m.index + m[0].length]);
+        }
+
+        // Pass 2: explicit Bihar districts, Indian states, UTs & key places
+        PLACES_RE.lastIndex = 0;
+        while ((m = PLACES_RE.exec(seg)) !== null) {
+          spans.push([m.index, m.index + m[0].length]);
+        }
+
+        // Pass 3: proper nouns (people, cities, countries, venues, organizations, awards, schemes)
+        PROPER_RE.lastIndex = 0;
+        while ((m = PROPER_RE.exec(seg)) !== null) {
+          const phrase = m[0];
+          const words = phrase.split(/\s+/);
+          let startIdx = 0;
+          while (startIdx < words.length && STOP_PROPER.has(words[startIdx].replace(/[.'’]+$/g, ''))) {
+            startIdx++;
+          }
+          let endIdx = words.length - 1;
+          while (endIdx >= startIdx && STOP_PROPER.has(words[endIdx].replace(/[.'’]+$/g, ''))) {
+            endIdx--;
+          }
+          if (startIdx <= endIdx) {
+            const kept = words.slice(startIdx, endIdx + 1).join(' ');
+            const offsetInPhrase = phrase.indexOf(kept);
+            if (kept.length >= 2) {
+              spans.push([m.index + offsetInPhrase, m.index + offsetInPhrase + kept.length]);
+            }
+          }
+        }
+
+        // Pass 4: Fallback if nothing matched in a qualitative sentence
+        if (!spans.length) {
+          if (isValueAfterColon) {
+            return seg.split('; ').map(p => wrapMask(p)).join('; ');
+          }
+          const w = seg.split(' ');
+          const splitAt = Math.max(2, Math.floor(w.length * 0.45));
+          return highlight(w.slice(0, splitAt).join(' '), query) + ' ' + wrapMask(w.slice(splitAt).join(' '));
+        }
+
+        // Trim trailing punctuation from individual spans so commas/periods stay outside pills
+        for (const sp of spans) {
+          while (sp[1] > sp[0] && /[,.;:]/.test(seg[sp[1] - 1])) sp[1]--;
+        }
+
+        // Sort & merge overlapping or adjacent space/hyphen-separated spans into clean pills
+        spans.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const merged = [spans[0].slice()];
+        for (let i = 1; i < spans.length; i++) {
+          const prev = merged[merged.length - 1];
+          const cur = spans[i];
+          const between = seg.slice(prev[1], cur[0]);
+          if (cur[0] <= prev[1] || /^[\s\-–]+$/.test(between)) {
+            prev[1] = Math.max(prev[1], cur[1]);
+          } else {
+            merged.push(cur.slice());
+          }
+        }
+
+        let out = '';
+        let pos = 0;
+        for (const [s, e] of merged) {
+          out += highlight(seg.slice(pos, s), query) + wrapMask(seg.slice(s, e));
+          pos = e;
+        }
+        out += highlight(seg.slice(pos), query);
+        return out;
+      }
+
+      // Preserve leading "Label: " cue when present
       const colonIdx = text.indexOf(': ');
       if (colonIdx > 1 && colonIdx <= 54) {
         const label = text.slice(0, colonIdx + 1);
         const rest = text.slice(colonIdx + 2);
-        const labelHtml = '<strong class="font-semibold text-white">' + highlight(label, query) + '</strong> ';
-        if (DATA_RE.test(rest)) {
-          DATA_RE.lastIndex = 0;
-          let out = '';
-          let last = 0;
-          let m;
-          while ((m = DATA_RE.exec(rest)) !== null) {
-            out += highlight(rest.slice(last, m.index), query) + wrapMask(m[0]);
-            last = m.index + m[0].length;
-          }
-          out += highlight(rest.slice(last), query);
-          return (labelHtml + out).replace(/†/g, '<span title="Recent fact not yet matched to a source" class="inline-block text-[10px] font-bold px-1 ml-0.5 rounded bg-[#f5b82e]/20 text-[#fbbf24] align-middle">†</span>');
-        }
-        // Qualitative "Label: value" -> mask each semicolon segment's main fact!
-        const parts = rest.split('; ');
-        const maskedRest = parts.map(p => wrapMask(p)).join('; ');
-        return (labelHtml + maskedRest).replace(/†/g, '<span title="Recent fact not yet matched to a source" class="inline-block text-[10px] font-bold px-1 ml-0.5 rounded bg-[#f5b82e]/20 text-[#fbbf24] align-middle">†</span>');
+        return styleDagger('<strong class="font-semibold text-white">' + highlight(label, query) + '</strong> ' + applyMaskToSegment(rest, true));
       }
-
-      // Case 2: No leading colon, check for numeric/date/rank facts
-      if (DATA_RE.test(text)) {
-        DATA_RE.lastIndex = 0;
-        let out = '';
-        let last = 0;
-        let m;
-        while ((m = DATA_RE.exec(text)) !== null) {
-          out += highlight(text.slice(last, m.index), query) + wrapMask(m[0]);
-          last = m.index + m[0].length;
-        }
-        out += highlight(text.slice(last), query);
-        return out.replace(/†/g, '<span title="Recent fact not yet matched to a source" class="inline-block text-[10px] font-bold px-1 ml-0.5 rounded bg-[#f5b82e]/20 text-[#fbbf24] align-middle">†</span>');
-      }
-
-      // Case 3: Purely qualitative sentence -> mask the key concluding point (~after 45% of words)
-      const words = text.split(' ');
-      const splitAt = Math.max(2, Math.floor(words.length * 0.45));
-      const head = words.slice(0, splitAt).join(' ');
-      const tail = words.slice(splitAt).join(' ');
-      return highlight(head, query) + ' ' + wrapMask(tail);
+      return styleDagger(applyMaskToSegment(text, false));
     }
 
     // Working study session timer (like "Start Timer" in screenshot)
