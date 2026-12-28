@@ -129,6 +129,32 @@
       text-shadow: none;
       user-select: auto;
     }
+  
+    .hl-btn {
+      width: 22px; height: 22px; border-radius: 6px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; line-height: 1; opacity: 0.42;
+      border: 1px solid transparent; background: transparent;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .hl-btn:hover { opacity: 1; transform: scale(1.1); background: rgba(255,255,255,0.06); }
+    .hl-btn.active-yellow { opacity: 1; background: rgba(250, 204, 21, 0.25); border-color: #facc15; }
+    .hl-btn.active-green { opacity: 1; background: rgba(52, 211, 153, 0.25); border-color: #34d399; }
+    li.sent-hl-yellow {
+      background: rgba(250, 204, 21, 0.14);
+      border-left: 3px solid #facc15;
+      border-radius: 0 8px 8px 0;
+      padding: 5px 8px 5px 10px;
+      margin-left: -10px;
+    }
+    li.sent-hl-green {
+      background: rgba(52, 211, 153, 0.14);
+      border-left: 3px solid #34d399;
+      border-radius: 0 8px 8px 0;
+      padding: 5px 8px 5px 10px;
+      margin-left: -10px;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -140,8 +166,9 @@
         <a href="/" title="Back to M Notes hub" class="text-base sm:text-lg font-extrabold tracking-wide text-white hover:text-[#f5b82e] transition">M Notes</a>
         <div class="hidden md:inline-flex items-center gap-1 border-l border-[#2b303a] pl-2 ml-1 text-[11px]">
           <a href="/bpsc/" class="px-2 py-0.5 rounded-full bg-[#f5b82e] text-[#111318] font-bold">CA</a>
-          <a href="/bpsc-biology/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">Bio Final</a>
-          <a href="/modern-history/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">Modern History</a>
+          <a href="/bpsc-biology/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">Bio</a>
+          <a href="/modern-history/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">History</a>
+          <a href="/upsc/polity-static/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">Polity</a>
           <a href="/war-mode/" class="px-2 py-0.5 rounded-full border border-[#f5b82e]/60 text-[#f5b82e] hover:bg-[#f5b82e] hover:text-[#111318] font-bold transition">⚡ War Mode</a>
         </div>
       </div>
@@ -433,6 +460,7 @@
       bookmarked: {},
       savedSubtopics: {},
       savedBullets: {},
+      highlights: {},
       savedFilter: 'all',
       subtopicDone: {},
       subtopicCollapsed: {},
@@ -452,6 +480,7 @@
       if (saved.bookmarked) state.bookmarked = saved.bookmarked;
       if (saved.savedSubtopics) state.savedSubtopics = saved.savedSubtopics;
       if (saved.savedBullets) state.savedBullets = saved.savedBullets;
+      if (saved.highlights) state.highlights = saved.highlights;
       if (saved.subtopicDone) state.subtopicDone = saved.subtopicDone;
       if (saved.subtopicCollapsed) state.subtopicCollapsed = saved.subtopicCollapsed;
       if (saved.hiddenSubtopics) state.hiddenSubtopics = saved.hiddenSubtopics;
@@ -468,6 +497,7 @@
           bookmarked: state.bookmarked,
         savedSubtopics: state.savedSubtopics,
         savedBullets: state.savedBullets,
+          highlights: state.highlights,
           savedSubtopics: state.savedSubtopics,
           savedBullets: state.savedBullets,
           subtopicDone: state.subtopicDone,
@@ -897,10 +927,12 @@
               openList = true;
             }
             const bodyHtml = isMasked ? formatMaskedText(it.text, q) : formatRichText(it.text, q);
-            itemsHtml += `<li class="flex items-start gap-2.5 text-[16px] sm:text-[17px] leading-relaxed text-[#e9ecf2] group">
+            itemsHtml += `<li class="flex items-start gap-2.5 text-[16px] sm:text-[17px] leading-relaxed text-[#e9ecf2] group ${state.highlights[bKey] === 'yellow' ? 'sent-hl-yellow' : (state.highlights[bKey] === 'green' ? 'sent-hl-green' : '')}">
               <span class="font-bold text-[#f5b82e] font-mono text-sm mt-0.5 w-6 shrink-0">${bulletNum}.</span>
               <span class="min-w-0 flex-1">${bodyHtml}</span>
               <div class="flex items-center gap-1 mt-0.5 shrink-0 no-print">
+                <button type="button" class="hl-btn ${state.highlights[bKey] === 'yellow' ? 'active-yellow' : ''}" data-hl-bullet="${bKey}" data-hl-color="yellow" title="Highlight yellow" aria-label="Highlight yellow">🟡</button>
+                <button type="button" class="hl-btn ${state.highlights[bKey] === 'green' ? 'active-green' : ''}" data-hl-bullet="${bKey}" data-hl-color="green" title="Highlight green" aria-label="Highlight green">🟩</button>
                 <button type="button" class="eye-btn ${state.savedBullets[bKey] ? 'active' : ''}" data-star-bullet="${bKey}" title="${state.savedBullets[bKey] ? 'Remove from Saved' : 'Star statement for revision'}" aria-label="Star statement">${state.savedBullets[bKey] ? '★' : '☆'}</button>
                 <button type="button" class="eye-btn ${isMasked ? 'active' : ''}" data-toggle-bullet="${bKey}" title="${isMasked ? 'Show key data' : 'Hide key data of this sentence'}" aria-label="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
               </div>
@@ -1802,6 +1834,32 @@
     document.getElementById('alert-count').textContent = DATA.meta.stats.alerts;
     updateProgressUI();
     renderNotesTab();
+  
+    document.addEventListener('click', (e) => {
+      const hb = e.target.closest('[data-hl-bullet]');
+      if (!hb) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const key = hb.dataset.hlBullet;
+      const col = hb.dataset.hlColor;
+      if (!state.highlights) state.highlights = {};
+      const next = (state.highlights[key] === col) ? null : col;
+      if (next) state.highlights[key] = next;
+      else delete state.highlights[key];
+      // Instant DOM update (zero flicker)
+      const li = hb.closest('li');
+      if (li) {
+        li.classList.remove('sent-hl-yellow', 'sent-hl-green');
+        if (next === 'yellow') li.classList.add('sent-hl-yellow');
+        if (next === 'green') li.classList.add('sent-hl-green');
+        li.querySelectorAll('[data-hl-bullet]').forEach(b => {
+          b.classList.remove('active-yellow', 'active-green');
+          if (b.dataset.hlColor === next) b.classList.add(next === 'yellow' ? 'active-yellow' : 'active-green');
+        });
+      }
+      if (typeof persist === 'function') persist();
+    });
+
   </script>
 </body>
 </html>
