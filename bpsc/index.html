@@ -855,6 +855,7 @@
       });
     }
 
+    function normId(v) { return /^\d+$/.test(String(v)) ? Number(v) : String(v); }
     function renderJumpList(filtered) {
       const list = document.getElementById('sidebar-jump-list');
       document.getElementById('visible-topic-count').textContent = filtered.length;
@@ -876,7 +877,7 @@
 
       list.querySelectorAll('[data-jump-topic]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = Number(btn.dataset.jumpTopic);
+          const id = normId(btn.dataset.jumpTopic);
           state.selectedTopicId = id;
           if (window.innerWidth < 1024) {
             document.getElementById('left-sidebar').classList.add('hidden');
@@ -1052,7 +1053,7 @@
       });
       root.querySelectorAll('[data-master]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = Number(btn.dataset.master);
+          const id = normId(btn.dataset.master);
           const next = !state.mastered[id];
           state.mastered[id] = next;
           const topic = ALL_TOPICS.find(x => x.id === id);
@@ -1077,7 +1078,7 @@
       });
       root.querySelectorAll('[data-bookmark]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = Number(btn.dataset.bookmark);
+          const id = normId(btn.dataset.bookmark);
           state.bookmarked[id] = !state.bookmarked[id];
           persist();
           updateProgressUI();
@@ -1087,7 +1088,7 @@
       });
       root.querySelectorAll('[data-jump-single]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.selectedTopicId = Number(btn.dataset.jumpSingle);
+          state.selectedTopicId = normId(btn.dataset.jumpSingle);
           renderNotesTab();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
@@ -1099,7 +1100,7 @@
           state.subtopicDone[key] = cb.checked;
           state.subtopicCollapsed[key] = cb.checked;
           if (prevVal !== cb.checked) recordDailySubtopic(cb.checked ? 1 : -1);
-          const tid = Number(key.split('::')[0]);
+          const tid = normId(key.split('::')[0]);
           const topic = ALL_TOPICS.find(x => x.id === tid);
           if (topic && topic.sections.length > 0) {
             state.mastered[tid] = topic.sections.every((_, sIdx) => !!state.subtopicDone[`${tid}::${sIdx}`]);
@@ -1174,7 +1175,7 @@
       });
       root.querySelectorAll('[data-toggle-note]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = Number(btn.dataset.toggleNote);
+          const id = normId(btn.dataset.toggleNote);
           state.noteOpen[id] = !state.noteOpen[id];
           const box = document.getElementById('note-box-' + id);
           if (box) {
@@ -1188,7 +1189,7 @@
       });
       root.querySelectorAll('[data-note-input]').forEach(ta => {
         ta.addEventListener('input', () => {
-          const id = Number(ta.dataset.noteInput);
+          const id = normId(ta.dataset.noteInput);
           state.topicNotes[id] = ta.value;
           persist();
           const st = document.getElementById('note-status-' + id);
@@ -1341,7 +1342,7 @@
 
       document.querySelectorAll('[data-goto-topic]').forEach(el => {
         el.addEventListener('click', () => {
-          const id = Number(el.dataset.gotoTopic);
+          const id = normId(el.dataset.gotoTopic);
           state.selectedTopicId = id;
           state.categoryFilter = 'all';
           state.priorityFilter = 'all';
@@ -1389,7 +1390,7 @@
       `).join('');
       grid.querySelectorAll('[data-alert-jump]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = Number(btn.dataset.alertJump);
+          const id = normId(btn.dataset.alertJump);
           state.selectedTopicId = id;
           switchTab('notes');
           if (state.viewMode === 'all') {
@@ -1469,7 +1470,7 @@
       Object.keys(state.savedSubtopics).forEach(subKey => {
         if (!state.savedSubtopics[subKey]) return;
         const [tidStr, sIdxStr] = subKey.split('::');
-        const t = topicMap.get(Number(tidStr));
+        const t = topicMap.get(normId(tidStr));
         const sIdx = Number(sIdxStr);
         if (!t || !t.sections[sIdx]) return;
         const sec = t.sections[sIdx];
@@ -1481,7 +1482,7 @@
       Object.keys(state.savedBullets).forEach(bKey => {
         if (!state.savedBullets[bKey]) return;
         const [tidStr, sIdxStr, iIdxStr] = bKey.split('::');
-        const t = topicMap.get(Number(tidStr));
+        const t = topicMap.get(normId(tidStr));
         const sIdx = Number(sIdxStr);
         const iIdx = Number(iIdxStr);
         if (!t || !t.sections[sIdx] || !t.sections[sIdx].items[iIdx]) return;
@@ -1623,7 +1624,7 @@
       bindCardActions(container);
       container.querySelectorAll('[data-saved-jump]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = Number(btn.dataset.savedJump);
+          const id = normId(btn.dataset.savedJump);
           state.selectedTopicId = id;
           state.categoryFilter = 'all';
           state.priorityFilter = 'all';
