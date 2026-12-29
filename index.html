@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>M Notes — Interactive Study Notes Hub</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Ctext x='16' y='22' font-size='20' text-anchor='middle' fill='%23f5b82e' font-family='sans-serif'%3EM%3C/text%3E%3C/svg%3E" />
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="/assets/tailwind.min.css" />
+  <link rel="stylesheet" href="/assets/mnotes-apple.css" />
+  <script src="/assets/mnotes-ui.js"></script>
   <style>
     html, body {
       margin: 0;
@@ -25,16 +27,16 @@
   <header class="border-b border-[#232730] bg-[#111318]/95 px-4 sm:px-6 h-14 flex items-center">
     <div class="max-w-5xl w-full mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="text-base sm:text-lg font-extrabold tracking-wide text-white">M Notes</span>
-        <span class="text-xs text-[#9ca3af] border-l border-[#2b303a] pl-2 ml-1">Interactive Study Hub</span>
+        <span class="text-base sm:text-lg font-extrabold tracking-wide text-white whitespace-nowrap">M Notes</span>
+        <span class="hidden sm:inline text-xs text-[#9ca3af] border-l border-[#2b303a] pl-2 ml-1 whitespace-nowrap">Study Hub</span>
       </div>
-      <div class="flex items-center gap-1.5">
-        <a href="/bpsc/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white text-[#0d0f12] hover:bg-[#f5b82e] transition">1. Current Affairs</a>
-        <a href="/bpsc-biology/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#f5b82e] text-[#0d0f12] hover:bg-[#fbbf24] transition">2. Bpsc-Biology Final</a>
-        <a href="/modern-history/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-400 text-[#0d0f12] hover:bg-emerald-300 transition">3. Modern History</a>
-        <a href="/upsc/polity-static/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-400 text-[#0d0f12] hover:bg-indigo-300 transition">UPSC: Polity</a>
+      <div class="hidden md:flex items-center gap-1.5 whitespace-nowrap">
+        <a href="/bpsc/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white text-[#0d0f12] hover:bg-[#f5b82e] transition">CA</a>
+        <a href="/bpsc-biology/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#f5b82e] text-[#0d0f12] hover:bg-[#fbbf24] transition">Bio</a>
+        <a href="/modern-history/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-400 text-[#0d0f12] hover:bg-emerald-300 transition">History</a>
+        <a href="/upsc/polity-static/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-400 text-[#0d0f12] hover:bg-indigo-300 transition">Polity</a>
         <a href="/war-mode/" class="text-xs font-bold px-3 py-1.5 rounded-full border border-[#f5b82e] text-[#f5b82e] hover:bg-[#f5b82e] hover:text-[#111318] transition">⚡ War Mode</a>
-        <a href="/question-bank/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-500 text-[#0d0f12] hover:bg-emerald-400 transition">📝 Q-Bank (150)</a>
+        <a href="/question-bank/" class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-500 text-[#0d0f12] hover:bg-emerald-400 transition">📝 Q-Bank</a>
       </div>
     </div>
   </header>
