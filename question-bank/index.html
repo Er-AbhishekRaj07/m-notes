@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M Notes — BPSC 72nd Question Bank (150 Mock Qs)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Ctext x='16' y='22' font-size='20' text-anchor='middle' fill='%23f5b82e' font-family='sans-serif'%3EM%3C/text%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #0d0f12; color: #eef0f4;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .dark-select {
+      appearance: none; -webkit-appearance: none;
+      background-color: #0b0d11; border: 1px solid #2b303a; color: #eef0f4;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.7rem center; padding-right: 2rem;
+    }
+    .dark-select:focus { outline: none; border-color: #f5b82e; }
+    .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: #2c313c; border-radius: 999px; }
+    .pal-btn {
+      width: 34px; height: 32px; border-radius: 8px;
+      font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid #262a34; background: #0f1218; color: #9ca3af;
+      transition: all 0.12s ease; cursor: pointer; position: relative;
+    }
+    .pal-btn:hover { border-color: #f5b82e; color: #fff; }
+    .pal-btn.cur { outline: 2px solid #f5b82e; outline-offset: 1px; color: #fff; }
+    .pal-btn.ans-ok { background: rgba(16,185,129,0.22); border-color: #34d399; color: #a7f3d0; }
+    .pal-btn.ans-bad { background: rgba(244,63,94,0.22); border-color: #fb7185; color: #fecdd3; }
+    .pal-btn.ans-skip { background: rgba(148,163,184,0.18); border-color: #64748b; color: #cbd5e1; }
+    .pal-btn.ans-exam { background: rgba(245,184,46,0.22); border-color: #f5b82e; color: #fde68a; }
+    .pal-btn.rev::after {
+      content: ""; position: absolute; top: 2px; right: 2px;
+      width: 6px; height: 6px; border-radius: 999px; background: #a855f7;
+    }
+    .pal-btn.bmk::before {
+      content: "★"; position: absolute; top: -4px; left: 1px;
+      font-size: 9px; color: #f5b82e;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-[#111318]/95 backdrop-blur border-b border-[#232730] px-3 sm:px-5 min-h-[64px] py-2 flex items-center">
+    <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/" class="text-base sm:text-lg font-extrabold tracking-wide text-white hover:text-[#f5b82e] transition">M Notes</a>
+        <div class="hidden lg:inline-flex items-center gap-1 border-l border-[#2b303a] pl-2 ml-1 text-[11px]">
+          <a href="/bpsc/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">CA</a>
+          <a href="/bpsc-biology/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">Bio</a>
+          <a href="/modern-history/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">History</a>
+          <a href="/upsc/polity-static/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">Polity</a>
+          <a href="/war-mode/" class="px-2 py-0.5 rounded-full border border-[#f5b82e]/60 text-[#f5b82e] hover:bg-[#f5b82e] hover:text-[#111318] font-bold transition">⚡ War Mode</a>
+          <a href="/question-bank/" class="px-2 py-0.5 rounded-full bg-[#f5b82e] text-[#111318] font-bold">📝 Q-Bank (150)</a>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="inline-flex items-center gap-1 bg-[#0d0f12] border border-[#2b303a] rounded-full p-1">
+        <button id="mode-practice" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-[#0d0f12] transition">Practice</button>
+        <button id="mode-exam" class="text-xs font-bold px-3 py-1 rounded-full text-[#9ca3af] hover:text-white transition">Exam (2h)</button>
+      </div>
+
+      <!-- Timer + Score Pill -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 bg-[#0d0f12] border border-[#f5b82e]/40 rounded-full px-3 py-1.5">
+          <span id="timer-display" class="font-mono text-sm sm:text-base font-extrabold text-[#f5b82e]">120:00</span>
+          <button id="timer-toggle" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#f5b82e] text-[#111318] hover:bg-[#ffca4d]">Start</button>
+          <button id="timer-reset" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#1d212a] text-[#9ca3af] hover:text-white" title="Reset 2h timer">↺</button>
+        </div>
+        <button id="submit-exam-btn" class="hidden text-xs font-extrabold px-3 py-1.5 rounded-full bg-emerald-500 text-[#0d0f12] hover:bg-emerald-400 transition">Submit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 py-5 space-y-4">
+    <!-- Top Info & Filter Bar -->
+    <section class="rounded-2xl bg-[#161920] border border-[#252932] p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#f5b82e] text-[#111318]">BPSC 72nd Mock · 150 Q</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#0b0d11] border border-[#2b303a] text-[#d1d5db]">+1 Right · −⅓ Wrong/Blank · (E) = 0</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-white">Bihar Current Affairs Question Bank</h1>
+        </div>
+        <div id="live-stats" class="flex flex-wrap items-center gap-2 text-xs"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#232730]">
+        <select id="sec-filter" class="dark-select text-xs sm:text-sm rounded-xl px-3 py-2 min-w-[200px]" aria-label="Filter by Section">
+          <option value="all">All Sections (150 Q)</option>
+        </select>
+        <select id="status-filter" class="dark-select text-xs sm:text-sm rounded-xl px-3 py-2 min-w-[150px]" aria-label="Filter by Status">
+          <option value="all">All Status</option>
+          <option value="unattempted">Unattempted</option>
+          <option value="correct">Correct</option>
+          <option value="wrong">Wrong</option>
+          <option value="review">Marked Review</option>
+          <option value="bookmarked">Bookmarked ★</option>
+        </select>
+        <select id="dist-filter" class="dark-select text-xs sm:text-sm rounded-xl px-3 py-2 min-w-[150px]" aria-label="Filter by District">
+          <option value="all">All Districts</option>
+        </select>
+        <input id="q-search" type="text" placeholder="Search question, district, keyword…" class="bg-[#0b0d11] border border-[#2b303a] focus:border-[#f5b82e] focus:outline-none text-xs sm:text-sm text-[#eef0f4] placeholder-[#6b7280] rounded-xl px-3 py-2 flex-1 min-w-[170px]" />
+        <button id="clear-filters" class="px-3 py-2 rounded-xl bg-[#1d212a] border border-[#2b303a] text-xs font-semibold text-[#9ca3af] hover:text-white">Clear</button>
+        <button id="reset-all-btn" class="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs font-semibold text-rose-300 hover:bg-rose-500/25">Reset</button>
+      </div>
+    </section>
+
+    <!-- Scorecard (shown after Submit Exam) -->
+    <section id="scorecard" class="hidden rounded-2xl bg-gradient-to-br from-[#191d14] via-[#161920] to-[#12161e] border border-emerald-400/40 p-5 sm:p-6 space-y-4"></section>
+
+    <!-- Main 2-Column Test Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Question Card -->
+      <section class="lg:col-span-8 rounded-2xl bg-[#161920] border border-[#252932] p-5 sm:p-6 space-y-5" id="q-card"></section>
+
+      <!-- Question Palette (1–150) -->
+      <aside class="lg:col-span-4 rounded-2xl bg-[#161920] border border-[#252932] p-4 space-y-3 lg:sticky lg:top-[80px]">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Question Palette (<span id="pal-count">150</span>)</h2>
+          <span class="text-[11px] text-[#9ca3af]">Keys: A–E · ← → · R · Shift+B</span>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px] text-[#9ca3af]">
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500/40 border border-emerald-400 inline-block"></i>Right/Done</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-rose-500/40 border border-rose-400 inline-block"></i>Wrong</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-slate-500/40 border border-slate-400 inline-block"></i>(E) Skip</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></i>Review</span>
+        </div>
+        <div id="palette-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-7 xl:grid-cols-8 gap-1.5 max-h-[420px] overflow-y-auto scroll-thin pr-1"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const QUESTIONS = [{"id":1,"section":"People, awards and sport","q":"Who among the following from Bihar was awarded\nthe Padma Shri in 2026 in the field of Science and\nEngineering?","opts":["Gopal Ji Trivedi","Bishwa Bandhu","Bharat Singh Bharti","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Gopal Ji Trivedi. The other two from Bihar, Bharat Singh Bharti and Bishwa Bandhu, were honoured in Art.","districts":["Muzaffarpur"]},{"id":2,"section":"People, awards and sport","q":"Who from Bihar was conferred the Padma Shri\nposthumously in 2026?","opts":["Bishwa Bandhu","Bharat Singh Bharti","Gopal Ji Trivedi","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Bishwa Bandhu. He was honoured in Art. The other two awardees were Gopal Ji Trivedi and Bharat Singh Bharti.","districts":["Patna"]},{"id":3,"section":"People, awards and sport","q":"Bharat Singh Bharti of Bhojpur, who received the\nPadma Shri in 2026, is related to which of the\nfollowing fields?","opts":["Madhubani painting","Bhojpuri folk singing","Sujani embroidery","Bawan Buti weaving","Not attempted"],"ans":"B","exp":"(B) Bhojpuri folk singing. His award is in the field of Art.","districts":["Bhojpur"]},{"id":4,"section":"People, awards and sport","q":"Which of the following teachers from Bihar\nreceived the National Teachers’ Award 2026?","opts":["Khushbu Kumari","Pushpa Prasad","Kumari Nidhi","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. Khushbu Kumari (Banka) and Pushpa Prasad (Gopalganj). Kumari Nidhi got it in 2025.","districts":["Banka","Gopalganj"]},{"id":5,"section":"People, awards and sport","q":"Kumari Nidhi, who was selected for the National\nTeachers’ Award 2025, belongs to which district of\nBihar?","opts":["Banka","Gopalganj","Kishanganj","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Kishanganj. The two winners of 2026 are from Banka and Gopalganj.","districts":["Kishanganj"]},{"id":6,"section":"People, awards and sport","q":"Soman Rana of Gaya won the gold medal for India\nat the Commonwealth Games 2026 in which event?","opts":["Men’s F57 shot put","Para-powerlifting","Men’s T63 high jump","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Men’s F57 shot put. It was India’s first Commonwealth Games gold in the F57 shot put.","districts":["Gaya"]},{"id":7,"section":"People, awards and sport","q":"Who among the following won India’s first medal at\nthe Commonwealth Games 2026?","opts":["Shailesh Kumar","Soman Rana","Jhandu Kumar","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Jhandu Kumar. Bronze in para-powerlifting. He is from Harnaut.","districts":["Nalanda"]},{"id":8,"section":"People, awards and sport","q":"Shailesh Kumar of Jamui won which of the\nfollowing medals at the Asian Para Games 2026?","opts":["Gold medal in high jump","Bronze medal in long jump","Silver medal in shot put","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. Gold in high jump (1.89 m, a Games record) and bronze in long jump.","districts":["Jamui"]},{"id":9,"section":"People, awards and sport","q":"Consider the following statements about cricketer\nVaibhav Sooryavanshi:\n1. He hit the fastest double century in List A cricket,\nplaying for India A against the UAE.\n2. He won the Orange Cap of IPL 2026.\n3. He belongs to Darbhanga district of Bihar.\nSelect the correct answer using the codes given\nbelow:","opts":["1 and 2 are correct","1 and 3 are correct","2 and 3 are correct","More than one of the above","Not attempted"],"ans":"A","exp":"(A) 1 and 2 are correct. He is from Samastipur, so statement 3 is wrong. He made 204 off 53 balls against the UAE and 776 runs in IPL 2026.","districts":["Samastipur"]},{"id":10,"section":"People, awards and sport","q":"At what age did Vaibhav Sooryavanshi become the\nyoungest captain in men’s T20 cricket while\nleading Bihar?","opts":["14 years 232 days","15 years 132 days","15 years 232 days","16 years 132 days","Not attempted"],"ans":"C","exp":"(C) 15 years 232 days. He led Bihar in the Syed Mushtaq Ali Trophy at 15 years 232 days.","districts":["Samastipur"]},{"id":11,"section":"People, awards and sport","q":"Which of the following cricketers was/were\nappointed DSP by the Government of Bihar under\n‘Medal Lao, Naukri Pao’?","opts":["Akash Deep","Mukesh Kumar","Ishan Kishan","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. Akash Deep (Sasaram) and Mukesh Kumar (Gopalganj).","districts":["Rohtas","Gopalganj"]},{"id":12,"section":"People, awards and sport","q":"Under whose captaincy did East Zone win the\nDuleep Trophy in 2026?","opts":["Akash Deep","Ishan Kishan","Mukesh Kumar","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Ishan Kishan. He is from Patna.","districts":["Patna"]},{"id":13,"section":"People, awards and sport","q":"Who became the first woman in India to complete\nthe Fighter Combat Leader course?","opts":["Avani Chaturvedi","Bhawana Kanth","Mohana Singh","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Bhawana Kanth. She is a Squadron Leader from Darbhanga. [Darbhanga] 76 D 91 A 106 B 121 D 136 C 77 A 92 D 107 D 122 C 137 A 78 D 93 B 108 B 123 B 138 A 79 C 94 D 109 C 124 C 139 D 80 B 95 C 110 D 125 A 140 D 81 A 96 C 111 A 126 B 141 D 82 D 97 B 112 A 127 B 142 C 83 C 98 A 113 D 128 A 143 A 84 B 99 C 114 A 129 A 144 C 85 C 100 A 115 B 130 C 145 A 86 C 101 D 116 A 131 B 146 B 87 B 102 C 117 A 132 B 147 C 88 D 103 A 118 D 133 B 148 B 89 C 104 C 119 C 134 D 149 B 90 A 105 B 120 B 135 C 150 A","districts":[]},{"id":14,"section":"People, awards and sport","q":"Imtiaz Ahmed of Darbhanga has been in the news\nas the Project Director of which ISRO mission?","opts":["EOS-N1","NVS-03","EOS-05 (GISAT-2)","More than one of the above","Not attempted Bihar Current Affairs Mock | 1 of 15"],"ans":"C","exp":"(C) EOS-05 (GISAT-2). NVS-03 is a navigation satellite; EOS-05 is for earth observation.","districts":["Darbhanga"]},{"id":15,"section":"People, awards and sport","q":"Which film by Kamlesh Mishra of Gopalganj won a\n72nd National Film Award?","opts":["The Wild Call","Save The God","Kakori","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Kakori. ‘Save The God’ went to IFFI Goa. ‘The Wild Call’ is on the Rajgir Zoo Safari.","districts":["Gopalganj"]},{"id":16,"section":"People, awards and sport","q":"The film ‘Save The God’, selected for the 57th\nInternational Film Festival of India (IFFI), Goa, has\nbeen made by:","opts":["Madhurendra Kumar","Neeraj Kumar Mishra","Kamlesh Mishra","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Neeraj Kumar Mishra. He is from Saharsa. Madhurendra is a sand artist.","districts":["Saharsa"]},{"id":17,"section":"People, awards and sport","q":"Munni Kamat won the Sahitya Akademi Bal\nPuraskar 2025 for ‘Chukka’. In which language is\nthis book written?","opts":["Maithili","Magahi","Bhojpuri","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Maithili. She is from Madhubani.","districts":["Madhubani"]},{"id":18,"section":"People, awards and sport","q":"Who from West Champaran won the Global Student\nPrize 2025?","opts":["Adarsh Kumar","Shubham Kumar","Mohit Kumar","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Adarsh Kumar. Shubham Kumar of Gaya topped JEE Advanced 2026.","districts":["West Champaran"]},{"id":19,"section":"People, awards and sport","q":"Shubham Kumar, who secured All India Rank 1 in\nJEE Advanced 2026, belongs to which district of\nBihar?","opts":["Munger","Nalanda","Patna","None of the above","Not attempted"],"ans":"D","exp":"(D) None of the above. He is from Gaya. The Shubham Kumar of Munger is another person: the youngest Indian to visit all 197 countries.","districts":["Gaya"]},{"id":20,"section":"People, awards and sport","q":"Vice Admiral Alok Ananda of Muzaffarpur became\nthe 13th Commandant of which institution?","opts":["National Defence Academy, Khadakwasla","Indian Naval Academy, Ezhimala","Defence Services Staff College, Wellington","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Indian Naval Academy, Ezhimala. The academy is in Kerala.","districts":["Muzaffarpur"]},{"id":21,"section":"People, awards and sport","q":"Who has become Bihar’s first Woman FIDE Master?","opts":["Pragati Raj","Nitya Pandey","Marium Fatima","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Marium Fatima. She plays chess. Nitya Pandey and Pragati Raj are boxers.","districts":["Muzaffarpur"]},{"id":22,"section":"People, awards and sport","q":"Nitya Pandey of Aurangabad became the first\nwoman from Bihar to take part in the Asian\nChampionship in which sport?","opts":["Wrestling","Taekwondo","Boxing","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Boxing. She is from Aurangabad district.","districts":["Aurangabad"]},{"id":23,"section":"People, awards and sport","q":"Who among the following became the first woman\nfrom Bihar to reach Antarctica?","opts":["Jaya Bharti","Aarti Gupta","Priyanka Gosai","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Aarti Gupta. Priyanka Gosai is known for a sea voyage and Jaya Bharti for a German research prize.","districts":["Nalanda"]},{"id":24,"section":"People, awards and sport","q":"Priyanka Gosai of Bhagalpur was recently in the\nnews for completing which of the following?","opts":["Samudra Pradakshina, an all-women sea voyage","An expedition to Antarctica","An expedition to Mount Everest","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Samudra Pradakshina, an all-women sea voyage. She is from Bhagalpur.","districts":["Bhagalpur"]},{"id":25,"section":"People, awards and sport","q":"Who among the following from Bihar was the flag\nbearer of India at the Asian Para Games 2026?","opts":["Pramod Bhagat","Jhandu Kumar","Shailesh Kumar","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Pramod Bhagat. He is from Hajipur. Bhavina Patel was the joint flag bearer.","districts":["Vaishali"]},{"id":26,"section":"People, awards and sport","q":"Match List-I with List-II.\nList-I (Player)\nList-II (Sport)\n(a) Bobby Kumar\n(1) Long jump\n(b) Prem Raj\n(2) Sepak Takraw\n(c) Akshara Gupta\n(3) 4×400 m mixed relay\n(d) Setu Mishra\n(4) Cricket\nSelect the correct answer using the code given\nbelow:\na\nb c\nd","opts":["2 1 3 4","1 2 4 3","2 1 4 3","4 3 2 1","Not attempted"],"ans":"C","exp":"(C) Bobby Kumar: Asian Games team bronze. Prem Raj: 7.42 m bronze at the World School Games. Akshara Gupta: 306 not out. Setu Mishra: Asian U-23 gold.","districts":["Patna","Gaya","East Champaran"]},{"id":27,"section":"People, awards and sport","q":"The first Bihar State Games were organised in\n2026 at which of the following places?","opts":["Patna and Rajgir","Rajgir and Bhagalpur","Patna and Gaya","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Patna and Rajgir. Patna was the champion with 176 medals.","districts":["Patna","Nalanda"]},{"id":28,"section":"People, awards and sport","q":"Which of the following is the correct order of the\ntop three districts in the first Bihar State Games?","opts":["Patna, Bhojpur, Saran","Patna, Saran, Bhojpur","Saran, Patna, Bhojpur","Patna, Nalanda, Saran","Not attempted"],"ans":"B","exp":"(B) Patna, Saran, Bhojpur. Patna 176 medals (77 gold), Saran 42, Bhojpur 40.","districts":["Patna","Saran","Bhojpur"]},{"id":29,"section":"People, awards and sport","q":"Who among the following from Bihar received the\nPradhan Mantri Rashtriya Bal Puraskar?","opts":["Kamlesh Kumar","Vaibhav Sooryavanshi","Shubham Kumar","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. Kamlesh Kumar of Kaimur (bravery, posthumous) and Vaibhav Sooryavanshi (sports).","districts":["Kaimur","Samastipur"]},{"id":30,"section":"People, awards and sport","q":"Kamlesh Kumar of Nepura village won the National\nHandloom Award for which of the following?","opts":["Bhagalpuri silk","Bawan Buti saree","Sujani embroidery","More than one of the above","Not attempted Bihar Current Affairs Mock | 2 of 15"],"ans":"B","exp":"(B) Bawan Buti saree. Nepura is in Nalanda, the home of the Bawan Buti saree.","districts":["Nalanda"]},{"id":31,"section":"People, awards and sport","q":"The Government of Bihar has given the status of a\nstate function to which of the following\nprogrammes held on 23 August?","opts":["Birth anniversary of Pt. Rajkumar Shukla","Programme in memory of martyr Ramphal Mandal","Birth anniversary of Karpoori Thakur","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. Both Rajkumar Shukla (Champaran Satyagraha) and Ramphal Mandal (Quit India martyr) are remembered on 23 August.","districts":["West Champaran","Sitamarhi"]},{"id":32,"section":"People, awards and sport","q":"Quit India martyr Ramphal Mandal of Sitamarhi was\nhanged on 23 August 1943 in which jail?","opts":["Bhagalpur Jail","Hazaribagh Jail","Buxar Jail","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Bhagalpur Jail. He was a martyr of the Quit India movement.","districts":["Sitamarhi"]},{"id":33,"section":"People, awards and sport","q":"Maharani Kamsundari Devi, who passed away in\n2026, was the last queen of which Raj?","opts":["Bettiah Raj","Darbhanga Raj","Hathwa Raj","Tekari Raj","Not attempted"],"ans":"B","exp":"(B) Darbhanga Raj. She passed away in 2026.","districts":["Darbhanga"]},{"id":34,"section":"People, awards and sport","q":"Sand artist Madhurendra of East Champaran made\na record 58-feet ‘Ram Darbar’ at which place?","opts":["Sonepur","Puri","Ayodhya","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Ayodhya. He is from East Champaran.","districts":["East Champaran"]},{"id":35,"section":"People, awards and sport","q":"Jaya Bharti of Patna received the Brandenburg\nPostdoc Prize of which country?","opts":["France","Germany","Austria","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Germany. Brandenburg is a state of Germany.","districts":["Patna"]},{"id":36,"section":"People, awards and sport","q":"Naz Ozair of Muzaffarpur is known for making eco-\nfriendly utensils from which of the following?","opts":["Rice bran","Corn husk","Banana stem","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Corn husk. He is from Muzaffarpur.","districts":["Muzaffarpur"]},{"id":37,"section":"Economy, rankings and district firsts","q":"As per the Bihar Economic Survey 2025-26, which\nof the following is the correct descending order of\ndistricts by per capita income?","opts":["Patna, Munger, Begusarai","Patna, Begusarai, Munger","Begusarai, Patna, Munger","Patna, Bhagalpur, Begusarai","Not attempted"],"ans":"B","exp":"(B) Patna, Begusarai, Munger. Sheohar has the lowest per capita income.","districts":["Patna","Begusarai","Munger"]},{"id":38,"section":"Economy, rankings and district firsts","q":"Which of the following is the group of three\ndistricts with the lowest per capita income in Bihar?","opts":["Sheohar, Araria, Sitamarhi","Araria, Madhepura, Siwan","Sheohar, Kishanganj, Supaul","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Sheohar, Araria, Sitamarhi. Sheohar is the lowest, then Araria, then Sitamarhi.","districts":["Sheohar","Sitamarhi"]},{"id":39,"section":"Economy, rankings and district firsts","q":"What rank did Purnia district obtain in India in the\nAspirational Districts ranking of NITI Aayog for\nApril–June 2026?","opts":["1st","4th","6th","10th","Not attempted"],"ans":"C","exp":"(C) 6th. Purnia is 1st in Bihar.","districts":["Purnia"]},{"id":40,"section":"Economy, rankings and district firsts","q":"In India’s first Spring Census, _____ natural springs\nwere found in Bihar, of which _____ were in Rohtas\ndistrict.","opts":["53, 16","53, 29","63, 29","More than one of the above","Not attempted"],"ans":"B","exp":"(B) 53, 29. Some notes call it the Waterfall Census. Munger is second with 16.","districts":["Rohtas"]},{"id":41,"section":"Economy, rankings and district firsts","q":"After Rohtas, which district of Bihar has the highest\nnumber of natural springs in the first Spring\nCensus?","opts":["Nawada","Jamui","Munger","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Munger. Munger 16, Jamui 4, Nawada 1 (Kakolat).","districts":["Munger"]},{"id":42,"section":"Economy, rankings and district firsts","q":"Which of the following is correctly matched?","opts":["Highest maize production – Purnia","Highest maize productivity – Araria","Highest wheat productivity – Begusarai","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. All three are correct. Read whether the question says production or productivity.","districts":["Purnia","Araria","Begusarai"]},{"id":43,"section":"Economy, rankings and district firsts","q":"Which district is the highest producer of both rice\nand wheat in Bihar?","opts":["Kaimur","Begusarai","Rohtas","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Rohtas. Do not mix it with productivity: Begusarai is first in wheat productivity.","districts":["Rohtas"]},{"id":44,"section":"Economy, rankings and district firsts","q":"Which district has the highest forest cover in Bihar?","opts":["Kaimur","Rohtas","West Champaran","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Kaimur. Kaimur is also proposed as the second tiger reserve.","districts":["Kaimur"]},{"id":45,"section":"Economy, rankings and district firsts","q":"Which is the highest fish-producing district of\nBihar?","opts":["Madhubani","Darbhanga","East Champaran","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Madhubani. It is also first in self-enumeration for Census 2027.","districts":["Madhubani"]},{"id":46,"section":"Economy, rankings and district firsts","q":"Which district of Bihar stood first among 100\ndistricts under the PM Dhan-Dhaanya Krishi\nYojana?","opts":["Rohtas","Nawada","Gaya","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Gaya. 100 districts of India are covered by this scheme.","districts":["Gaya"]},{"id":47,"section":"Economy, rankings and district firsts","q":"In which of the following did Purnia district rank\nfirst in Bihar?","opts":["Response time of Dial-112","Ranking of hospitals","Right to Public Services (RTPS)","More than one of the above","Not attempted Bihar Current Affairs Mock | 3 of 15"],"ans":"D","exp":"(D) More than one of the above. Dial-112 (5 min 58 sec) and hospital ranking. Banka is first in RTPS.","districts":["Purnia"]},{"id":48,"section":"Economy, rankings and district firsts","q":"Which district ranked first in Bihar in services\nunder the Right to Public Services (RTPS)?","opts":["Patna","Banka","Purnia","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Banka. Purnia is first in hospital ranking and Dial-112 response time.","districts":["Banka"]},{"id":49,"section":"Economy, rankings and district firsts","q":"According to the Economic Survey 2025-26, which\nis the highest passport-issuing district of Bihar?","opts":["Siwan","Gopalganj","Patna","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Siwan. Siwan is in Saran division.","districts":["Siwan"]},{"id":50,"section":"Economy, rankings and district firsts","q":"With reference to Swachh Vayu Survekshan 2026,\nwhich of the following is correctly matched?","opts":["Patna – 28th","Muzaffarpur – 28th","Gaya – 16th","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Muzaffarpur – 28th. Patna is 16th among million- plus cities. In the 3–10 lakh group Muzaffarpur is 28th and Gaya 35th.","districts":["Muzaffarpur","Patna","Gaya"]},{"id":51,"section":"Economy, rankings and district firsts","q":"Which city of Bihar got the ‘State First Swachh\nCity’ award in Swachh Survekshan 2025-26?","opts":["Gaya","Muzaffarpur","Patna","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Patna. Patna was also 16th among million-plus cities in Swachh Vayu Survekshan 2026.","districts":["Patna"]},{"id":52,"section":"Economy, rankings and district firsts","q":"Which district stood first among 115 districts of the\nEast Zone in Swachh Survekshan Grameen 2025?","opts":["Purnia","Begusarai","Bhagalpur","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Bhagalpur. A similar question on Swachh Survekshan Grameen 2018 has been asked before.","districts":["Bhagalpur"]},{"id":53,"section":"Economy, rankings and district firsts","q":"Which district of Bihar ranked first in self-\nenumeration for Census 2027?","opts":["Darbhanga","Madhubani","Vaishali","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Madhubani. Vaishali was second.","districts":["Madhubani"]},{"id":54,"section":"Economy, rankings and district firsts","q":"Madhubani ranked first in Bihar in the count of\nmanuscripts under which of the following?","opts":["Gyan Bharatam Mission","Swadesh Darshan 2.0","PRASAD Scheme","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Gyan Bharatam Mission. This mission surveys and digitises manuscripts.","districts":["Madhubani"]},{"id":55,"section":"Economy, rankings and district firsts","q":"Which district ranked first in Bihar in the making of\nSugarcane IDs?","opts":["Darbhanga","East Champaran","West Champaran","More than one of the above","Not attempted"],"ans":"C","exp":"(C) West Champaran. Darbhanga is second.","districts":["West Champaran"]},{"id":56,"section":"Economy, rankings and district firsts","q":"After Patna, which district is second in Bihar in food\nprocessing units under the PMFME scheme?","opts":["Vaishali","Muzaffarpur","Samastipur","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Samastipur. PMFME is for small food processing units.","districts":["Samastipur"]},{"id":57,"section":"Economy, rankings and district firsts","q":"Which district of Bihar was named the Best\nPerforming Model District under the Ayushman\nBharat Digital Mission?","opts":["Begusarai","Katihar","Nalanda","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Begusarai. Begusarai also has the highest wheat productivity in Bihar.","districts":["Begusarai"]},{"id":58,"section":"Economy, rankings and district firsts","q":"According to NFHS-6, full immunisation coverage\nrose to 93.3% in which district of Bihar?","opts":["Lakhisarai","Sheikhpura","Khagaria","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Lakhisarai. The figure is from the National Family Health Survey, 2023-24.","districts":["Lakhisarai"]},{"id":59,"section":"Economy, rankings and district firsts","q":"Which district rose from the 32nd to the 4th\nposition in Bihar in the Poshan Tracker ranking?","opts":["Kishanganj","Araria","Supaul","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Araria. Araria also has the highest maize productivity in Bihar.","districts":["Araria"]},{"id":60,"section":"Economy, rankings and district firsts","q":"Which of the following districts of Bihar is/are\namong the cyber-crime hotspots of India?","opts":["Nawada","Nalanda","Sheikhpura","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. All three: Nawada 2nd, Nalanda 4th, Sheikhpura 15th in India.","districts":["Nawada","Nalanda","Sheikhpura"]},{"id":61,"section":"Economy, rankings and district firsts","q":"Consider the following statements about the first\nmunicipal bond of Bihar:\n1. It was issued by Gaya Municipal Corporation.\n2. It was listed on the National Stock Exchange\n(NSE).\n3. It got an AA rating.\nSelect the correct answer using the codes given\nbelow:","opts":["1 and 2 are correct","1 and 3 are correct","2 and 3 are correct","Only 2 is correct","Not attempted"],"ans":"C","exp":"(C) 2 and 3 are correct. It was issued by Patna Municipal Corporation, so statement 1 is wrong.","districts":["Patna"]},{"id":62,"section":"Economy, rankings and district firsts","q":"The first sea shipment of GI-tagged Mithila\nmakhana sent from Purnia went to which of the\nfollowing?","opts":["Greece","Dubai","Australia","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Dubai. A later sea shipment, of makhana from Darbhanga, went to Australia.","districts":["Purnia"]},{"id":63,"section":"Economy, rankings and district firsts","q":"The sea shipment of GI-tagged Mithila makhana\nfrom Bihar to Australia was facilitated by:","opts":["APEDA","NAFED","FSSAI","More than one of the above","Not attempted"],"ans":"A","exp":"(A) APEDA. APEDA promotes exports of farm and processed food products.","districts":["Darbhanga"]},{"id":64,"section":"Economy, rankings and district firsts","q":"Telkap Gram Panchayat, which won the second\nprize of the Nanaji Deshmukh Best Gram Panchayat\naward, is in which district?","opts":["Bhojpur","Begusarai","Rohtas","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Rohtas. The award is one of the National Panchayat Awards.","districts":["Rohtas"]},{"id":65,"section":"Schemes, projects and infrastructure","q":"‘Nitish Setu’, inaugurated by the Prime Minister in\n2026, connects which of the following?","opts":["Kachchi Dargah and Bidupur","Digha and Sonepur","Bakhtiyarpur and Tajpur","More than one of the above","Not attempted Bihar Current Affairs Mock | 4 of 15"],"ans":"A","exp":"(A) Kachchi Dargah and Bidupur. Kachchi Dargah is in Patna and Bidupur in Vaishali.","districts":["Vaishali","Patna"]},{"id":66,"section":"Schemes, projects and infrastructure","q":"Consider the following statements about Nitish\nSetu:\n1. It is a six-lane extradosed cable-stayed bridge.\n2. The length of its main bridge is 9.76 km.\n3. It is built over the river Gandak.\nSelect the correct answer using the codes given\nbelow:","opts":["1 and 2 are correct","1 and 3 are correct","2 and 3 are correct","More than one of the above","Not attempted"],"ans":"A","exp":"(A) 1 and 2 are correct. It is over the Ganga, so statement 3 is wrong.","districts":["Vaishali"]},{"id":67,"section":"Schemes, projects and infrastructure","q":"Which of the following is Bihar’s first river-linking\nproject to be opened?","opts":["Kosi–Mechi link","Bagmati–Burhi Gandak link","Sone–Falgu link","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Bagmati–Burhi Gandak link. The Belwa–Minapur Link Channel joins the Bagmati and the Burhi Gandak.","districts":["Sheohar"]},{"id":68,"section":"Schemes, projects and infrastructure","q":"Consider the following statements about the\nBelwa–Minapur Link Channel:\n1. It is 48.80 km long.\n2. Belwa is in Piprahi block of Sheohar district.\n3. Minapur is in Muzaffarpur district.\nSelect the correct answer using the codes given\nbelow:","opts":["1 and 2 are correct","1 and 3 are correct","2 and 3 are correct","Only 3 is correct","Not attempted"],"ans":"C","exp":"(C) 2 and 3 are correct. It is 68.80 km long, so statement 1 is wrong.","districts":["Sheohar"]},{"id":69,"section":"Schemes, projects and infrastructure","q":"Phase 1 of which river-link project was launched by\nthe Prime Minister from Purnia?","opts":["Bagmati–Burhi Gandak","Kosi–Mechi","Sone–Falgu","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Kosi–Mechi. The 71st paper asked its four districts: Araria, Purnia, Kishanganj and Katihar.","districts":["Purnia"]},{"id":70,"section":"Schemes, projects and infrastructure","q":"Which of the following districts has/have been\nchosen for a nuclear power plant of 2,800 MW in\nBihar?","opts":["Banka","Siwan","Munger","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. Bhitiya in Banka and Talhar (Raghunathpur) in Siwan.","districts":["Banka","Siwan"]},{"id":71,"section":"Schemes, projects and infrastructure","q":"Consider the following statements about the\nproposed nuclear power plants in Bihar:\n1. The plant at Bhitiya (Banka) will be set up by\nNTPC.\n2. Each plant will have two units of 700 MW.\n3. The plant at Talhar (Siwan) will be set up by\nNPCIL.\nSelect the correct answer using the codes given\nbelow:","opts":["1 and 2 are correct","1 and 3 are correct","2 and 3 are correct","Only 1 is correct","Not attempted"],"ans":"B","exp":"(B) 1 and 3 are correct. Each plant will have four units of 700 MW, that is 2,800 MW.","districts":["Banka","Siwan"]},{"id":72,"section":"Schemes, projects and infrastructure","q":"India’s largest solar plant with battery storage has\nbeen set up at Kajra in which district of Bihar?","opts":["Lakhisarai","Banka","Jamui","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Lakhisarai. Phase 1 (185 MW) is running.","districts":["Lakhisarai"]},{"id":73,"section":"Schemes, projects and infrastructure","q":"The floating solar power plant at Phulwaria Dam,\ninaugurated by the Prime Minister, is in which\ndistrict?","opts":["Nawada","Darbhanga","Gaya","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Nawada. Bihar’s first floating solar plant, asked in the 68th paper, is at Kadirabad, Darbhanga.","districts":["Nawada"]},{"id":74,"section":"Schemes, projects and infrastructure","q":"The capacity of the Pirpainti Thermal Power Project\nin Bhagalpur is being doubled to:","opts":["2,400 MW","2,800 MW","3,600 MW","4,800 MW","Not attempted"],"ans":"D","exp":"(D) 4,800 MW. It was planned for 2,400 MW. Adani Power is the developer.","districts":["Bhagalpur"]},{"id":75,"section":"Schemes, projects and infrastructure","q":"National Expressway-9, Bihar’s first expressway\nfully within the state, will run between:","opts":["Patna and Bettiah","Hajipur and Purnia","Buxar and Bhagalpur","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Hajipur and Purnia. Six lanes, 250 km. It ends at Hansdah in Purnia.","districts":["Vaishali","Purnia"]},{"id":76,"section":"Schemes, projects and infrastructure","q":"The proposed Buxar–Bhagalpur six-lane\nexpressway will pass through how many districts\nof Bihar?","opts":["7","9","11","13","Not attempted"],"ans":"D","exp":"(D) 13. It passes through 13 districts. The Amas– Darbhanga Expressway passes through 7.","districts":["Buxar","Bhagalpur"]},{"id":77,"section":"Schemes, projects and infrastructure","q":"Match List-I with List-II.\nList-I (Highway) List-II (Project)\n(a) NH-139W\n(1) Amas–Darbhanga Expressway\n(b) NH-119D\n(2) Ram-Janaki Corridor\n(c) NH-727AA\n(3) Patna–Bettiah Highway\n(d) NH-227A\n(4) Gandak bridge, Bettiah–Sevrahi\nSelect the correct answer using the code given\nbelow:\na\nb c\nd","opts":["3 1 4 2","1 3 4 2","3 1 2 4","4 2 1 3","Not attempted"],"ans":"A","exp":"(A) NH-139W Patna–Bettiah, NH-119D Amas– Darbhanga, NH-727AA Gandak bridge, NH-227A Ram- Janaki Corridor.","districts":["West Champaran","Darbhanga","Sitamarhi"]},{"id":78,"section":"Schemes, projects and infrastructure","q":"Which of the following road projects is/are\ncorrectly matched?","opts":["Narayani Path – Sonepur to Gopalganj","Vishwamitra Path – Maner to Buxar","Ganga-Ambika Path – Digha to Mokama","More than one of the above","Not attempted Bihar Current Affairs Mock | 5 of 15"],"ans":"D","exp":"(D) More than one of the above. A and B are correct. The Ganga-Ambika Path runs from Bidupur to Dighwara.","districts":["Gopalganj","Buxar","Vaishali"]},{"id":79,"section":"Schemes, projects and infrastructure","q":"Which of the following is NOT among the stations\nof the Varanasi–Patna–Siliguri bullet train corridor\nin Bihar?","opts":["Buxar","Begusarai","Bhagalpur","Khagaria","Not attempted"],"ans":"C","exp":"(C) Bhagalpur. Buxar, Patna, Begusarai, Khagaria and Katihar are on the corridor.","districts":["Buxar","Begusarai","Khagaria","Katihar"]},{"id":80,"section":"Schemes, projects and infrastructure","q":"The Saryu-Kamala Express, running between\nAyodhya and Janakpur, enters Nepal through\nwhich place in Bihar?","opts":["Raxaul","Jaynagar","Jogbani","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Jaynagar. Jaynagar is in Madhubani district.","districts":["Madhubani"]},{"id":81,"section":"Schemes, projects and infrastructure","q":"Which is the fourth operational airport of Bihar?","opts":["Purnia","Bihta","Darbhanga","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Purnia. The first three are Patna, Gaya and Darbhanga.","districts":["Purnia"]},{"id":82,"section":"Schemes, projects and infrastructure","q":"At which of the following places has the Bihar\nCabinet approved a new airport?","opts":["Sabeya (Gopalganj)","Forbesganj (Araria)","Ulao (Begusarai)","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. All three were approved, along with Chhapra and Kishanganj.","districts":["Gopalganj","Araria","Begusarai"]},{"id":83,"section":"Schemes, projects and infrastructure","q":"The foundation stone of Patahi Airport was laid by\nthe Prime Minister in November 2026. It is in which\ndistrict?","opts":["Saharsa","East Champaran","Muzaffarpur","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Muzaffarpur. The date was 21 November 2026.","districts":["Muzaffarpur"]},{"id":84,"section":"Schemes, projects and infrastructure","q":"Darbhanga Airport is to be named after whom?","opts":["Maharaja Kameshwar Singh","Vidyapati","Karpoori Thakur","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Vidyapati. He was a Maithili poet. A memorial to him is at Bisfi, Madhubani.","districts":["Darbhanga"]},{"id":85,"section":"Schemes, projects and infrastructure","q":"Ajgaibinath Dham Greenfield Airport has been\nproposed at which place?","opts":["Sonepur","Birpur","Sultanganj","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Sultanganj. Sultanganj is in Bhagalpur. Sonepur’s airport is planned at Dariyapur Chanwar.","districts":["Bhagalpur"]},{"id":86,"section":"Schemes, projects and infrastructure","q":"Bihar’s first Aerocity is to be developed at which\nplace?","opts":["Bodh Gaya","Bihta (Patna)","Hariharnathpur (Sonepur)","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Hariharnathpur (Sonepur). It is near the planned Sonepur Greenfield International Airport.","districts":["Saran"]},{"id":87,"section":"Schemes, projects and infrastructure","q":"Between which two ghats of Patna was the electric\nWater Metro started on the Ganga?","opts":["Collectorate Ghat and Danapur Ghat","Minar Ghat (Digha) and Gandhi Ghat","Gandhi Ghat and Gai Ghat","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Minar Ghat (Digha) and Gandhi Ghat. The Water Metro is electric. Kochi had India’s first.","districts":["Patna"]},{"id":88,"section":"Schemes, projects and infrastructure","q":"Which of the following cities has/have been\nannounced as a Ship Repair Hub in the Union\nBudget 2026-27?","opts":["Varanasi","Patna","Bhagalpur","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. Varanasi and Patna, for inland waterways.","districts":["Patna"]},{"id":89,"section":"Schemes, projects and infrastructure","q":"The Kalughat Intermodal Terminal in Saran district\nis situated on which National Waterway?","opts":["National Waterway-2","National Waterway-3","National Waterway-1","More than one of the above","Not attempted"],"ans":"C","exp":"(C) National Waterway-1. National Waterway-1 is on the Ganga.","districts":["Saran"]},{"id":90,"section":"Schemes, projects and infrastructure","q":"Bihar’s first highway motel has been set up at\nAsanpur Kupaha on NH-27 in which district?","opts":["Supaul","Madhubani","Araria","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Supaul. NH-27 passes through Supaul.","districts":["Supaul"]},{"id":91,"section":"Schemes, projects and infrastructure","q":"As per the Sone water pact, which cleared the way\nfor the Indrapuri Reservoir, the shares of Bihar and\nJharkhand are _____ and _____ million acre-feet\nrespectively.","opts":["5.75, 2","2, 5.75","7.75, 5.75","More than one of the above","Not attempted"],"ans":"A","exp":"(A) 5.75, 2. The pact was between Bihar and Jharkhand.","districts":["Rohtas"]},{"id":92,"section":"Schemes, projects and infrastructure","q":"Which of the following places will get drinking\nwater under the Son river project?","opts":["Dehri","Sasaram","Aurangabad","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. All three will be covered.","districts":["Rohtas","Aurangabad"]},{"id":93,"section":"Schemes, projects and infrastructure","q":"Gaya Ji Dam, India’s longest rubber dam, is built on\nwhich river?","opts":["Punpun","Falgu","Son","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Falgu. It is in Gaya.","districts":["Gaya"]},{"id":94,"section":"Schemes, projects and infrastructure","q":"Which of the following places in Bihar has/have\nbeen chosen for a Special Economic Zone (SEZ)?","opts":["Kumarbagh","Nawanagar","Dobhi","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. Kumarbagh and Nawanagar. Dobhi has an Integrated Manufacturing Cluster.","districts":["West Champaran","Buxar"]},{"id":95,"section":"Schemes, projects and infrastructure","q":"The Integrated Manufacturing Cluster at Dobhi\n(Gaya) is part of which industrial corridor?","opts":["Delhi–Mumbai","East Coast","Amritsar–Kolkata","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Amritsar–Kolkata. Dobhi is in Gaya district.","districts":["Gaya"]},{"id":96,"section":"Schemes, projects and infrastructure","q":"Bihar’s first Mega Leather, Footwear and\nAccessories Cluster has been opened at which\nplace?","opts":["Chewara, Sheikhpura","Bhediyadangi, Kishanganj","Mahwal, Muzaffarpur","More than one of the above","Not attempted Bihar Current Affairs Mock | 6 of 15"],"ans":"C","exp":"(C) Mahwal, Muzaffarpur. Mahwal is in Motipur. Bhediyadangi has the first leather tannery cluster.","districts":["Muzaffarpur"]},{"id":97,"section":"Schemes, projects and infrastructure","q":"Match List-I with List-II.\nList-I (New sugar mill)\nList-II (District)\n(a) Taraiya\n(1) Darbhanga\n(b) Sakri\n(2) Nawada\n(c) Raiyam\n(3) Saran\n(d) Warisaliganj\n(4) Madhubani\nSelect the correct answer using the code given\nbelow:\na\nb c\nd","opts":["3 1 4 2","3 4 1 2","2 4 1 3","4 3 1 2","Not attempted"],"ans":"B","exp":"(B) The fifth new mill is at Motipur in Muzaffarpur.","districts":["Muzaffarpur","Darbhanga","Madhubani"]},{"id":98,"section":"Schemes, projects and infrastructure","q":"Which was the first sugar mill of Bihar, set up in\n1904 and now to be reopened?","opts":["Marhowrah","Chanpatia","Sasamusa","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Marhowrah. It is in Saran. Chanpatia and Sasamusa mills are also to reopen.","districts":["Saran"]},{"id":99,"section":"Schemes, projects and infrastructure","q":"Bihar’s first compressed biogas (CBG) plant has\nbeen set up at which place?","opts":["Barauni, Begusarai","Ramchak Bairia, Patna","Kumarbagh, West Champaran","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Kumarbagh, West Champaran. Kumarbagh will also have an SEZ. Ramchak Bairia will have a waste-to- energy plant.","districts":["West Champaran"]},{"id":100,"section":"Schemes, projects and infrastructure","q":"One of Asia’s largest grain-based ethanol plants is\ncoming up at Urwa, Chakai, in which district?","opts":["Jamui","Kaimur","Buxar","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Jamui. It is being set up by Ankur Biochem.","districts":["Jamui"]},{"id":101,"section":"Schemes, projects and infrastructure","q":"Which of the following minerals is/are correctly\nmatched with the place in Bihar?","opts":["Copper, lead and zinc – Pindara (Banka)","Magnetite – Majos (Jamui)","Glauconite – Rohtas","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. All three are correct.","districts":["Banka","Jamui","Rohtas"]},{"id":102,"section":"Schemes, projects and infrastructure","q":"Shaheed Jubba Sahni Architecture and Civil\nEngineering University will be set up in which\ndistrict?","opts":["Darbhanga","Bhagalpur","Muzaffarpur","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Muzaffarpur. It comes under the Bihar Special Universities Act, 2026.","districts":["Muzaffarpur"]},{"id":103,"section":"Schemes, projects and infrastructure","q":"The Artificial Intelligence and Computer Science\nUniversity at Bhagalpur is named after whom?","opts":["Dr Syama Prasad Mookerjee","Dr A.P.J. Abdul Kalam","Dr Rajendra Prasad","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Dr Syama Prasad Mookerjee. It comes under the Bihar Special Universities Act, 2026.","districts":["Bhagalpur"]},{"id":104,"section":"Schemes, projects and infrastructure","q":"‘PARAM Rudra’, the first supercomputer of Bihar,\nhas been set up at which institute?","opts":["IIIT Bhagalpur","NIT Patna","IIT Patna","More than one of the above","Not attempted"],"ans":"C","exp":"(C) IIT Patna. IIT Patna will also have an AI Centre of Excellence and a Research Park.","districts":["Patna"]},{"id":105,"section":"Schemes, projects and infrastructure","q":"India’s third NIFTEM is to be set up in which district\nof Bihar?","opts":["Patna","Vaishali","Purnia","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Vaishali. The site is Jafarpatti, Rajapakar.","districts":["Vaishali"]},{"id":106,"section":"Schemes, projects and infrastructure","q":"Villages of which tribe were chosen first under the\nMukhyamantri Homestay Scheme?","opts":["Oraon","Tharu","Santhal","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Tharu. Four Tharu villages near Valmiki Tiger Reserve.","districts":["West Champaran"]},{"id":107,"section":"Schemes, projects and infrastructure","q":"At which of the following places was the National\nMakhana Board launched by the Prime Minister?","opts":["Darbhanga","Madhubani","Saharsa","None of the above","Not attempted"],"ans":"D","exp":"(D) None of the above. It was launched at Purnia.","districts":["Purnia"]},{"id":108,"section":"Schemes, projects and infrastructure","q":"Government ITIs of Bihar are to be upgraded with\nTata Technologies under which scheme?","opts":["PM RAHAT","PM-SETU","BHAVYA","More than one of the above","Not attempted"],"ans":"B","exp":"(B) PM-SETU. PM-SETU is for ITIs, PM RAHAT for accident treatment and BHAVYA for industrial parks.","districts":["Madhubani"]},{"id":109,"section":"Schemes, projects and infrastructure","q":"Katihar became the first district of Bihar to give\npre-approval under the PM RAHAT scheme. This\nscheme is related to:","opts":["Free rations for pregnant women","Relief to flood victims","Cashless treatment of accident victims","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Cashless treatment of accident victims. Katihar was the first in Bihar to give pre-approval.","districts":["Katihar"]},{"id":110,"section":"Schemes, projects and infrastructure","q":"Which of the following districts cleared the\nfilariasis survey (TAS-1) and stopped mass drug\nadministration?","opts":["Araria","Supaul","Madhepura","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. All three cleared TAS- 1.","districts":["Araria","Supaul","Madhepura"]},{"id":111,"section":"Schemes, projects and infrastructure","q":"India’s first Victim Rights Centre has been opened\nin which city?","opts":["Patna","New Delhi","Lucknow","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Patna. It was opened by Chief Justice of India Surya Kant.","districts":["Patna"]},{"id":112,"section":"Schemes, projects and infrastructure","q":"Bihar’s first Fish Brood Bank has been set up under\nPMMSY in which district?","opts":["Sitamarhi","Bhojpur","Madhubani","More than one of the above","Not attempted Bihar Current Affairs Mock | 7 of 15"],"ans":"A","exp":"(A) Sitamarhi. At Raghopur Bakhri, Dumra. Bhojpur has the Integrated Aqua Park.","districts":["Sitamarhi"]},{"id":113,"section":"Places, GI tags and events","q":"Which of the following from Bihar has/have got the\nGeographical Indication (GI) tag in 2026?","opts":["Bawan Buti saree","Patharkatti stone craft","Pidhiya painting","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. All three got the tag.","districts":["Nalanda","Gaya","Bhojpur"]},{"id":114,"section":"Places, GI tags and events","q":"Pidhiya painting, a folk art of women, belongs to\nwhich district of Bihar?","opts":["Bhojpur","Bhagalpur","Madhubani","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Bhojpur. Pidhiya is from Bhojpur. Bhagalpur is known for Manjusha.","districts":["Bhojpur"]},{"id":115,"section":"Places, GI tags and events","q":"The name ‘Bawan Buti’ of the GI-tagged saree of\nNalanda refers to:","opts":["52 weavers","52 motifs","52 colours","More than one of the above","Not attempted"],"ans":"B","exp":"(B) 52 motifs. Bawan means 52; the saree has 52 motifs.","districts":["Nalanda"]},{"id":116,"section":"Places, GI tags and events","q":"For which sweet of Sitamarhi has work been\nstarted to get a GI tag?","opts":["Balushahi","Khaja","Tilkut","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Balushahi. Khaja is linked with Silao (Nalanda) and Tilkut with Gaya.","districts":["Sitamarhi"]},{"id":117,"section":"Places, GI tags and events","q":"Consider the following statements about Gogabil\nLake:\n1. It is the 6th Ramsar site of Bihar.\n2. It is Bihar’s first community reserve.\n3. It is situated in Purnia district.\nSelect the correct answer using the codes given\nbelow:","opts":["1 and 2 are correct","1 and 3 are correct","2 and 3 are correct","More than one of the above","Not attempted"],"ans":"A","exp":"(A) 1 and 2 are correct. It is in Katihar. It is India’s 94th Ramsar site and an ox-bow lake.","districts":["Katihar"]},{"id":118,"section":"Places, GI tags and events","q":"Which of the following wetlands of Bihar has only\nbeen proposed and is NOT yet a Ramsar site?","opts":["Udaipur Jheel","Gokul Jalashay","Nakti","Ghatora","Not attempted"],"ans":"D","exp":"(D) Ghatora. Ghatora is in Bhagalpur. The other three are already Ramsar sites.","districts":["Bhagalpur"]},{"id":119,"section":"Places, GI tags and events","q":"Match List-I with List-II.\nList-I (Ramsar site)\nList-II (District)\n(a) Kanwar Lake\n(1) Jamui\n(b) Nagi\n(2) West Champaran\n(c) Gokul Jalashay\n(3) Begusarai\n(d) Udaipur Jheel\n(4) Buxar\nSelect the correct answer using the code given\nbelow:\na\nb c\nd","opts":["3 1 2 4","1 3 4 2","3 1 4 2","4 1 3 2","Not attempted"],"ans":"C","exp":"(C) Kanwar: Begusarai. Nagi and Nakti: Jamui. Gokul: Buxar. Udaipur: West Champaran.","districts":["Begusarai","Jamui","Buxar","West Champaran"]},{"id":120,"section":"Places, GI tags and events","q":"Which of the following has been proposed as the\nsecond tiger reserve of Bihar?","opts":["Rajgir","Kaimur","Bhimbandh","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Kaimur. Final approval of the NTCA is awaited.","districts":["Kaimur"]},{"id":121,"section":"Places, GI tags and events","q":"Tigress T138 of Valmiki Tiger Reserve was released\nin which tiger reserve?","opts":["Palamau","Sundarbans","Sanjay-Dubri","None of the above","Not attempted"],"ans":"D","exp":"(D) None of the above. She was released in Buxa Tiger Reserve, West Bengal: Bihar’s first interstate tigress translocation.","districts":["West Champaran"]},{"id":122,"section":"Places, GI tags and events","q":"The vulture conservation and breeding centre\ncoming up in Valmiki Tiger Reserve will be India’s:","opts":["7th","8th","9th","10th","Not attempted"],"ans":"C","exp":"(C) 9th. It will be in the Gonauli range.","districts":["West Champaran"]},{"id":123,"section":"Places, GI tags and events","q":"The Gandak is India’s second largest habitat of\ngharials after which river?","opts":["Son","Chambal","Girwa","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Chambal. The Chambal has the largest habitat of gharials.","districts":["West Champaran"]},{"id":124,"section":"Places, GI tags and events","q":"Bihar’s first elephant corridor is in which district?","opts":["Rohtas","West Champaran","Jamui","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Jamui. The 46-km Jamui–Jhajha–Chakai stretch.","districts":["Jamui"]},{"id":125,"section":"Places, GI tags and events","q":"Which institute dated the banyan tree of Munger,\nthe world’s oldest accurately dated banyan?","opts":["Birbal Sahni Institute of Palaeosciences, Lucknow","Botanical Survey of India, Kolkata","Forest Research Institute, Dehradun","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Birbal Sahni Institute of Palaeosciences, Lucknow. It is about 700 years old. The Forest Research Institute checked the Bodhi Tree.","districts":["Munger"]},{"id":126,"section":"Places, GI tags and events","q":"Ranivas Mound, declared a site of national\nimportance under the AMASR Act, 1958, is in which\ndistrict?","opts":["Vaishali","East Champaran","West Champaran","More than one of the above","Not attempted"],"ans":"B","exp":"(B) East Champaran. The mound is at Kesariya.","districts":["East Champaran"]},{"id":127,"section":"Places, GI tags and events","q":"Where in Bihar did the ASI find a 2,500-year-old\nurban site with NBPW and punch-marked coins?","opts":["Khajura Hill, Kaimur","Balirajgarh, Madhubani","Telhara, Nalanda","More than one of the above","Not attempted Bihar Current Affairs Mock | 8 of 15"],"ans":"B","exp":"(B) Balirajgarh, Madhubani. The site also has Shunga- Kushan walls. Khajura Hill has a Pala-period temple.","districts":["Madhubani"]},{"id":128,"section":"Places, GI tags and events","q":"Match List-I with List-II.\nList-I (Dam/Lake)\nList-II (District)\n(a) Odhani Dam\n(1) Munger\n(b) Kukurjhap Dam\n(2) Kaimur\n(c) Karamchat Dam\n(3) Banka\n(d) Kharagpur Lake\n(4) Jamui\nSelect the correct answer using the code given\nbelow:\na\nb c d","opts":["3 4 2 1","4 3 2 1","3 4 1 2","1 4 2 3","Not attempted"],"ans":"A","exp":"(A) Odhani Dam has Bihar’s first Water Sports Academy. Karamchat is also called Durgawati Dam.","districts":["Banka","Jamui","Kaimur","Munger"]},{"id":129,"section":"Places, GI tags and events","q":"In a 2026 ranking of museums, Bihar Museum was\nplaced _____ in the world and _____ in Asia.","opts":["9th, 1st","5th, 1st","9th, 3rd","More than one of the above","Not attempted"],"ans":"A","exp":"(A) 9th, 1st. India’s first tunnel linking two museums is also being built in Patna.","districts":["Patna"]},{"id":130,"section":"Places, GI tags and events","q":"The world’s largest Shivling has been installed at\nwhich place in Bihar?","opts":["Hariharnath Temple, Saran","Ratneshwarnath Temple, Munger","Virat Ramayan Temple, East Champaran","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Virat Ramayan Temple, East Champaran. It is at Kaithwalia: 33 feet high, 210 tonnes.","districts":["East Champaran"]},{"id":131,"section":"Places, GI tags and events","q":"Which village is Bihar’s first Craft Village?","opts":["Raiyam","Jitwarpur","Ranti","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Jitwarpur. It is known for Madhubani painting. Ranti will be the second.","districts":["Madhubani"]},{"id":132,"section":"Places, GI tags and events","q":"The International Buddhist Conference 2026 was\nheld in which of the following places?","opts":["Bodh Gaya","Vaishali","Rajgir","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Vaishali. The venue was Buddha Samyak Darshan Museum, with delegates of 22 countries.","districts":["Vaishali"]},{"id":133,"section":"Places, GI tags and events","q":"Consider the following statements about the\nHarihar Kshetra Sonepur Mela:\n1. It is held at the confluence of the Ganga and the\nGandak.\n2. In 2026 it was held for 45 days.\n3. It has been included under Swadesh Darshan\n2.0.\nSelect the correct answer using the codes given\nbelow:","opts":["1 and 2 are correct","1 and 3 are correct","2 and 3 are correct","Only 1 is correct","Not attempted"],"ans":"B","exp":"(B) 1 and 3 are correct. It was held for 32 days, from 22 November to 23 December.","districts":["Saran"]},{"id":134,"section":"Places, GI tags and events","q":"Which of the following has/have been opened at\nRajgir?","opts":["Rajgir International Cricket Stadium","Royal Bhutan Buddhist Temple","Adiyogi Centre","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. A and B. The Adiyogi Centre is at Tarapur, Munger.","districts":["Nalanda","Munger"]},{"id":135,"section":"Places, GI tags and events","q":"India will host a university conclave of the East Asia\nSummit in 2027 at which university?","opts":["Patna University","Vikramshila Central University","Nalanda University","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Nalanda University. The university is at Rajgir.","districts":["Nalanda"]},{"id":136,"section":"Places, GI tags and events","q":"Bihar’s second glass bridge is at which place?","opts":["Rajgir, Nalanda","Matsyagandha Lake, Saharsa","Ajgaibinath Dham, Bhagalpur","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Ajgaibinath Dham, Bhagalpur. The first is at Rajgir. Matsyagandha Lake is to get one later.","districts":["Bhagalpur"]},{"id":137,"section":"Places, GI tags and events","q":"Bihar’s second zoo and safari has been planned at\nRaniganj Vriksh Vatika in which district?","opts":["Araria","Gaya","Purnia","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Araria. Raniganj is in Araria. The third zoo is planned in Gaya.","districts":["Araria"]},{"id":138,"section":"Places, GI tags and events","q":"‘Unmesha’, Asia’s largest literature festival, was\nheld in which city of Bihar?","opts":["Patna","Darbhanga","Gaya","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Patna. The first Gender Literature Festival, asked earlier, was also held in Patna.","districts":["Patna"]},{"id":139,"section":"Places, GI tags and events","q":"Which of the following ‘first in India’ museums\nis/are planned in Patna?","opts":["Bridge Museum","Energy Museum","Rail Museum","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. Bridge Museum near Nitish Setu and Energy Museum at the Karbigahiya thermal plant.","districts":["Patna"]},{"id":140,"section":"Places, GI tags and events","q":"The Presidents of which of the following countries\nprayed at Mahabodhi Temple in 2026?","opts":["Vietnam","Myanmar","Paraguay","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. To Lam (Vietnam) and Min Aung Hlaing (Myanmar).","districts":["Gaya"]},{"id":141,"section":"Office holders and administration","q":"Which of the following is/are true about Samrat\nChoudhary?","opts":["He is the 24th Chief Minister of Bihar","He is the first Chief Minister of Bihar from the BJP","He is the MLA from Bankipur","More than one of the above","Not attempted"],"ans":"D","exp":"(D) More than one of the above. A and B are true. He is the MLA from Tarapur.","districts":["Munger"]},{"id":142,"section":"Office holders and administration","q":"Who is the Chief Justice of Patna High Court?","opts":["Justice Meenakshi Madan Rai","Justice Sanjay Karol","Justice V. Kameswar Rao","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Justice V. Kameswar Rao. He is the 49th Chief Justice.","districts":["Patna"]},{"id":143,"section":"Office holders and administration","q":"Who has become the Chairperson of the Bihar\nPublic Service Commission (BPSC)?","opts":["Harjot Kaur Bamhrah","Dimpy Garg","Preeta Verma","More than one of the above","Not attempted Bihar Current Affairs Mock | 9 of 15"],"ans":"A","exp":"(A) Harjot Kaur Bamhrah. Dimpy Garg is General Manager of East Central Railway.","districts":["Patna"]},{"id":144,"section":"Office holders and administration","q":"Preeta Verma became the first woman in Bihar to\nhold charge of which of the following posts?","opts":["Advocate General","Chief Secretary","Director General of Police","More than one of the above","Not attempted"],"ans":"C","exp":"(C) Director General of Police. She held charge as DGP.","districts":["Patna"]},{"id":145,"section":"Office holders and administration","q":"Prashant Kishor of Jan Suraaj was elected to the\nBihar Legislative Assembly in 2026 from which\nconstituency?","opts":["Bankipur","Raghopur","Tarapur","More than one of the above","Not attempted"],"ans":"A","exp":"(A) Bankipur. It was a by-election.","districts":["Patna"]},{"id":146,"section":"Office holders and administration","q":"Who is the first member of Jan Suraaj in the Bihar\nLegislative Council?","opts":["Madan Mohan Jha","Suresh Prasad Rai","Prashant Kishor","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Suresh Prasad Rai. He won the Darbhanga Teachers’ seat.","districts":["Darbhanga"]},{"id":147,"section":"Office holders and administration","q":"Nitin Nabin has become the national president of\nthe BJP. What is his number in order?","opts":["10th","11th","12th","13th","Not attempted"],"ans":"C","exp":"(C) 12th. He was the MLA from Bankipur, Patna.","districts":["Patna"]},{"id":148,"section":"Office holders and administration","q":"Which of the following is NOT one of the four\nrevived police zones of Bihar?","opts":["Patna","Gaya","Darbhanga","Bhagalpur","Not attempted"],"ans":"B","exp":"(B) Gaya. The fourth zone is Muzaffarpur.","districts":["Patna","Muzaffarpur","Darbhanga","Bhagalpur"]},{"id":149,"section":"Office holders and administration","q":"1 Aney Marg, the residence of the Chief Minister of\nBihar, has been renamed as:","opts":["Seva Teerth","Lok Sevak Awas","Lok Niwas","More than one of the above","Not attempted"],"ans":"B","exp":"(B) Lok Sevak Awas. The house is in Patna.","districts":["Patna"]},{"id":150,"section":"Office holders and administration","q":"Which district of Bihar recently became a separate\njudicial district and got its first district court?","opts":["Arwal","Sheohar","Jehanabad","More than one of the above","Not attempted Bihar Current Affairs Mock | 10 of 15"],"ans":"A","exp":"(A) Arwal. Arwal is in Magadh division.","districts":["Arwal"]}];
+    const STORAGE_KEY = 'mnotes_bpsc_mock_150_v1';
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    const state = {
+      mode: 'practice', // 'practice' | 'exam'
+      submitted: false,
+      curId: 1,
+      answers: {},     // qid -> 'A'..'E'
+      review: {},      // qid -> true
+      bookmarks: {},   // qid -> true
+      secFilter: 'all',
+      statusFilter: 'all',
+      distFilter: 'all',
+      search: '',
+      timerSec: 7200
+    };
+    try {
+      const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (s.answers) state.answers = s.answers;
+      if (s.review) state.review = s.review;
+      if (s.bookmarks) state.bookmarks = s.bookmarks;
+      if (typeof s.curId === 'number') state.curId = s.curId;
+      if (typeof s.timerSec === 'number' && s.timerSec > 0) state.timerSec = s.timerSec;
+    } catch (e) {}
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers, review: state.review, bookmarks: state.bookmarks,
+          curId: state.curId, timerSec: state.timerSec
+        }));
+      } catch (e) {}
+    }
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    // Populate dropdowns
+    const secSel = document.getElementById('sec-filter');
+    const distSel = document.getElementById('dist-filter');
+    const sections = [...new Set(QUESTIONS.map(q => q.section))];
+    sections.forEach(sec => {
+      const n = QUESTIONS.filter(q => q.section === sec).length;
+      const o = document.createElement('option'); o.value = sec; o.textContent = `${sec} (${n})`;
+      secSel.appendChild(o);
+    });
+    const dists = [...new Set(QUESTIONS.flatMap(q => q.districts || []))].sort();
+    dists.forEach(d => {
+      const o = document.createElement('option'); o.value = d; o.textContent = d;
+      distSel.appendChild(o);
+    });
+
+    function getFiltered() {
+      const sq = state.search.trim().toLowerCase();
+      return QUESTIONS.filter(q => {
+        if (state.secFilter !== 'all' && q.section !== state.secFilter) return false;
+        if (state.distFilter !== 'all' && !(q.districts || []).includes(state.distFilter)) return false;
+        const a = state.answers[q.id];
+        if (state.statusFilter === 'unattempted' && a) return false;
+        if (state.statusFilter === 'correct' && !(a && a === q.ans)) return false;
+        if (state.statusFilter === 'wrong' && !(a && a !== 'E' && a !== q.ans)) return false;
+        if (state.statusFilter === 'review' && !state.review[q.id]) return false;
+        if (state.statusFilter === 'bookmarked' && !state.bookmarks[q.id]) return false;
+        if (sq && !(q.q + ' ' + q.opts.join(' ') + ' ' + q.exp + ' ' + q.section + ' ' + (q.districts||[]).join(' ')).toLowerCase().includes(sq)) return false;
+        return true;
+      });
+    }
+
+    function calcScore() {
+      let right = 0, wrong = 0, skippedE = 0, blank = 0;
+      QUESTIONS.forEach(q => {
+        const a = state.answers[q.id];
+        if (!a) blank++;
+        else if (a === 'E') skippedE++;
+        else if (a === q.ans) right++;
+        else wrong++;
+      });
+      const negWrong = wrong / 3;
+      const negBlank = state.mode === 'exam' ? (blank / 3) : 0;
+      const net = right - negWrong - negBlank;
+      return { right, wrong, skippedE, blank, net };
+    }
+
+    function renderStats() {
+      const sc = calcScore();
+      const box = document.getElementById('live-stats');
+      const revealScore = (state.mode === 'practice' || state.submitted);
+      if (revealScore) {
+        box.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-[#0d0f12] border border-[#f5b82e]/40 text-[#f5b82e] font-extrabold">Net: ${sc.net.toFixed(2)} / 150</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-bold">✓ ${sc.right}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 font-bold">✗ ${sc.wrong}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-500/20 text-slate-300 font-bold">(E) ${sc.skippedE}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-[#0d0f12] border border-[#2b303a] text-[#9ca3af]">Blank: ${sc.blank}</span>
+        `;
+      } else {
+        const answered = 150 - sc.blank;
+        box.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-[#f5b82e]/15 text-[#f5b82e] font-bold">Answered: ${answered} / 150</span>
+          <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 font-bold">Review: ${Object.keys(state.review).filter(k=>state.review[k]).length}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 font-bold">Blank Penalty: −${(sc.blank/3).toFixed(2)}</span>
+        `;
+      }
+    }
+
+    function renderPalette(list) {
+      document.getElementById('pal-count').textContent = list.length;
+      const grid = document.getElementById('palette-grid');
+      const reveal = (state.mode === 'practice' || state.submitted);
+      grid.innerHTML = list.map(q => {
+        const a = state.answers[q.id];
+        let cls = 'pal-btn';
+        if (q.id === state.curId) cls += ' cur';
+        if (a) {
+          if (a === 'E') cls += ' ans-skip';
+          else if (!reveal) cls += ' ans-exam';
+          else if (a === q.ans) cls += ' ans-ok';
+          else cls += ' ans-bad';
+        }
+        if (state.review[q.id]) cls += ' rev';
+        if (state.bookmarks[q.id]) cls += ' bmk';
+        return `<button class="${cls}" onclick="jumpTo(${q.id})">${q.id}</button>`;
+      }).join('');
+    }
+
+    function renderQuestion(list) {
+      const card = document.getElementById('q-card');
+      if (!list.length) {
+        card.innerHTML = `<div class="py-12 text-center space-y-3"><div class="text-2xl">🔍</div><div class="font-bold text-white">No questions match your filter.</div><button onclick="document.getElementById('clear-filters').click()" class="px-4 py-2 rounded-xl bg-[#f5b82e] text-[#111318] font-bold text-sm">Reset Filters</button></div>`;
+        return;
+      }
+      let pos = list.findIndex(q => q.id === state.curId);
+      if (pos < 0) { pos = 0; state.curId = list[0].id; }
+      const q = list[pos];
+      const chosen = state.answers[q.id] || null;
+      const reveal = (state.mode === 'practice' && chosen !== null) || state.submitted;
+      const isBmk = !!state.bookmarks[q.id];
+      const isRev = !!state.review[q.id];
+
+      const stemHtml = esc(q.q).replace(/\n/g, '<br/>');
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#232730]">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-[#f5b82e] text-[#111318] text-xs font-extrabold">Q${q.id} / 150</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#0d0f12] border border-[#2b303a] text-[#d1d5db] text-xs">${esc(q.section)}</span>
+            ${(q.districts||[]).map(d => `<span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[11px] font-semibold">${esc(d)}</span>`).join('')}
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleRev(${q.id})" class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition ${isRev ? 'bg-purple-500/25 border-purple-400 text-purple-200' : 'bg-[#0d0f12] border-[#2b303a] text-[#9ca3af] hover:text-white'}">⚑ Review</button>
+            <button onclick="toggleBmk(${q.id})" class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition ${isBmk ? 'bg-[#f5b82e]/20 border-[#f5b82e] text-[#f5b82e]' : 'bg-[#0d0f12] border-[#2b303a] text-[#9ca3af] hover:text-white'}">${isBmk ? '★ Saved' : '☆ Save'}</button>
+          </div>
+        </div>
+
+        <div class="text-[16px] sm:text-[18px] font-semibold text-white leading-relaxed">${stemHtml}</div>
+
+        <div class="space-y-2.5">
+          ${q.opts.map((opt, idx) => {
+            const L = LETTERS[idx];
+            let cls = 'bg-[#0f1218] border-[#2b303a] text-[#eef0f4] hover:border-[#f5b82e]/60';
+            let tag = '';
+            if (reveal) {
+              if (L === q.ans) { cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-100 font-bold'; tag = '<span class="ml-auto text-xs font-extrabold text-emerald-300">✓ Answer</span>'; }
+              else if (L === chosen && L !== 'E') { cls = 'bg-rose-500/20 border-rose-400 text-rose-100'; tag = '<span class="ml-auto text-xs font-extrabold text-rose-300">✗ −⅓</span>'; }
+              else if (L === chosen && L === 'E') { cls = 'bg-slate-500/25 border-slate-400 text-slate-200'; tag = '<span class="ml-auto text-xs font-bold text-slate-300">0 mark</span>'; }
+              else cls = 'bg-[#0f1218] border-[#232730] text-[#7c8496]';
+            } else if (L === chosen) {
+              cls = 'bg-[#f5b82e]/20 border-[#f5b82e] text-[#fff3c4] font-bold';
+              tag = '<span class="ml-auto text-xs font-bold text-[#f5b82e]">Selected</span>';
+            }
+            return `<button onclick="pickOpt(${q.id}, '${L}')" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl border ${cls} transition text-sm sm:text-[16px]">
+              <span class="w-7 h-7 rounded-lg bg-[#181c24] border border-[#2b303a] text-xs font-extrabold flex items-center justify-center shrink-0">${L}</span>
+              <span class="min-w-0">${esc(opt)}</span>
+              ${tag}
+            </button>`;
+          }).join('')}
+        </div>
+
+        ${reveal ? `
+          <div class="rounded-xl bg-[#0d0f12] border border-[#f5b82e]/40 p-4 space-y-1.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider ${chosen === q.ans ? 'text-emerald-300' : (chosen === 'E' ? 'text-slate-300' : (chosen ? 'text-rose-300' : 'text-[#f5b82e]'))}">
+              ${chosen === q.ans ? '✓ Correct (+1 Mark)' : (chosen === 'E' ? 'Skipped via (E) (0 Mark)' : (chosen ? '✗ Wrong (−⅓ Mark)' : 'Answer Key & Explanation'))}
+            </div>
+            <p class="text-sm sm:text-[15px] text-[#e5e7eb] leading-relaxed">${esc(q.exp)}</p>
+          </div>
+        ` : ''}
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#232730]">
+          <button onclick="moveQ(-1)" ${pos === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-[#1d212a] border border-[#2b303a] text-sm font-semibold text-[#d1d5db] hover:text-white disabled:opacity-35">← Prev</button>
+          ${chosen ? `<button onclick="clearAns(${q.id})" class="px-3 py-2 rounded-xl bg-[#0d0f12] border border-[#2b303a] text-xs font-semibold text-[#9ca3af] hover:text-rose-300">Clear response</button>` : `<span class="text-xs text-[#6b7280]">Tip: Mark (E) to avoid −⅓ blank penalty</span>`}
+          <button onclick="moveQ(1)" ${pos === list.length - 1 ? 'disabled' : ''} class="px-5 py-2 rounded-xl bg-[#f5b82e] text-[#111318] text-sm font-extrabold hover:bg-[#ffca4d] disabled:opacity-35">Next →</button>
+        </div>
+      `;
+    }
+
+    function renderScorecard() {
+      const box = document.getElementById('scorecard');
+      if (!state.submitted) { box.classList.add('hidden'); return; }
+      const sc = calcScore();
+      box.classList.remove('hidden');
+      const secRows = sections.map(sec => {
+        const qs = QUESTIONS.filter(q => q.section === sec);
+        let r = 0, w = 0, e = 0, b = 0;
+        qs.forEach(q => { const a = state.answers[q.id]; if (!a) b++; else if (a==='E') e++; else if (a===q.ans) r++; else w++; });
+        const net = r - (w/3) - (b/3);
+        return `<tr class="border-t border-[#232730]"><td class="px-3 py-2 font-semibold text-white">${esc(sec)}</td><td class="px-3 py-2 text-center text-emerald-300">${r}</td><td class="px-3 py-2 text-center text-rose-300">${w}</td><td class="px-3 py-2 text-center text-slate-300">${e}</td><td class="px-3 py-2 text-center text-[#9ca3af]">${b}</td><td class="px-3 py-2 text-right font-extrabold text-[#f5b82e]">${net.toFixed(2)}</td></tr>`;
+      }).join('');
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Final BPSC Scorecard</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">${sc.net.toFixed(2)} <span class="text-base text-[#9ca3af]">/ 150 Marks</span></div>
+            <p class="text-xs text-[#9ca3af] mt-1">Right: ${sc.right} (+${sc.right}) · Wrong: ${sc.wrong} (−${(sc.wrong/3).toFixed(2)}) · Blank: ${sc.blank} (−${(sc.blank/3).toFixed(2)}) · (E) Skipped: ${sc.skippedE} (0)</p>
+          </div>
+          <button onclick="state.statusFilter='wrong';document.getElementById('status-filter').value='wrong';render();" class="px-4 py-2 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200 text-xs font-bold hover:bg-rose-500/30">Review Wrong Questions</button>
+        </div>
+        <div class="overflow-x-auto scroll-thin rounded-xl border border-[#232730]">
+          <table class="w-full text-left text-xs sm:text-sm min-w-[520px]">
+            <thead class="bg-[#11141c] text-[11px] uppercase text-[#f5b82e]">
+              <tr><th class="px-3 py-2">Section</th><th class="px-3 py-2 text-center">Right</th><th class="px-3 py-2 text-center">Wrong</th><th class="px-3 py-2 text-center">(E)</th><th class="px-3 py-2 text-center">Blank</th><th class="px-3 py-2 text-right">Net</th></tr>
+            </thead>
+            <tbody>${secRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function render() {
+      const list = getFiltered();
+      renderStats();
+      renderScorecard();
+      renderQuestion(list);
+      renderPalette(list);
+      save();
+    }
+
+    window.pickOpt = (qid, L) => {
+      if (state.submitted) return;
+      state.answers[qid] = L;
+      render();
+    };
+    window.clearAns = (qid) => {
+      if (state.submitted) return;
+      delete state.answers[qid];
+      render();
+    };
+    window.toggleRev = (qid) => {
+      if (state.review[qid]) delete state.review[qid]; else state.review[qid] = true;
+      render();
+    };
+    window.toggleBmk = (qid) => {
+      if (state.bookmarks[qid]) delete state.bookmarks[qid]; else state.bookmarks[qid] = true;
+      render();
+    };
+    window.jumpTo = (qid) => { state.curId = qid; render(); };
+    window.moveQ = (dir) => {
+      const list = getFiltered();
+      const idx = list.findIndex(q => q.id === state.curId);
+      const n = idx + dir;
+      if (n >= 0 && n < list.length) { state.curId = list[n].id; render(); }
+    };
+
+    // Mode buttons
+    const mp = document.getElementById('mode-practice');
+    const me = document.getElementById('mode-exam');
+    const subBtn = document.getElementById('submit-exam-btn');
+    mp.addEventListener('click', () => {
+      state.mode = 'practice'; state.submitted = false;
+      mp.className = 'text-xs font-bold px-3 py-1 rounded-full bg-white text-[#0d0f12] transition';
+      me.className = 'text-xs font-bold px-3 py-1 rounded-full text-[#9ca3af] hover:text-white transition';
+      subBtn.classList.add('hidden'); render();
+    });
+    me.addEventListener('click', () => {
+      state.mode = 'exam'; state.submitted = false;
+      me.className = 'text-xs font-bold px-3 py-1 rounded-full bg-[#f5b82e] text-[#111318] transition';
+      mp.className = 'text-xs font-bold px-3 py-1 rounded-full text-[#9ca3af] hover:text-white transition';
+      subBtn.classList.remove('hidden'); render();
+    });
+    subBtn.addEventListener('click', () => {
+      const sc = calcScore();
+      if (confirm(`Submit Mock Test? (Blank: ${sc.blank} will lose −${(sc.blank/3).toFixed(2)} marks under new BPSC rule)`)) {
+        state.submitted = true;
+        if (tIv) { clearInterval(tIv); tIv = null; document.getElementById('timer-toggle').textContent = 'Done'; }
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // Filters
+    secSel.addEventListener('change', () => { state.secFilter = secSel.value; state.curId = (getFiltered()[0]?.id || 1); render(); });
+    document.getElementById('status-filter').addEventListener('change', (e) => { state.statusFilter = e.target.value; state.curId = (getFiltered()[0]?.id || 1); render(); });
+    distSel.addEventListener('change', () => { state.distFilter = distSel.value; state.curId = (getFiltered()[0]?.id || 1); render(); });
+    document.getElementById('q-search').addEventListener('input', (e) => { state.search = e.target.value; state.curId = (getFiltered()[0]?.id || 1); render(); });
+    document.getElementById('clear-filters').addEventListener('click', () => {
+      state.secFilter = 'all'; state.statusFilter = 'all'; state.distFilter = 'all'; state.search = '';
+      secSel.value = 'all'; distSel.value = 'all'; document.getElementById('status-filter').value = 'all'; document.getElementById('q-search').value = '';
+      render();
+    });
+    document.getElementById('reset-all-btn').addEventListener('click', () => {
+      if (confirm('Clear ALL attempted answers, review marks & bookmarks?')) {
+        state.answers = {}; state.review = {}; state.bookmarks = {}; state.submitted = false; state.curId = 1; state.timerSec = 7200;
+        updTimer(); render();
+      }
+    });
+
+    // 2-hour Timer
+    let tIv = null, tEnd = null;
+    const fmt = s => `${String(Math.floor(Math.max(0,s)/60)).padStart(2,'0')}:${String(Math.max(0,s)%60).padStart(2,'0')}`;
+    function updTimer() { document.getElementById('timer-display').textContent = fmt(state.timerSec); }
+    document.getElementById('timer-toggle').addEventListener('click', () => {
+      const tb = document.getElementById('timer-toggle');
+      if (tIv) { clearInterval(tIv); tIv = null; state.timerSec = Math.max(0, Math.round((tEnd-Date.now())/1000)); tEnd = null; tb.textContent = 'Resume'; save(); }
+      else { tEnd = Date.now() + state.timerSec*1000; tb.textContent = 'Pause'; tIv = setInterval(()=>{ state.timerSec=Math.max(0,Math.round((tEnd-Date.now())/1000)); updTimer(); if(state.timerSec<=0){clearInterval(tIv);tIv=null;tb.textContent='Time!';state.submitted=true;render();} }, 500); }
+    });
+    document.getElementById('timer-reset').addEventListener('click', () => {
+      if (tIv) { clearInterval(tIv); tIv = null; } tEnd = null; state.timerSec = 7200;
+      document.getElementById('timer-toggle').textContent = 'Start'; updTimer(); save();
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+      const k = e.key.toUpperCase();
+      if (['A','B','C','D','E'].includes(k) && !e.ctrlKey && !e.metaKey) {
+        if (k === 'B' && e.shiftKey) { toggleBmk(state.curId); return; }
+        pickOpt(state.curId, k);
+      } else if (e.key === 'ArrowRight') moveQ(1);
+      else if (e.key === 'ArrowLeft') moveQ(-1);
+      else if (k === 'R') toggleRev(state.curId);
+    });
+
+    updTimer();
+    render();
+  </script>
+</body>
+</html>
