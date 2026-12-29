@@ -125,7 +125,7 @@
       <aside class="lg:col-span-4 rounded-2xl bg-[#161920] border border-[#252932] p-4 space-y-3 lg:sticky lg:top-[80px]">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-white">Question Palette (<span id="pal-count">150</span>)</h2>
-          <span class="text-[11px] text-[#9ca3af]">Keys: A–E · ← → · R · Shift+B</span>
+          <span class="text-[11px] text-[#9ca3af]">Keys: A–E · Enter=Submit · ← → · R</span>
         </div>
         <div class="flex flex-wrap gap-2 text-[11px] text-[#9ca3af]">
           <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500/40 border border-emerald-400 inline-block"></i>Right/Done</span>
@@ -148,6 +148,7 @@
       submitted: false,
       curId: 1,
       answers: {},     // qid -> 'A'..'E'
+      submittedQ: {},  // qid -> true (Practice mode per-question submit)
       review: {},      // qid -> true
       bookmarks: {},   // qid -> true
       secFilter: 'all',
@@ -159,6 +160,7 @@
     try {
       const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       if (s.answers) state.answers = s.answers;
+      if (s.submittedQ) state.submittedQ = s.submittedQ;
       if (s.review) state.review = s.review;
       if (s.bookmarks) state.bookmarks = s.bookmarks;
       if (typeof s.curId === 'number') state.curId = s.curId;
@@ -168,12 +170,66 @@
     function save() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          answers: state.answers, review: state.review, bookmarks: state.bookmarks,
+          answers: state.answers, submittedQ: state.submittedQ, review: state.review, bookmarks: state.bookmarks,
           curId: state.curId, timerSec: state.timerSec
         }));
       } catch (e) {}
     }
     function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function formatStemHtml(raw) {
+      if (/List-I/i.test(raw) && /\(a\)/.test(raw) && /\(1\)/.test(raw)) {
+        const hdrMatch = raw.match(/List-I\s*\(([^)]+)\)\s*List-II\s*\(([^)]+)\)/i);
+        const h1 = hdrMatch ? `List-I (${hdrMatch[1].trim()})` : 'List-I';
+        const h2 = hdrMatch ? `List-II (${hdrMatch[2].trim()})` : 'List-II';
+        const leftItems = [];
+        const rightItems = [];
+        for (const ch of ['a', 'b', 'c', 'd']) {
+          const ml = raw.match(new RegExp(`\\(${ch}\\)\\s*([^\\n]+)`));
+          leftItems.push(ml ? `(${ch}) ${ml[1].trim()}` : '');
+        }
+        for (const n of ['1', '2', '3', '4']) {
+          const mr = raw.match(new RegExp(`\\(${n}\\)\\s*([^\\n]+)`));
+          rightItems.push(mr ? `(${n}) ${mr[1].trim()}` : '');
+        }
+        const rowsHtml = leftItems.map((l, i) => `
+          <tr class="border-t border-[#232730] ${i % 2 === 1 ? 'bg-[#131720]/70' : ''}">
+            <td class="px-3.5 py-2.5 text-[#eef0f4] font-semibold border-r border-[#232730]">${esc(l)}</td>
+            <td class="px-3.5 py-2.5 text-[#e5e7eb]">${esc(rightItems[i] || '')}</td>
+          </tr>`).join('');
+        return `
+          <div class="space-y-3">
+            <div class="font-bold text-white">Match List-I with List-II.</div>
+            <div class="overflow-x-auto rounded-xl border border-[#2b303a] bg-[#0f1218]">
+              <table class="w-full text-left border-collapse text-sm sm:text-[15px]">
+                <thead class="bg-[#161a24] text-[#f5b82e] border-b-2 border-[#f5b82e]/50">
+                  <tr>
+                    <th class="px-3.5 py-2.5 font-bold border-r border-[#232730] w-1/2">${esc(h1)}</th>
+                    <th class="px-3.5 py-2.5 font-bold w-1/2">${esc(h2)}</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+            <div class="text-sm text-[#9ca3af]">Select the correct answer using the code given below:</div>
+          </div>`;
+      }
+      // Cleanly format normal / statement-based questions
+      const cleaned = raw.replace(/\s*\n\s*(?=[a-z(,;:])/g, ' ');
+      return esc(cleaned).replace(/\n/g, '<br/>');
+    }
+    function formatOptHtml(opt) {
+      const m = String(opt).trim().match(/^([1-4])\s+([1-4])\s+([1-4])\s+([1-4])$/);
+      if (m) {
+        return `<span class="inline-flex flex-wrap items-center gap-2 font-mono text-sm">
+          <span class="px-2 py-0.5 rounded bg-[#181c24] border border-[#2b303a]"><b class="text-[#f5b82e]">a:</b> ${m[1]}</span>
+          <span class="px-2 py-0.5 rounded bg-[#181c24] border border-[#2b303a]"><b class="text-[#f5b82e]">b:</b> ${m[2]}</span>
+          <span class="px-2 py-0.5 rounded bg-[#181c24] border border-[#2b303a]"><b class="text-[#f5b82e]">c:</b> ${m[3]}</span>
+          <span class="px-2 py-0.5 rounded bg-[#181c24] border border-[#2b303a]"><b class="text-[#f5b82e]">d:</b> ${m[4]}</span>
+        </span>`;
+      }
+      return esc(opt);
+    }
+
 
     // Populate dropdowns
     const secSel = document.getElementById('sec-filter');
@@ -197,8 +253,8 @@
         if (state.distFilter !== 'all' && !(q.districts || []).includes(state.distFilter)) return false;
         const a = state.answers[q.id];
         if (state.statusFilter === 'unattempted' && a) return false;
-        if (state.statusFilter === 'correct' && !(a && a === q.ans)) return false;
-        if (state.statusFilter === 'wrong' && !(a && a !== 'E' && a !== q.ans)) return false;
+        if (state.statusFilter === 'correct' && !(a && (state.submitted || state.submittedQ[q.id]) && a === q.ans)) return false;
+        if (state.statusFilter === 'wrong' && !(a && (state.submitted || state.submittedQ[q.id]) && a !== 'E' && a !== q.ans)) return false;
         if (state.statusFilter === 'review' && !state.review[q.id]) return false;
         if (state.statusFilter === 'bookmarked' && !state.bookmarks[q.id]) return false;
         if (sq && !(q.q + ' ' + q.opts.join(' ') + ' ' + q.exp + ' ' + q.section + ' ' + (q.districts||[]).join(' ')).toLowerCase().includes(sq)) return false;
@@ -210,7 +266,8 @@
       let right = 0, wrong = 0, skippedE = 0, blank = 0;
       QUESTIONS.forEach(q => {
         const a = state.answers[q.id];
-        if (!a) blank++;
+        const counted = (state.mode === 'exam') || !!state.submittedQ[q.id];
+        if (!a || !counted) blank++;
         else if (a === 'E') skippedE++;
         else if (a === q.ans) right++;
         else wrong++;
@@ -252,8 +309,9 @@
         let cls = 'pal-btn';
         if (q.id === state.curId) cls += ' cur';
         if (a) {
+          const isGraded = state.submitted || (state.mode === 'practice' && !!state.submittedQ[q.id]);
           if (a === 'E') cls += ' ans-skip';
-          else if (!reveal) cls += ' ans-exam';
+          else if (!isGraded) cls += ' ans-exam';
           else if (a === q.ans) cls += ' ans-ok';
           else cls += ' ans-bad';
         }
@@ -273,11 +331,12 @@
       if (pos < 0) { pos = 0; state.curId = list[0].id; }
       const q = list[pos];
       const chosen = state.answers[q.id] || null;
-      const reveal = (state.mode === 'practice' && chosen !== null) || state.submitted;
+      const isSubQ = !!state.submittedQ[q.id];
+      const reveal = (state.mode === 'practice' && isSubQ) || state.submitted;
       const isBmk = !!state.bookmarks[q.id];
       const isRev = !!state.review[q.id];
 
-      const stemHtml = esc(q.q).replace(/\n/g, '<br/>');
+      const stemHtml = formatStemHtml(q.q);
 
       card.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#232730]">
@@ -310,7 +369,7 @@
             }
             return `<button onclick="pickOpt(${q.id}, '${L}')" class="w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl border ${cls} transition text-sm sm:text-[16px]">
               <span class="w-7 h-7 rounded-lg bg-[#181c24] border border-[#2b303a] text-xs font-extrabold flex items-center justify-center shrink-0">${L}</span>
-              <span class="min-w-0">${esc(opt)}</span>
+              <span class="min-w-0">${formatOptHtml(opt)}</span>
               ${tag}
             </button>`;
           }).join('')}
@@ -327,7 +386,12 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#232730]">
           <button onclick="moveQ(-1)" ${pos === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-[#1d212a] border border-[#2b303a] text-sm font-semibold text-[#d1d5db] hover:text-white disabled:opacity-35">← Prev</button>
-          ${chosen ? `<button onclick="clearAns(${q.id})" class="px-3 py-2 rounded-xl bg-[#0d0f12] border border-[#2b303a] text-xs font-semibold text-[#9ca3af] hover:text-rose-300">Clear response</button>` : `<span class="text-xs text-[#6b7280]">Tip: Mark (E) to avoid −⅓ blank penalty</span>`}
+          <div class="flex flex-wrap items-center gap-2">
+            ${(state.mode === 'practice' && !isSubQ) ? `<button onclick="submitOneQ(${q.id})" ${chosen ? '' : 'disabled'} class="px-5 py-2 rounded-xl bg-emerald-500 text-[#0d0f12] text-sm font-extrabold hover:bg-emerald-400 disabled:opacity-40 disabled:cursor-not-allowed transition">✓ Submit Answer</button>` : ''}
+            ${(state.mode === 'practice' && isSubQ) ? `<button onclick="retryOneQ(${q.id})" class="px-3.5 py-2 rounded-xl bg-[#0d0f12] border border-[#2b303a] text-xs font-semibold text-[#9ca3af] hover:text-[#f5b82e]">↺ Retry Q</button>` : ''}
+            ${(chosen && !isSubQ && !state.submitted) ? `<button onclick="clearAns(${q.id})" class="px-3 py-2 rounded-xl bg-[#0d0f12] border border-[#2b303a] text-xs font-semibold text-[#9ca3af] hover:text-rose-300">Clear</button>` : ''}
+            ${(!chosen && !isSubQ) ? `<span class="text-xs text-[#6b7280]">Select an option, then click Submit Answer</span>` : ''}
+          </div>
           <button onclick="moveQ(1)" ${pos === list.length - 1 ? 'disabled' : ''} class="px-5 py-2 rounded-xl bg-[#f5b82e] text-[#111318] text-sm font-extrabold hover:bg-[#ffca4d] disabled:opacity-35">Next →</button>
         </div>
       `;
@@ -375,8 +439,18 @@
     }
 
     window.pickOpt = (qid, L) => {
-      if (state.submitted) return;
+      if (state.submitted || (state.mode === 'practice' && state.submittedQ[qid])) return;
       state.answers[qid] = L;
+      render();
+    };
+    window.submitOneQ = (qid) => {
+      if (!state.answers[qid]) return;
+      state.submittedQ[qid] = true;
+      render();
+    };
+    window.retryOneQ = (qid) => {
+      delete state.submittedQ[qid];
+      delete state.answers[qid];
       render();
     };
     window.clearAns = (qid) => {
@@ -438,7 +512,7 @@
     });
     document.getElementById('reset-all-btn').addEventListener('click', () => {
       if (confirm('Clear ALL attempted answers, review marks & bookmarks?')) {
-        state.answers = {}; state.review = {}; state.bookmarks = {}; state.submitted = false; state.curId = 1; state.timerSec = 7200;
+        state.answers = {}; state.submittedQ = {}; state.review = {}; state.bookmarks = {}; state.submitted = false; state.curId = 1; state.timerSec = 7200;
         updTimer(); render();
       }
     });
@@ -467,6 +541,7 @@
       } else if (e.key === 'ArrowRight') moveQ(1);
       else if (e.key === 'ArrowLeft') moveQ(-1);
       else if (k === 'R') toggleRev(state.curId);
+      else if (e.key === 'Enter' && state.mode === 'practice' && state.answers[state.curId] && !state.submittedQ[state.curId]) submitOneQ(state.curId);
     });
 
     updTimer();
