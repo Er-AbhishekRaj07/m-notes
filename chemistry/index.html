@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>M Notes — Chemistry (Quick Revision)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111318'/%3E%3Ctext x='16' y='22' font-size='20' text-anchor='middle' fill='%23f5b82e' font-family='sans-serif'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/tailwind.min.css" />
+  <link rel="stylesheet" href="/assets/mnotes-apple.css" />
+  <script src="/assets/mnotes-ui.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0d0f12;
+      color: #eef0f4;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    mark.hl {
+      background: rgba(245, 184, 46, 0.30);
+      color: #fff3c4;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+    .nav-pill-active {
+      background: #ffffff !important;
+      color: #0d0f12 !important;
+      font-weight: 700;
+    }
+    .amber-line {
+      height: 3px;
+      background: linear-gradient(90deg, #f5b82e 0%, #d99b18 75%, rgba(245, 184, 46, 0.15) 100%);
+      border-radius: 999px;
+    }
+    .dark-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #0b0d11;
+      border: 1px solid #2b303a;
+      color: #eef0f4;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.7rem center;
+      padding-right: 2rem;
+    }
+    .dark-select:focus {
+      outline: none;
+      border-color: #f5b82e;
+    }
+    .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: #2c313c; border-radius: 999px; }
+    .scroll-thin::-webkit-scrollbar-thumb:hover { background: #3f4654; }
+    .topic-jump-active {
+      background: rgba(245, 184, 46, 0.12);
+      border-color: rgba(245, 184, 46, 0.45);
+      color: #fde68a;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body, html { background: #ffffff !important; color: #111111 !important; }
+      .print-card { background: #ffffff !important; color: #111111 !important; border-color: #d1d5db !important; }
+    }
+
+    .sub-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid #4b5563;
+      background: #0b0d11;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .sub-check:hover { border-color: #f5b82e; }
+    .sub-check:checked {
+      background: #22c55e;
+      border-color: #22c55e;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230d0f12' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
+      background-size: 11px 11px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .eye-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #282d38;
+      background: #0e1016;
+      color: #6b7280;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .eye-btn:hover { color: #f5b82e; border-color: rgba(245, 184, 46, 0.5); }
+    .eye-btn.active {
+      color: #f5b82e;
+      border-color: rgba(245, 184, 46, 0.7);
+      background: rgba(245, 184, 46, 0.14);
+    }
+    .cloze-mask {
+      display: inline;
+      background: rgba(245, 184, 46, 0.16);
+      border: 1px dashed rgba(245, 184, 46, 0.55);
+      border-radius: 5px;
+      padding: 0 5px;
+      margin: 0 1px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: transparent;
+      user-select: none;
+      text-shadow: 0 0 8px rgba(245, 184, 46, 0.6);
+    }
+    .cloze-mask:hover {
+      background: rgba(245, 184, 46, 0.25);
+    }
+    .cloze-mask.revealed {
+      color: #fde68a;
+      background: rgba(245, 184, 46, 0.10);
+      border-style: solid;
+      border-color: rgba(245, 184, 46, 0.45);
+      text-shadow: none;
+      user-select: auto;
+    }
+  
+    .hl-btn {
+      width: 22px; height: 22px; border-radius: 6px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; line-height: 1; opacity: 0.42;
+      border: 1px solid transparent; background: transparent;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .hl-btn:hover { opacity: 1; transform: scale(1.1); background: rgba(255,255,255,0.06); }
+    .hl-btn.active-yellow { opacity: 1; background: rgba(250, 204, 21, 0.25); border-color: #facc15; }
+    .hl-btn.active-green { opacity: 1; background: rgba(52, 211, 153, 0.25); border-color: #34d399; }
+    li.sent-hl-yellow {
+      background: rgba(250, 204, 21, 0.14);
+      border-left: 3px solid #facc15;
+      border-radius: 0 8px 8px 0;
+      padding: 5px 8px 5px 10px;
+      margin-left: -10px;
+    }
+    li.sent-hl-green {
+      background: rgba(52, 211, 153, 0.14);
+      border-left: 3px solid #34d399;
+      border-radius: 0 8px 8px 0;
+      padding: 5px 8px 5px 10px;
+      margin-left: -10px;
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Navigation Bar (Elena-style) -->
+  <header class="sticky top-0 z-40 bg-[#111318]/95 backdrop-blur border-b border-[#232730] px-3 sm:px-5 min-h-[64px] py-2 flex items-center no-print">
+    <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/" title="Back to M Notes hub" class="text-base sm:text-lg font-extrabold tracking-wide text-white hover:text-[#f5b82e] transition">M Notes</a>
+        <div class="hidden md:inline-flex items-center gap-1 border-l border-[#2b303a] pl-2 ml-1 text-[11px] whitespace-nowrap">
+          <a href="/bpsc/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">CA</a>
+          <a href="/bpsc-biology/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">Bio</a>
+          <a href="/chemistry/" class="px-2 py-0.5 rounded-full bg-[#f5b82e] text-[#111318] font-bold">Chem</a>
+          <a href="/modern-history/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">History</a>
+          <a href="/upsc/polity-static/" class="px-2 py-0.5 rounded-full text-[#9ca3af] hover:text-white transition">Polity</a>
+          <a href="/war-mode/" class="px-2 py-0.5 rounded-full border border-[#f5b82e]/60 text-[#f5b82e] hover:bg-[#f5b82e] hover:text-[#111318] font-bold transition">⚡ War Mode</a>
+          <a href="/question-bank/" class="px-2 py-0.5 rounded-full text-emerald-300 hover:bg-emerald-500/20 font-bold transition">Q-Bank</a>
+        </div>
+      </div>
+
+      <!-- Center Pill Navigation -->
+      <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap scroll-thin py-1" role="tablist">
+        <button class="tab-btn nav-pill-active text-xs sm:text-[13px] px-3.5 py-1.5 rounded-full text-[#9ca3af] hover:text-white transition" role="tab" data-tab="notes" aria-selected="true">Notes</button>
+        <button class="tab-btn text-xs sm:text-[13px] px-3 py-1.5 rounded-full text-[#9ca3af] hover:text-white transition" role="tab" data-tab="overview" aria-selected="false">Stats</button>
+        <button class="tab-btn text-xs sm:text-[13px] px-3 py-1.5 rounded-full text-[#9ca3af] hover:text-white transition" role="tab" data-tab="alerts" aria-selected="false">Alerts (<span id="alert-count">0</span>)</button>
+        <button class="tab-btn text-xs sm:text-[13px] px-3 py-1.5 rounded-full text-[#9ca3af] hover:text-white transition" role="tab" data-tab="pyq" aria-selected="false">PYQ Bank (<span id="pyq-count">20</span>)</button>
+        <button class="tab-btn text-xs sm:text-[13px] px-3 py-1.5 rounded-full text-[#9ca3af] hover:text-white transition" role="tab" data-tab="saved" aria-selected="false">Saved (<span id="saved-nav-count">0</span>)</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="mobile-filter-btn" type="button" class="lg:hidden text-xs px-2.5 py-1.5 rounded-full border border-[#2e3440] bg-[#181b22] text-[#e5e7eb] hover:border-[#f5b82e]">
+          Filters
+        </button>
+        <div class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full border-2 border-[#f5b82e]/60 bg-[#171a21] shadow-sm" id="header-timer-wrap">
+          <button id="header-timer-btn" type="button" class="inline-flex items-center gap-1.5 text-[#f5b82e] hover:text-[#fde68a] transition cursor-pointer" title="Start or pause study timer">
+            <span class="w-2 h-2 rounded-full bg-[#6b7280]" id="timer-dot"></span>
+            <span id="timer-icon" class="text-xs sm:text-sm leading-none">▶</span>
+            <span id="timer-display" class="text-base sm:text-lg font-extrabold font-mono tabular-nums text-white tracking-tight">00:00</span>
+          </button>
+          <button id="header-timer-reset" type="button" class="text-xs sm:text-sm text-[#6b7280] hover:text-[#f87171] pl-1 border-l border-[#2b303a] transition cursor-pointer" title="Reset timer">↺</button>
+        </div>
+        <div class="relative w-10 h-10 flex items-center justify-center shrink-0" id="progress-ring-wrap" title="Overall PDF completion">
+          <svg class="w-10 h-10 -rotate-90" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15.5" fill="#161920" stroke="#262b36" stroke-width="3" />
+            <circle id="progress-ring-circle" cx="18" cy="18" r="15.5" fill="none" stroke="#f5b82e" stroke-width="3" stroke-linecap="round" stroke-dasharray="97.39" stroke-dashoffset="97.39" style="transition: stroke-dashoffset 0.35s ease, stroke 0.35s ease;" />
+          </svg>
+          <span class="absolute text-[10px] font-extrabold font-mono tabular-nums text-[#f5b82e]" id="progress-ring-label">0%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Shell -->
+  <div class="flex-1 w-full max-w-[1440px] mx-auto flex flex-col lg:flex-row">
+    <!-- Left Filter Sidebar (matches Elena sidebar) -->
+    <aside id="left-sidebar" class="hidden lg:flex lg:flex-col w-full lg:w-[272px] xl:w-[290px] shrink-0 bg-[#12141a] border-b lg:border-b-0 lg:border-r border-[#232730] lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] no-print">
+      <div class="p-4 space-y-3.5 overflow-y-auto scroll-thin flex-1">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#9ca3af]">Study Filters</span>
+          <span class="text-[11px] font-mono tabular-nums text-[#9ca3af]" id="sidebar-total-label">12 chapters · 49 tables</span>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-[11px] font-medium text-[#9ca3af] flex items-center gap-1.5">
+            Reading Engine <span class="text-[#22c55e] font-semibold">• Full PDF</span>
+          </label>
+          <select id="filter-view-mode" class="dark-select w-full text-xs rounded-lg px-3 py-2">
+            <option value="all">Full Chemistry (12 Chapters)</option>
+            <option value="single">Single Topic Focus Mode</option>
+          </select>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-[11px] font-medium text-[#9ca3af]">Subject / Category</label>
+          <select id="filter-category" class="dark-select w-full text-xs rounded-lg px-3 py-2">
+            <option value="all">All Categories (4)</option>
+          </select>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-[11px] font-medium text-[#9ca3af]">Priority Level</label>
+          <select id="filter-priority" class="dark-select w-full text-xs rounded-lg px-3 py-2">
+            <option value="all">All Levels (A + B + C)</option>
+            <option value="A">Priority A — High Yield (5)</option>
+            <option value="B">Priority B — Core (7)</option>
+            <option value="C">Priority C — Extras (0)</option>
+          </select>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-[11px] font-medium text-[#9ca3af]">Content Scope</label>
+          <select id="filter-status" class="dark-select w-full text-xs rounded-lg px-3 py-2">
+            <option value="all">All Topics (Mastered + New)</option>
+            <option value="unmastered">To Revise Only</option>
+            <option value="mastered">Mastered Only</option>
+            <option value="bookmarked">Saved / Bookmarked ★</option>
+          </select>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-[11px] font-medium text-[#9ca3af]">Search Notes &amp; PYQs</label>
+          <div class="relative">
+            <input id="global-search" type="search" placeholder="Search element, alloy, acid, ore, polymer..." class="w-full text-xs rounded-lg px-3 py-2 pr-7 bg-[#0b0d11] border border-[#2b303a] text-[#eef0f4] placeholder:text-[#6b7280] focus:outline-none focus:border-[#f5b82e]" />
+            <button id="clear-search" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[#9ca3af] hover:text-white">✕</button>
+          </div>
+        </div>
+
+        <!-- Signature Amber CTA Button -->
+        <button id="btn-start-sprint" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#f5b82e] hover:bg-[#fbbf24] active:bg-[#d99b18] text-[#111318] font-bold text-xs sm:text-[13px] transition shadow-sm cursor-pointer">
+          Start 10-Q PYQ Sprint
+        </button>
+        <button id="btn-toggle-all-hide" type="button" class="w-full py-2 px-3 rounded-xl border border-[#2b303a] bg-[#0b0d11] hover:border-[#f5b82e] text-[#d1d5db] text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#f5b82e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          <span id="toggle-all-hide-label">Hide All Key Data</span>
+        </button>
+
+        <!-- Confidence Booster Progress Card -->
+        <div class="rounded-xl bg-[#0e1016] border border-[#262b36] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#9ca3af]">Completed</span>
+            <span class="text-base font-extrabold font-mono tabular-nums text-[#f5b82e]" id="progress-pct-label">0%</span>
+          </div>
+          <div class="h-2 rounded-full bg-[#232730] overflow-hidden">
+            <div id="progress-bar" class="h-full bg-[#f5b82e] transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-[#9ca3af] font-mono tabular-nums">
+            <span id="progress-sub-count">0/0 subtopics</span>
+            <span id="progress-topic-count">0/15 topics</span>
+          </div>
+          <div id="progress-boost-msg" class="text-[11px] text-[#cbd5e1] leading-snug pt-0.5">
+            Check off your first subtopic — momentum builds fast.
+          </div>
+          <div class="pt-2 mt-1 border-t border-[#1f242e] flex items-center justify-between text-[11px]">
+            <span class="text-[#9ca3af]">Today: <strong id="daily-today-label" class="text-[#f5b82e] font-mono">0/5</strong></span>
+            <span id="daily-streak-label" class="font-mono text-[#fbbf24]" title="Daily study streak">0d streak</span>
+          </div>
+          <div class="flex items-center justify-between text-[10px] pt-1 text-[#6b7280]">
+            <button id="btn-export-data" type="button" class="hover:text-[#f5b82e] transition cursor-pointer">Export backup</button>
+            <label class="hover:text-[#f5b82e] transition cursor-pointer">
+              Import backup
+              <input id="input-import-data" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Topic Jump List -->
+        <div class="pt-2 border-t border-[#232730] space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#9ca3af]">
+            <span>Jump to Topic</span>
+            <span id="visible-topic-count" class="font-mono">15</span>
+          </div>
+          <div id="sidebar-jump-list" class="space-y-0.5 max-h-[340px] overflow-y-auto scroll-thin pr-0.5"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Pane -->
+    <main class="flex-1 min-w-0 p-3 sm:p-6 space-y-5">
+      <!-- TAB 1: NOTES (Full PDF default) -->
+      <section id="tab-notes" class="space-y-5">
+        <div id="search-banner" class="hidden rounded-xl border border-[#2b303a] bg-[#161920] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="search-banner-text" class="text-[#d1d5db]"></span>
+          <button id="btn-reset-filters" type="button" class="text-[#f5b82e] font-semibold hover:underline">Reset filters</button>
+        </div>
+        <div id="notes-container" class="space-y-5"></div>
+      </section>
+
+      <!-- TAB 2: STATS / OVERVIEW -->
+      <section id="tab-overview" class="hidden space-y-5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="kpi-cards"></div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-6 rounded-2xl bg-[#161920] border border-[#252932] p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-white">Category Weightage (2022–2025 PYQs)</h2>
+              <span class="text-xs font-mono text-[#f5b82e]">60th–71st PYQ Density</span>
+            </div>
+            <div class="amber-line"></div>
+            <div id="weightage-bars" class="space-y-3"></div>
+          </div>
+
+          <div class="xl:col-span-6 rounded-2xl bg-[#161920] border border-[#252932] p-5 space-y-4">
+            <h2 class="text-sm font-bold text-white">Priority Breakdown</h2>
+            <div class="amber-line"></div>
+            <div id="priority-summary" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#161920] border border-[#252932] p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-white">Complete 15-Topic Index</h2>
+            <div class="flex items-center gap-1.5 text-xs">
+              <button data-sort="id" class="sort-btn px-2.5 py-1 rounded-full border border-[#2b303a] nav-pill-active">Number</button>
+              <button data-sort="questions" class="sort-btn px-2.5 py-1 rounded-full border border-[#2b303a] text-[#9ca3af] hover:text-white">PYQ Count</button>
+              <button data-sort="priority" class="sort-btn px-2.5 py-1 rounded-full border border-[#2b303a] text-[#9ca3af] hover:text-white">Priority</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto scroll-thin">
+            <table class="w-full text-sm sm:text-[15px] text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#252932] text-[#9ca3af]">
+                  <th class="py-2.5 pr-3 font-semibold">#</th>
+                  <th class="py-2.5 pr-3 font-semibold">Topic</th>
+                  <th class="py-2.5 pr-3 font-semibold">Category</th>
+                  <th class="py-2.5 pr-3 font-semibold">Priority</th>
+                  <th class="py-2.5 pr-3 font-semibold text-right">PYQs</th>
+                  <th class="py-2.5 pl-2 font-semibold text-center">Done</th>
+                </tr>
+              </thead>
+              <tbody id="topic-index-tbody" class="divide-y divide-[#20242c]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DO NOT CONFUSE ALERTS -->
+      <section id="tab-alerts" class="hidden space-y-4">
+        <div class="rounded-2xl bg-[#161920] border border-[#252932] p-5 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ef4444]/20 text-[#f87171]">Trap Alerts</span>
+            <span class="text-xs font-mono text-[#f5b82e]" id="alerts-badge-text">21 Traps</span>
+          </div>
+          <div class="amber-line"></div>
+          <h2 class="text-base font-bold text-white pt-1">All “Do Not Confuse” Alerts from the PDF</h2>
+          <p class="text-xs sm:text-sm text-[#9ca3af]">Every crimson warning box extracted extracted from Chemistry_Short_Notes.pdf (11 pages · 49 tables · 449 rows).</p>
+        </div>
+        <div id="alerts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB 4: PYQ BANK & 10-Q SPRINT -->
+      <section id="tab-pyq" class="hidden space-y-4">
+        <div class="rounded-2xl bg-[#161920] border border-[#252932] p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f5b82e] text-[#111318]">PYQ Bank</span>
+              <span id="pyq-sprint-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1d4ed8]/25 text-[#60a5fa]">10-Q Sprint Active</span>
+              <span id="pyq-shown-label" class="text-xs font-mono text-[#9ca3af]">68 PYQs</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="pyq-cat-filter" class="dark-select text-xs rounded-lg px-2.5 py-1.5">
+                <option value="all">All Categories</option>
+              </select>
+              <button id="pyq-quiz-toggle" type="button" class="text-xs px-3 py-1.5 rounded-full border border-[#f5b82e]/60 text-[#f5b82e] hover:bg-[#f5b82e]/10 font-semibold transition">
+                Hide Answers (Flashcards)
+              </button>
+              <button id="pyq-reveal-all" type="button" class="hidden text-xs px-3 py-1.5 rounded-full border border-[#2b303a] text-[#d1d5db] hover:border-white transition">
+                Reveal All
+              </button>
+              <button id="pyq-shuffle" type="button" class="text-xs px-3 py-1.5 rounded-full border border-[#2b303a] text-[#d1d5db] hover:border-white transition">
+                Shuffle
+              </button>
+              <button id="pyq-exit-sprint" type="button" class="hidden text-xs px-3 py-1.5 rounded-full border border-[#ef4444]/60 text-[#f87171] hover:bg-[#ef4444]/10 transition">
+                Show All 68
+              </button>
+            </div>
+          </div>
+          <div class="amber-line"></div>
+          <p class="text-xs text-[#9ca3af]"><strong class="text-[#e5e7eb]">UPSC, UPPSC & BPSC Prelims Chemistry PYQs.</strong> 20 high-yield Atomic, Inorganic, Organic & Everyday Chemistry questions.</p>
+        </div>
+        <div id="pyq-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB 5: SAVED REVISION HUB (Topics + Subtopics + Statements) -->
+      <section id="tab-saved" class="hidden space-y-4">
+        <div class="rounded-2xl bg-[#161920] border border-[#252932] p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f5b82e] text-[#111318]">Saved Revision</span>
+              <span class="text-xs sm:text-sm text-[#9ca3af]" id="saved-subtitle">Starred topics, subtopics &amp; statements</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs" id="saved-filter-pills">
+              <button type="button" data-saved-filter="all" class="saved-f-btn nav-pill-active px-3 py-1 rounded-full border border-[#2b303a] transition cursor-pointer">All (<span id="sf-all">0</span>)</button>
+              <button type="button" data-saved-filter="topics" class="saved-f-btn px-3 py-1 rounded-full border border-[#2b303a] text-[#9ca3af] hover:text-white transition cursor-pointer">Topics (<span id="sf-topics">0</span>)</button>
+              <button type="button" data-saved-filter="subtopics" class="saved-f-btn px-3 py-1 rounded-full border border-[#2b303a] text-[#9ca3af] hover:text-white transition cursor-pointer">Subtopics (<span id="sf-subs">0</span>)</button>
+              <button type="button" data-saved-filter="statements" class="saved-f-btn px-3 py-1 rounded-full border border-[#2b303a] text-[#9ca3af] hover:text-white transition cursor-pointer">Statements (<span id="sf-bullets">0</span>)</button>
+            </div>
+          </div>
+          <div class="amber-line"></div>
+        </div>
+        <div id="saved-container" class="space-y-5"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const DATA = {"meta":{"title":"Chemistry","subtitle":"UPSC · UPPSC · BPSC Prelims Quick Revision · 12 chapters · 49 tables (449 rows)","source":"Chemistry_Short_Notes.pdf (11 pages — 100% structured with tables preserved)","intro_note":"Complete Chemistry Quick Revision notes extracted from your 11-page PDF with all structured tables preserved. Use 🟡 / 🟩 highlights, 👁 hide mode, ☆ stars, and Apple Light/Dark toggle!","annex_note":"Synced to Global ⚡ War Mode (1-2-4-8-16) with 20 high-yield Chemistry PYQs.","stats":{"categories":4,"topics":12,"subtopics":62,"tables":49,"table_rows":449,"bullets":211,"alerts":0,"pyqs":20}},"categories":[{"name":"I. Physical & Atomic Chemistry","topics":[{"id":"chem-1","title":"Atomic Structure","category":"I. Physical & Atomic Chemistry","priority":"A","questions":16,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.1","sections":[{"heading":"Early ideas & models","items":[{"type":"bullet","text":"Kanad (Kashyap/Uluka): founder of Vaisheshika; Parmanu = indivisible, eternal smallest unit (6th c.–2nd c. BC)."},{"type":"bullet","text":"Dalton (early 1800s; theory 1808): matter = indivisible, indestructible atoms; atoms of an element identical; elements differ in size/mass; atoms neither created nor destroyed; fixed-ratio combination; reaction = rearrangement of atoms. Explains conservation of mass, constant composition, multiple proportions (not radioactivity). Drawback: atom is divisible."},{"type":"bullet","text":"amu = 1/12 mass of C-12 atom. Atom = smallest particle taking part in a reaction."},{"type":"bullet","text":"Models: J.J. Thomson (first, plum-pudding) → Rutherford (nuclear) → Bohr (quantised levels). Lavoisier = 'Father of Modern Chemistry' (named oxygen 1778, hydrogen 1783)."}]},{"heading":"Fundamental particles","items":[{"type":"table","headers":["Particle","Charge","Mass","Discovery"],"rows":[["Electron e⁻","–1.6022×10⁻¹⁹ C","9.109×10⁻³¹ kg ≈ 1/1837 of proton; 0.0005486 amu","J.J. Thomson, 1897"],["Proton p⁺","+1.6022×10⁻¹⁹ C","1.6726×10⁻²⁷ kg; 1.00727 amu","Goldstein canal rays 1886; Rutherford identified 1917–19, named 1920"],["Neutron n","Nil","1.0087 amu (slightly > proton)","James Chadwick, 1932 (bombarding Be)"]]},{"type":"bullet","text":"[NCERT Apr-2026] proton discovered & named by Rutherford. Chronology: electron 1897 → proton 1919 → neutron 1932 → pi-meson 1947 (Cecil Powell)."},{"type":"bullet","text":"Nucleus: Rutherford 1911 (Geiger–Marsden gold-foil expt, 1909); protons + neutrons = nucleons, held by nuclear force. Proton–neutron model: Ivanenko 1932."},{"type":"bullet","text":"Atom neutral: e⁻ = p⁺. Electrons NOT in nucleus. Photon and deuteron (p+n) are not sub-atomic particles of the atom."},{"type":"bullet","text":"Quarks: fractional charge (+2/3e, –1/3e); truly fundamental. Neutrino: zero charge, ~zero mass. Positron = antiparticle of electron. Phonon: integral spin."},{"type":"bullet","text":"Higgs boson ('God particle', Leon Lederman's 1993 book): gives mass; proposed 1964; confirmed 2012–13; Nobel 2013 to Higgs & Englert."},{"type":"bullet","text":"Quantum numbers: n = size/shell; l = shape; m = orientation; s = spin. Aufbau = lowest-energy orbital filled first."}]},{"heading":"Atomic number, mass number & related terms","items":[{"type":"table","headers":["Term","Meaning / Example"],"rows":[["Atomic no. (Z)","No. of protons (identity of element; German 'Zahl')"],["Mass no. (A)","Protons + neutrons ('Atomgewicht'); Pu-242 (Z=94) has 148 neutrons"],["Isotopes","Same Z, different A: ¹H¹,²,³; O-16/17/18; Cl-35/37; C-12/13/14"],["Isobars","Same A, different Z: ³H & ³He"],["Isotones","Same neutrons: ³H & ⁴He (2n); ¹⁴Si³⁰, ¹⁵P³¹, ¹⁶S³² (16n); ⁶C¹⁴, ⁷N¹⁵, ⁸O¹⁶ (8n)"],["Isoelectronic","Same no. of e⁻: Ne, Na⁺, Mg²⁺, F⁻ (10 e⁻)"]]},{"type":"bullet","text":"Atomic weight = weighted average of isotopic masses. Isotopes: same position in table, same chemical properties; isobars: different position."},{"type":"table","headers":["H isotope","p","n","A","Nature"],"rows":[["Protium ¹H¹","1","0","1","Stable (no neutron)"],["Deuterium ¹H²","1","1","2","Stable (Urey 1931, Nobel 1934)"],["Tritium ¹H³","1","2","3","Radioactive, β-emitter"]]}]},{"heading":"Radioactivity","items":[{"type":"bullet","text":"Spontaneous emission from unstable nuclei; nuclear, not chemical. Discovered by Becquerel (1896, uranium). Marie & Pierre Curie: polonium & radium (1898); radium from pitchblende. Natural vs artificial. Measured by Geiger–Müller counter."},{"type":"table","headers":["Property","α","β","γ"],"rows":[["Nature","He nucleus ²He⁴⁺ (2p+2n), +2, 4 amu","Fast e⁻ (β⁻) or positron (β⁺)","EM radiation, neutral"],["Velocity","~1/10 of light","≈ light","= light"],["Penetration","Lowest (~0.002 cm Al)","Medium (~0.5 cm Al)","Highest (>5 cm Al)"],["Ionising power","Highest","~100× less than α","~100× less than β"],["Field","Towards –ve plate","Towards +ve plate","Not deflected"]]}]}]},{"id":"chem-2","title":"Changes & Solutions","category":"I. Physical & Atomic Chemistry","priority":"A","questions":26,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.1","sections":[{"heading":"Physical vs chemical change","items":[{"type":"bullet","text":"Physical: no new substance, no bond broken/formed; usually reversible. Melting wax/ice, freezing, vaporisation, dissolving sugar/salt, crystallisation of NaCl, chopping wood, light dispersion by prism, wet soil drying."},{"type":"bullet","text":"Chemical: new substance, composition & energy change; usually irreversible. Rusting, souring of milk, curd, cooking, burning (candle, Mg, coal, paper), fermentation, fruit ripening, cement setting, blackening of silver, bleaching, vinegar + baking soda."},{"type":"bullet","text":"Dissolving sugar = physical (recoverable). Corrosion = chemical (black Ag, green Cu, brown Fe). Rate rises with temperature; also depends on concentration, physical state."},{"type":"bullet","text":"Exothermic: H₂SO₄ dilution, quicklime + water, ripening, cement setting, coal burning. Endothermic: evaporation, sublimation of camphor."},{"type":"bullet","text":"Displacement: Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag (more reactive displaces less reactive). Catalysts never slow a reaction (inhibitors do)."},{"type":"bullet","text":"Oxidation numbers: Mn in MnO₂ +4; S in H₂SO₄ +6; Ca in CaO +2; Al in NaAlH₄ +3. More negative electrode potential = stronger reducing agent."}]},{"heading":"Solutions","items":[{"type":"bullet","text":"Homogeneous mixture; solute invisible, no Tyndall, stable, cannot be filtered. Saturated = max solute at given T & P. Solubility = g solute per 100 g solvent. Ideal solution: ΔHmix = 0, obeys Raoult's law."},{"type":"bullet","text":"Non-volatile solute/impurity raises b.p., lowers f.p. (salt + ice = freezing mixture, <0°C). Strong electrolyte (NaCl, KCl): conductivity decreases on dilution."},{"type":"table","headers":["Solvent","Examples"],"rows":[["Gas","Air (O₂ etc. in N₂)"],["Liquid","O₂ in water; ethanol in water; sugar/NaCl in water"],["Solid","H₂ in palladium; mercury in gold (amalgam); alloys (bronze, brass)"]]}]},{"heading":"Colloids","items":[{"type":"table","headers":["Colloid","Dispersed → Medium","Examples"],"rows":[["Aerosol (solid)","Solid → Gas","Smoke, dust"],["Aerosol (liquid)","Liquid → Gas","Fog, cloud, mist"],["Emulsion","Liquid → Liquid","Milk, cream, mayonnaise"],["Gel","Liquid → Solid","Jelly, butter, cheese"],["Sol","Solid → Liquid","Gold sol, sulphur sol"],["Solid sol","Solid → Solid","Coloured glass, gems"],["Foam","Gas → Liquid","Whipped cream, soap lather"],["Solid foam","Gas → Solid","Pumice, foam rubber"]]},{"type":"bullet","text":"Milk = oil-in-water emulsion; blood, ice-cream = colloids; honey = NOT a colloid (supercooled liquid)."}]},{"heading":"Osmosis & separation","items":[{"type":"bullet","text":"Osmosis: solvent moves through semipermeable membrane from dilute → concentrated (roots absorb water; salt on cucumber/onion draws water out). Reverse osmosis: pressure > osmotic pressure on concentrated side; desalination, potable water."},{"type":"bullet","text":"Distillation: liquid impurities; sublimation & crystallisation: solid impurities; chromatography: separates components. Sublimation: camphor, naphthalene, dry ice, iodine, NH₄Cl (sand + naphthalene separated this way)."},{"type":"bullet","text":"Pasteurisation: Louis Pasteur (1864); 63°C/30 min or 72°C/15 s, cool quickly; NOT used for tea. Phosphatase test checks milk pasteurisation. Alum coagulates muddy water; chlorine disinfects drinking water."},{"type":"table","headers":["3. CLASSIFICATION OF ELEMENTS","Col 2"],"rows":[["Scientist","Contribution"],["Prout 1815–16","Atomic weights multiples of H ('protyle') – rejected"],["Döbereiner 1817 (ext. 1829)","Triads: middle ≈ mean (Li 7–Na 23–K 39; Ca 40–Sr 88–Ba 137, mean 88.5)"],["Newlands 1865–66","Law of Octaves – every 8th element similar"],["Lothar Meyer 1870","Atomic volume curve"],["Mendeleev 1869","Properties periodic function of atomic weight; 63 elements; 6 periods; 8 groups (A/B); gaps for Ga, Sc, Ge"],["Moseley 1913","Atomic number basis → Modern Periodic Law"]]},{"type":"bullet","text":"Mendeleev defects: anomalous pairs (Co–Ni, Te–I), no place for isotopes, A/B subgroup dissimilarity."},{"type":"bullet","text":"Modern (long) table: 7 periods, 18 groups; period no. = no. of shells. Periods: 1st = 2 (H, He); 2nd, 3rd = 8; 4th, 5th = 18; 6th, 7th = 32."},{"type":"bullet","text":"Main group: 1, 2, 13–17. Noble gases: group 18 (8 e⁻; He 2), valency zero (Xe, Kr, Rn do form compounds with F/O)."},{"type":"bullet","text":"d-block: groups 3–12 (Zn, Cd, Hg have d¹⁰ → not true transition). f-block: lanthanoids (4f), actinoids (5f; all radioactive); lanthanoids + Sc + Y = rare earths."}]},{"heading":"Periodic trends","items":[{"type":"table","headers":["Property","Across period →","Down group ↓"],"rows":[["Atomic/ionic size","Decreases","Increases"],["Ionisation energy","Increases","Decreases"],["Electronegativity","Increases","Decreases"],["Electron affinity","Increases","Decreases"],["Metallic character","Decreases","Increases"],["Oxidising nature","Increases","Decreases"],["Hydrides/oxides","Become acidic","Become basic"]]},{"type":"bullet","text":"Group 3 & 4 oxides: amphoteric type. Valency: Si 4, F 1, Al 3, S 2."}]},{"heading":"Elements 101–118","items":[{"type":"bullet","text":"101 Md, 102 No, 103 Lr, 104 Rf, 105 Db, 106 Sg, 107 Bh, 108 Hs, 109 Mt, 110 Ds, 111 Rg, 112 Cn, 113 Nh, 114 Fl, 115 Mc, 116 Lv, 117 Ts, 118 Og."},{"type":"bullet","text":"IUPAC named Nh, Mc, Ts, Og on 28 Nov 2016; Tennessine (117) announced 2010. 118 elements known. 2019 = International Year of the Periodic Table (150 yrs)."}]},{"heading":"Abundance & firsts","items":[{"type":"bullet","text":"Crust: O 46.6% > Si 27.7% > Al 8.1% > Fe 5% > Ca 3.65%. Most abundant metal = Al; non-metal = O. Universe: H (~3/4) then He."},{"type":"bullet","text":"Technetium (Tc, 43) = first artificially made element (Perrier & Segre, 1937). Uranium = heaviest natural element (Z 92). Silicon: Berzelius 1824."},{"type":"bullet","text":"Gases H, N, O, F, Cl and noble gases are non-metals. Diamond = pure element (C); marble = CaCO₃; sand = SiO₂; sugar = compound."}]}]}]},{"name":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","topics":[{"id":"chem-3","title":"Metals, Minerals, Ores","category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","priority":"A","questions":15,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.2","sections":[{"heading":"Key Notes","items":[{"type":"bullet","text":"Minerals = natural elements/compounds in crust; ores = minerals from which metal is extracted profitably. Native: Au, Pt (Ag, Cu both free & combined). K, Na, Ca, Mg, Al never free. Smelting: ore reduced at high T → fused metal."},{"type":"table","headers":["Metal","Ores"],"rows":[["Sodium","Rock salt NaCl; Chile saltpetre NaNO₃; Borax Na₂B₄O₇·10H₂O; Glauber's salt Na₂SO₄·10H₂O; Trona"],["Potassium","Sylvine KCl; Carnallite KCl·MgCl₂·6H₂O; Schoenite"],["Magnesium","Magnesite MgCO₃; Dolomite CaMg(CO₃)₂; Epsom salt MgSO₄·7H₂O; Kieserite"],["Calcium","Limestone/calcite CaCO₃; Gypsum CaSO₄·2H₂O; Fluorspar CaF₂"],["Aluminium","Bauxite Al₂O₃·xH₂O (chief; Les Baux, France); Cryolite Na₃AlF₆; Corundum Al₂O₃; Diaspore"],["Tin","Cassiterite (tinstone) SnO₂"],["Lead","Galena PbS; Cerussite PbCO₃"],["Copper","Chalcopyrite CuFeS₂; Chalcocite Cu₂S; Cuprite Cu₂O; Malachite; Azurite"],["Silver","Native Ag; Argentite Ag₂S; Horn silver AgCl"],["Zinc","Zinc blende ZnS; Calamine/Smithsonite ZnCO₃; Zincite ZnO; Franklinite"],["Mercury","Cinnabar HgS"],["Manganese","Pyrolusite MnO₂"],["Iron","Haematite Fe₂O₃ (~70% Fe; Bailadila, Chhattisgarh); Magnetite Fe₃O₄ (72.4%); Limonite; Siderite; Pyrites FeS₂"]]},{"type":"bullet","text":"Ilmenite FeTiO₃ = Ti ore (beach sands Gujarat–Odisha); Monazite = thorium (also La, Ce; Kerala, TN, Odisha, AP coasts); Pitchblende = uranium."}]},{"heading":"Reactivity series","items":[{"type":"bullet","text":"K > Na > Ca > Mg > Al > Zn > Fe > Pb > [H] > Cu > Hg > Ag > Au. K, Na react violently with cold water; Ca less; Mg with hot water; Al, Fe, Zn with steam; Pb, Cu, Ag, Au, Pt do not react."},{"type":"bullet","text":"Na kept under kerosene (reacts with O₂/moisture). Sodium = coolant in Fast Breeder Test Reactor. Tin coats food cans & brass utensils (Zn more reactive/toxic). Sodium-vapour lamp: yellow, monochromatic; mercury vapour = white."}]},{"heading":"Physical properties – records","items":[{"type":"table","headers":["Fact","Answer"],"rows":[["Lightest metal","Lithium (0.53 g/cc); Li, Na, K lighter than water"],["Densest metal","Osmium (22.6); platinum ~21; uranium = heaviest natural element"],["Hardest metal / substance","Tungsten / Diamond"],["Liquid at room temp","Mercury (metal), Bromine (non-metal); Cs, Ga, Rb, Fr melt near room T"],["Best conductor","Silver; Hg poorest heat conductor among metals; Pb poor"],["Most malleable","Gold; lead = minimum heat conduction"],["Highest m.p. (given options)","Boron 2453 K"],["Density order","Gold 19.3 > Mercury 13.6 > Steel 7.8"],["Costliest","Californium-252 (metal); endohedral fullerene; Rhodium ~$325/g (Apr 2026)"]]},{"type":"bullet","text":"Magnetism: Fe, Ni, Co, Gd ferromagnetic; Pt, Cu²⁺, Cr³⁺ paramagnetic; H₂O diamagnetic; MnO antiferromagnetic."},{"type":"bullet","text":"Mercury thermometer: reflective, doesn't wet glass, expands evenly, wide liquid range (–38.8 to 356°C). Mohs: talc (soapstone) 1 → diamond 10. Mica: bad electrical, good heat conductor."}]},{"heading":"Corrosion & protection","items":[{"type":"bullet","text":"Rusting needs O₂ + moisture; iron weight increases (hydrated Fe₂O₃, not tannin). Galvanisation = Zn coating (sacrificial); oil not stored in GI pot. Anodising: Al₂O₃ layer. Silver tarnish = Ag₂S (H₂S); brass fades by H₂S."}]},{"heading":"Noble metals, gold, compounds","items":[{"type":"bullet","text":"Noble: Au, Pt, Pd, Ru, Rh, Os, Ir (Ag, Cu, Hg sometimes); U and Pb are not. Gold dissolves only in aqua regia (3 HCl : 1 HNO₃)."},{"type":"bullet","text":"24K = pure gold; 22K = 91.6%; 18K = 75%; 1 carat (gem) = 200 mg."},{"type":"bullet","text":"Pearl: 82–86% CaCO₃ (aragonite) + conchiolin. Ruby/Sapphire = Al₂O₃ (Cr in ruby). Quicklime CaO; limestone CaCO₃ (in toothpaste)."},{"type":"bullet","text":"Cement: limestone + silica clay (60–65% lime), 1450°C (calcination) → clinker + gypsum = OPC; ~5–8% of global CO₂. Plaster of Paris = CaSO₄·½H₂O (from gypsum)."},{"type":"bullet","text":"Bordeaux mixture = CuSO₄ + lime (fungicide). Dental amalgam: Hg + Ag, Sn, Cu; amalgam = Hg with metals (except iron)."},{"type":"bullet","text":"Hydrogenation (fats), cracking (petroleum), smelting (copper), vulcanisation (rubber). Steel slag: roads, soil, cement. Ca config 2,8,8,2; Na⁺ not an electrophile (BF₃, H⁺ are)."}]}]},{"id":"chem-4","title":"Alloys","category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","priority":"B","questions":3,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.2","sections":[{"heading":"Key Notes","items":[{"type":"bullet","text":"Alloy = metallic substance of ≥2 elements (≥1 metal); homogeneous or heterogeneous."},{"type":"table","headers":["Alloy","Composition","Use"],"rows":[["Steel","Fe + C (≤2%)","Buildings, tools, ships"],["Stainless steel","Steel + Cr (+Ni, C); Ni → non-magnetic","Utensils, surgical tools"],["Brass","Cu 68–71% + Zn","Utensils, decorative"],["Bronze","Cu ~88% + Sn 12%","Bearings, coins, statues, medals"],["Solder","Sn + Pb (32:68)","Joining metals"],["Duralumin","Al + Cu + Mg + Mn","Aircraft, cookware"],["German silver","Cu 60 + Zn 20 + Ni 20 (no silver)","Tableware, heating coils"],["Alnico","Fe + Al + Ni + Co","Permanent magnets"],["Nichrome","Ni + Cr (+Fe)","Heating elements"],["Gunmetal","Cu 85, Sn 5, Pb 5, Zn 5","Guns, bearings"],["Sterling silver","92.5% Ag + 7.5% Cu","Jewellery"]]},{"type":"bullet","text":"Common to brass, bronze, German silver = Copper. Carbon ↑ hardness; Cr → rust-resistance. Pig iron C 3.5–4.5%; wrought iron <0.08%; carbon steel 0.2–1.5%."}]}]},{"id":"chem-5","title":"Non-Metals","category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","priority":"A","questions":26,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.2","sections":[{"heading":"A. Carbon & its forms","items":[{"type":"bullet","text":"Non-metals: high IE/electronegativity, brittle, poor conductors (graphite exception), dull (iodine exception); bromine only liquid. Carbon forms maximum compounds. Allotropes: graphite, diamond, fullerene C₆₀, graphene, nanotubes, amorphous (coal, charcoal). CO, CO₂ (oxocarbons) are NOT allotropes."},{"type":"table","headers":["Allotrope","Key facts"],"rows":[["Graphite","Most stable; hexagonal layers; soft (Mohs 1–2); conducts; dry lubricant; pencil lead = graphite + clay; weak van der Waals between layers"]]},{"type":"table","headers":["Allotrope","Key facts","Indicator In acid In base"],"rows":[["Diamond","Tetrahedral; hardest (Mohs 10); insulator; highest thermal","Phenolphthalein Colourless Pink"],["","conductivity; high refractive index; cuts glass; carat","China rose Magenta Green"],["Fullerene C₆₀ Graphene","Buckminsterfullerene – 20 hexagons + 12 pentagons (football); Kroto, Curl, Smalley, Nobel 1996; discovered 1985 Single layer, 2-D honeycomb; strongest/thinnest; Geim & Novoselov (2004), Nobel Physics 2010","• Litmus from lichens. Acid rain: H₂SO₄ (~70–75%) + HNO Mahal marble. Add acid to water. Antacids are bases (m magnesia). •"]]},{"type":"bullet","text":"Kevlar: Stephanie Kwolek, DuPont, 1965. 'Black gold' (TIFR 2019, gold nanoparticles). Carbon fibre (≥90% C, from PAN): aircraft, cars. Lab-grown diamond: HPHT (industrial), CVD (gem)."},{"type":"bullet","text":"Dry ice = solid CO₂, sublimes at –78.5°C. Soda water = CO₂ in water (carbonic acid). Water gas = CO + H₂ (→ methanol: CO + 2H₂ → CH₃OH). CO bond order 3. HF etches glass."},{"type":"table","headers":["Coal","Carbon %"],"rows":[["Lignite","25–35"],["Sub-bituminous","35–45"],["Bituminous","45–86"],["Anthracite","86–97 (highest)"]]}]},{"heading":"B. Hydrogen & compounds","items":[{"type":"bullet","text":"H: Z = 1, lightest, behaves like alkali metals and halogens. Purest fuel (burns to water). Flammable range 4–75% in air; b.p. –252.9°C; stored compressed (350–700 bar), liquid (cryogenic) or solid."},{"type":"bullet","text":"Hydrogenation: H₂ + vegetable oil, Ni catalyst, 150–180°C, 8–10 atm → vanaspati ghee."},{"type":"bullet","text":"Heavy water D₂O (Urey 1932; Lewis isolated 1933): moderator + coolant; mol. wt 20; toxic at high conc.; not radioactive. Tritium made in reactors (1934 Rutherford, Oliphant, Harteck). Indian plants: Nangal 1962 (first, closed), Baroda, Tuticorin, Kota, Hazira, Manuguru, Thal, Talcher."},{"type":"bullet","text":"Soft water froths with soap (rainwater). Hard water: Ca/Mg salts; permanent hardness = sulphates/chlorides."},{"type":"bullet","text":"H₂O₂: Thenard 1818; antiseptic, bleach for silk/wool/hair, oxidiser/rocket fuel; b.p. 150.2°C. Pure water pH 7; rainwater purest. Desalination by RO."}]},{"heading":"C. Sulphur, nitrogen, halogens, inert gases","items":[{"type":"bullet","text":"Sulphur (brimstone): matches, fungicides, mainly H₂SO₄. SO₂: pungent, bleaches, acid-rain precursor, preservative. SF₆: octahedral, greenhouse gas, insulator."},{"type":"bullet","text":"Nitrogen: 78% of air; aircraft tyres filled with N₂; insectivorous plants (Nepenthes, Drosera, Dionaea, Utricularia) get N from insects. N₂O = laughing gas (NO is not)."},{"type":"bullet","text":"Ammonia: pungent, very soluble, basic (red litmus → blue), white fumes with HCl, fertiliser. Trimethylamine = dead-fish smell. Tear gas: chloroacetophenone, CS, acrolein."},{"type":"bullet","text":"Halogens (Gr 17): F, Cl, Br, I, At (+Ts). F most reactive; Br liquid (red-brown); I sublimes (violet). Se = photoconductor (Berzelius 1817)."},{"type":"bullet","text":"Noble gases: He, Ne, Ar, Kr, Xe, Rn (Og). Ar = 0.93% of air (3rd); CO₂ ~0.03–0.04%. Heliox (He + O₂) for divers; Ar in bulbs; Ne in advertising tubes; tube-light = Hg vapour + Ar; He in balloons. Xenon (Ramsay & Travers 1898) = 'stranger gas'; flash lamps, anaesthetic, ion thrusters."},{"type":"bullet","text":"Gaseous cycles: N, O, C, water; sedimentary: Fe, Ca, P, S."}]},{"heading":"D. Acids, bases & salts","items":[{"type":"bullet","text":"Acid: sour, pH <7, blue litmus → red; Arrhenius H⁺; Brønsted–Lowry proton donor. Base: bitter, slippery, pH >7; alkali = soluble base. Lewis acid = lone-pair acceptor (AlCl₃, BF₃, FeCl₃); NH₃ is Lewis base."},{"type":"bullet","text":"Strong acids: HCl, H₂SO₄, HNO₃. Weak: citric, acetic, tartaric."},{"type":"table","headers":["Acid","Source"],"rows":[["Tartaric","Grapes, tamarind"],["Acetic","Vinegar"],["Citric","Lemon, orange"],["Oxalic","Tomato, spinach"],["Lactic","Curd"],["Malic","Apple"],["Ascorbic (Vit C)","Amla, guava"],["Formic","Ant sting, nettle"]]},{"type":"bullet","text":"Aqua regia (3 HCl : 1 HNO₃) dissolves Au, Pt. Phosphoric acid in Coca-Cola; aspirin = acetylsalicylic acid; H₂SO₄ = 'king of chemicals'; stomach HCl aids digestion."},{"type":"bullet","text":"pH: 0–14, log scale (p = 'potenz'); 0.1N HCl pH 1; pH 3 → 6 = H⁺ down 1000×. Dry HCl gas doesn't change dry litmus."},{"type":"table","headers":["Indicator","In acid","In base"],"rows":[["Blue litmus","Red","No change"],["Red litmus","No change","Blue"],["Turmeric","No change","Reddish-brown"],["Methyl orange","Red","Yellow"]]},{"type":"bullet","text":"+ carbonate → salt + H₂O + CO₂; limewater turns milky."},{"type":"table","headers":["Common name","Chemical","Formula / note"],"rows":[["Baking soda","Sodium bicarbonate","NaHCO₃ (leavening, soda-acid extinguisher, Eno)"],["Washing soda","Sodium carbonate","Na₂CO₃"],["Caustic soda","Sodium hydroxide","NaOH"],["Bleaching powder","Calcium oxychloride","CaOCl₂ (Hasenclever/Backmann plant)"],["Hypo","Sodium thiosulphate","Na₂S₂O₃ (photo fixer, antichlor)"],["Blue vitriol","Copper sulphate","CuSO₄·5H₂O (fungicide)"],["Epsom salt","Magnesium sulphate","MgSO₄·7H₂O"],["Plaster of Paris","Calcium sulphate hemihydrate","CaSO₄·½H₂O"],["Quartz","Silicon dioxide","SiO₂ (clocks; sodium silicate)"],["Table salt","Sodium chloride","NaCl (neutral salt; main ocean salt)"]]},{"type":"bullet","text":"Iodised salt: KI/KIO₃. Photography: AgBr plates + hypo fixer. Smart film: PDLC (ITO). Glow pigment: europium-doped strontium aluminate. Glaze: ZnO. Cobalt oxide = blue glass. Ionic solids don't conduct; insoluble in alcohol. CuSO₄ solution is acidic (hydrolysis); Ba, Sr never free."}]}]}]},{"name":"III. Organic, Polymers & Everyday Chemistry","topics":[{"id":"chem-6","title":"Organic Chemistry","category":"III. Organic, Polymers & Everyday Chemistry","priority":"A","questions":32,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.3","sections":[{"heading":"A. Hydrocarbons","items":[{"type":"bullet","text":"Only C & H; main constituents of petroleum/natural gas; carotene C₄₀H₅₆. CNG = compressed natural gas; LPG from refining. Fractional distillation → diesel, kerosene, waxes."},{"type":"table","headers":["Class","Formula","Features"],"rows":[["Alkanes (paraffins)","CₙH₂ₙ₊₂","Saturated; C1–C4 gas, C5–C17 liquid, C18+ solid"],["Alkenes (olefins)","CₙH₂ₙ","One double bond; ethene, propene, butene"],["Alkynes","CₙH₂ₙ₋₂","Triple bond; first = acetylene (ethyne)"]]},{"type":"bullet","text":"Alkanes: methane CH₄, ethane C₂H₆, propane C₃H₈, butane C₄H₁₀ (lighter), pentane C₅H₁₂ … decane C₁₀H₂₂, eicosane C₂₀H₄₂."},{"type":"bullet","text":"Methane: marsh gas, biogas, paddy fields & ruminants; carbon black. Bhopal (2–3 Dec 1984): methyl isocyanate, 42 tonnes, Union Carbide."},{"type":"bullet","text":"Ethylene: ethanol + conc. H₂SO₄ at 170°C; ripening hormone (ethephon safe); makes polythene, mustard gas. Acetylene: CaC₂ + water; oxy-acetylene welding; carbide lamps; calcium carbide ripening illegal (arsenic/phosphorus); PVC raw material."},{"type":"bullet","text":"Cyclic: homocyclic (aromatic: benzene C₆H₆ – 12 σ + 3 π; alicyclic: cyclohexane) vs heterocyclic (furan, pyridine)."},{"type":"bullet","text":"Life's six elements: H, O, C, N, P, S. Origin sequence: methane → HCN → nitrile → amino acid. Melting order: acetic acid > chloroform > ethanol > methane."}]},{"heading":"B. Alcohol","items":[{"type":"table","headers":["Property Methanol CH₃OH","Ethanol C₂H₅OH"],"rows":[["Names Wood alcohol/spirit, carbinol","Grain alcohol, spirits of wine"],["Made by Destructive distillation of wood; CO hydrogenation","Fermentation of carbohydrates by yeast"],["B.p. 64.7°C","78.2°C (m.p. –114°C)"],["Toxicity Very toxic – blindness, death","Intoxicant"],["• Methylated spirit/denatured = ethanol + methanol (+pyridine). Rectified spirit = 95.6% ethanol (azeotrope); absolute ≥99.5%. Power alcohol = petrol + ethanol. Neither dried by anhydrous CaCl₂. Ethanol: antiseptic, solvent, cough syrups, precipitates DNA.",""]]},{"type":"table","headers":["Drink","Alcohol %","Raw material"],"rows":[["Rum","45–55","Molasses (sugarcane)"],["Brandy","40–50","Grapes"],["Whisky","40–50","Barley, corn"],["Champagne","10–15","Grapes"],["Beer","3–6","Germinated barley (malt) + hops + yeast"],["Cider","2–6","Apple"]]},{"type":"bullet","text":"Zymase (yeast): glucose/fructose → ethanol + CO₂; invertase: sucrose → glucose + fructose; maltase: maltose → glucose; diastase: starch → maltose."},{"type":"bullet","text":"Liquor tragedies = methyl alcohol. Old breathalyser: K₂Cr₂O₇ + H₂SO₄, orange → green."}]},{"heading":"C. Polymers","items":[{"type":"bullet","text":"Natural: protein (amino acids; silk, wool, hair, enzymes), starch/cellulose/glycogen (glucose), chitin (arthropod shell, fungal wall), DNA/RNA (nucleotides), natural rubber (isoprene; Hevea latex), sporopollenin (most inert)."},{"type":"bullet","text":"Cellulose = most abundant organic compound; purest form cotton; β-glucose. Starch = 10–30% amylose + 70–90% amylopectin. Rayon = artificial silk (cellulosic); nylon/polyester/acrylic non-cellulosic. Silk contains N. Ghee, nylon not natural polymers."},{"type":"table","headers":["Polymer","Monomer / facts / use"],"rows":[["Polythene","Ethylene; thermoplastic; packaging, bags, bottles"],["Polypropylene","Propylene; 2nd most produced plastic; harder, heat-resistant"],["PVC","Vinyl chloride; pipes, cable insulation; non-biodegradable; phthalates toxic"],["Teflon (PTFE)","Tetrafluoroethylene; m.p. ~327°C; non-stick; inert to aqua regia"],["Neoprene","Chloroprene; synthetic rubber, not thermoplastic"],["Bakelite","Phenol + formaldehyde (Baekeland, 1907); thermosetting"],["Melamine","Thermosetting; tiles, laminates, kitchenware"],["PET","Polyester; bottles, fibre; recyclable"],["Kevlar","Aromatic polyamide; bullet-proof vests/helmets"],["Lexan","Polycarbonate; bullet-proof glass"],["Glyptal","Condensation polymer; paints, lacquers"],["Nylon","Caprolactam; adipic acid + hexamethylenediamine = nylon-6,6"],["PHBV","Biodegradable polyhydroxyalkanoate polyester (bacterial)"]]},{"type":"bullet","text":"Thermoplastic softens on heating; thermosetting permanently rigid. Hydrogels: drug delivery. Cigarette filter (cellulose acetate), lenses, tyres contain plastic."},{"type":"bullet","text":"PFAS ('forever chemicals'): C–F bond; persistent, bioaccumulate. BPA: polycarbonate & epoxy resin; leaches into food."}]},{"heading":"D. Organic acids","items":[{"type":"bullet","text":"R–COOH: mono (acetic), di (oxalic, malonic, succinic, adipic), tri (citric). Fatty acids: palmitic C₁₅H₃₁COOH, stearic C₁₇H₃₅COOH."},{"type":"table","headers":["Acid","Facts"],"rows":[["Formic HCOOH","Simplest; ants, nettle, bee stings; stronger than acetic; blisters"],["Acetic CH₃COOH","Vinegar 4–8%; glacial (m.p. 16.6°C); b.p. 117.9°C; pickles"],["Propionic / Butyric","Grain preservative / rancid butter"],["Lactic","Curd (lactobacillus on lactose); muscle fatigue"],["Citric","Citrus (tricarboxylic)"],["Tartaric","Grapes (predominant), tamarind, banana; baking powder"],["Malic / Oxalic","Apple / tomato, spinach; photography; rust-stain remover"],["Carbonic / Ascorbic","Soda water / Vitamin C"]]},{"type":"bullet","text":"Vinegar = acetic acid from ethanol fermentation; preservative. Tomato: citric + malic. Glycine is optically inactive."}]},{"heading":"E. Explosives","items":[{"type":"bullet","text":"Good explosive: non-volatile, non-hygroscopic, stable. High explosive detonates; low explosive deflagrates."},{"type":"table","headers":["Explosive","Facts"],"rows":[["Nitroglycerine (TNG, Nobel oil)","Glycerol + conc. HNO₃/H₂SO₄; shock-sensitive oily liquid"],["Dynamite","Alfred Nobel 1867; NG absorbed in kieselguhr/sawdust"],["Blasting gelatin","91–93% NG + 6–8% nitrocellulose"],["TNT","Toluene + HNO₃/H₂SO₄; yellow solid; shells, bombs"],["TNP (picric acid)","Trinitrophenol; yellow; antiseptic, dye"],["RDX","Research Dept Explosive; cyclonite/hexogen/T-4; Henning; main in C-4; hexamine + fuming HNO₃"],["HMX","High Melting Explosive (octogen); rocket propellant"],["CL-20, LLM-105","Military explosives; CL-20 = HNIW"],["Amatol / Gun cotton / Cordite","TNT + NH₄NO₃ / nitrocellulose (rockets, celluloid) / contains NG"]]},{"type":"bullet","text":"Mine explosions: methane (5–15% in air). Chloropicrin = tear gas/pesticide, not an explosive."}]},{"heading":"F. Fuels","items":[{"type":"bullet","text":"Ideal fuel: high calorific value, little pollution, no residue."},{"type":"table","headers":["Fuel","kJ/kg"],"rows":[["Cow-dung cake","6,000–8,000"],["Wood","17,000–22,000"],["Coal","25,000–33,000"],["Petrol/Kerosene/Diesel","45,000"],["Methane/CNG","50,000"],["LPG","46,000–51,000"],["Biogas","23,700–26,300"],["Hydrogen","1,20,000–1,41,900 (highest)"]]},{"type":"bullet","text":"Incomplete combustion → CO (poisonous), soot; CO₂ → global warming; SO₂, NOx → acid rain. CNG cleaner, smokeless. LPG better than wood."},{"type":"bullet","text":"Fossil fuels: coal, petroleum, natural gas. Coke: from bituminous coal; steel/metal extraction. Coal tar: dyes, plastics, roads. Coal gas: H₂ + CH₄ + CO. Coal order: peat → lignite → bituminous → anthracite."},{"type":"bullet","text":"Petroleum ('black gold'): natural gas, gasoline, naphtha, kerosene, diesel, bitumen, lubricants, wax, asphalt. Petrochemicals → plastics, fibres, pesticides."},{"type":"bullet","text":"Natural gas: 70–90% methane; cleanest fossil fuel. LPG: propane + butane (~65:35), odourless – ethyl mercaptan added to detect leaks. CNG: methane at high pressure. LNG: methane at –162°C; first Indian terminal Dahej (Gujarat)."},{"type":"table","headers":["Fuel gas","Main constituents"],"rows":[["CNG","Methane (+ ethane)"],["LPG / Indane","Butane, propane"],["Coal gas","H₂, CH₄, CO"],["Water gas","CO + H₂"],["Biogas / gobar gas","CH₄ 50–70% + CO₂ 30–50% (S.V. Desai, IARI, 1941–42)"]]},{"type":"bullet","text":"Octane no.: antiknock quality of petrol (iso-octane 100); TEL phased out. Cetane no.: diesel quality. Diesel: compression ignition; carburettor only in petrol engines."},{"type":"bullet","text":"Gasohol = petrol + ethanol (E5–E25; E85). Ethylene glycol = antifreeze. Catalytic converter: Pt, Pd, Rh. Sustainable Aviation Fuel: biomass feedstock. Furnace oil: refinery residue (SOx)."},{"type":"bullet","text":"Indian coal ash 25–45% (imported 10–20%); has As, Pb, Hg; coal gasification → syngas → ethanol, ammonia → urea. Copper smelting: SO₂ + heavy-metal slag. Coal burning = max indoor pollution. Hydrocarbon Vision 2025: energy self-reliance."}]}]},{"id":"chem-7","title":"Food Preservation, Nutrition, Medicine","category":"III. Organic, Polymers & Everyday Chemistry","priority":"B","questions":9,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.4","sections":[{"heading":"Food preservation","items":[{"type":"table","headers":["Method","Detail"],"rows":[["Pasteurisation","63°C/30 min or 72°C/15 s"],["Cold storage","Slows microbes, respiration & ethylene production; Freon (CFC) refrigerant"],["Canning","100–121°C under pressure kills endospores"],["Drying","Removes water; stops bacteria/yeast/mould"],["Salt/sugar","High concentration inhibits bacteria"],["Modified atmosphere","Chips packed in N₂ (prevents oxidation)"],["Wax coating","Extends fruit life 10–12 days"]]},{"type":"bullet","text":"Principles: inhibit microbes (remove air/water; temperature; salt, sugar, acid) and inactivate enzymes (blanching)."},{"type":"bullet","text":"Preservatives: sodium benzoate (E211; soft drinks), sorbic acid/potassium sorbate, sodium metabisulphite Na₂S₂O₅ (jam, pickles), propionates, ethylene/propylene oxide fumigants, eugenol."},{"type":"bullet","text":"MSG (Ajinomoto): sodium glutamate; Kikunae Ikeda 1908. Triclosan: antibacterial (FDA ban 2016). Bone charcoal decolourises raw sugar. Guava: high pectin. Homogenisation: physical."}]},{"heading":"Sugars & sweeteners","items":[{"type":"bullet","text":"Honey: fructose 38%, glucose 31%, maltose 7%, sucrose 1.3%, water 17%. Fructose = sweetest natural sugar."},{"type":"table","headers":["Sugar","Source / sweetness (sucrose = 100)"],"rows":[["Glucose","Grape sugar (70–80)"],["Fructose","Fruit sugar (140–170)"],["Sucrose","Table sugar (beet, cane)"],["Lactose","Milk sugar (20)"],["Maltose","Malt sugar (30–50)"]]},{"type":"bullet","text":"Invert sugar sweeter than sucrose. Stevia = natural. Aspartame ~200×; sucralose 600×; saccharin 200–700×; alitame 2000×."}]},{"heading":"Drugs","items":[{"type":"table","headers":["Class","Meaning / examples"],"rows":[["Antipyretic","Reduce fever – aspirin, paracetamol"],["Analgesic","Pain relief: non-narcotic (aspirin, paracetamol); narcotic (morphine, heroin, codeine – habit-forming)"],["Antiseptic","On living tissue: alcohol, iodine, H₂O₂, boric acid, KMnO₄, iodoform"],["Disinfectant","On non-living objects: phenol, chlorine, bleaching powder, formaldehyde"],["Tranquillizer","Reserpine (Rauwolfia; BP), barbiturates (Seconal, Luminal)"],["Antibiotic","Not on viruses; penicillin (Fleming 1928, Penicillium notatum) = first; mostly from Streptomyces; sulfadiazine"],["Anaesthetic","General / local; N₂O, ether, chloroform"]]},{"type":"bullet","text":"Aspirin: antipyretic + analgesic + anti-inflammatory (not antiseptic/anaesthetic). KBr = sedative. CO forms stable carboxyhaemoglobin. Chloroquine = antimalarial."}]}]},{"id":"chem-8","title":"Detergents & Soap","category":"III. Organic, Polymers & Everyday Chemistry","priority":"B","questions":3,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.5","sections":[{"heading":"Key Notes","items":[{"type":"bullet","text":"Soap: Na/K salt of higher fatty acids (C₁₂–C₁₈) by saponification (fat/oil + NaOH/KOH → soap + glycerol); alkaline; useless in hard water (scum). Saturated fats → hard soap; unsaturated oils → soft soap; KOH → soft soap."},{"type":"bullet","text":"Fillers: sodium rosinate (lather), glycerol (shaving soap), sodium silicate, sulphur (anti-acne)."},{"type":"bullet","text":"Detergent: synthetic surfactant (alkylbenzene sulphonates, sodium lauryl sulphate); soluble Ca/Mg salts → works in hard water; neutral; lowers surface tension; micelles. Washing powder: sodium silicate keeps it dry; Na₂SO₄ filler."}]}]},{"id":"chem-9","title":"Fertilizers","category":"III. Organic, Polymers & Everyday Chemistry","priority":"B","questions":6,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.5","sections":[{"heading":"Key Notes","items":[{"type":"bullet","text":"Manure: organic; gives humus; compost = aerobic decomposition; green manure (legumes – N-fixing nodules; sunhemp, dhaincha, sesbania); vermicompost (slow release)."},{"type":"bullet","text":"Synthetic: nutrient-rich; no humus; continued use harms soil, ammonium types acidify. Types: nitrogenous, phosphatic, potassic. Plants take N as nitrate (most crops) or ammonium (paddy)."},{"type":"bullet","text":"Urea CO(NH₂)₂ = 46% N (amide), most soluble, foliar spray; 2.2 kg urea ≈ 1 kg N; from NH₃ (Haber) + CO₂. Ammonium sulphate leaves max soil acidity. DAP (NH₄)₂HPO₄ = 18% N + 46% P₂O₅. NPK = complex fertiliser."},{"type":"bullet","text":"Potassic: MOP (KCl, 60–63% K₂O), SOP. Phosphatic rated as P₂O₅ (superphosphate, ammophos). Wheat needs nitrogen. Sodium sulphate is not a fertiliser."},{"type":"bullet","text":"Neem-coated urea: slows nitrification. Urea MRP fixed by Govt; P&K under Nutrient Based Subsidy (1 Apr 2010)."},{"type":"bullet","text":"Excess N: soil acidity, nitrate leaching, eutrophication. N (growth), P (roots), K (stomata, disease resistance), B (heart rot of beet). 16 essential elements. Gypsum reclaims alkaline (sodic) soil. Biofertilisers: bacteria/fungi/algae fix N, solubilise P."}]}]},{"id":"chem-10","title":"Miscellaneous","category":"III. Organic, Polymers & Everyday Chemistry","priority":"B","questions":17,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.5","sections":[{"heading":"Pesticides & weedicides","items":[{"type":"table","headers":["Substance","Type / fact"],"rows":[["DDT","Insecticide; non-biodegradable, biomagnifies; US ban 1972–73"],["Pyrethrins / Allethrin","Mosquito repellents; pyrethrin from Chrysanthemum; citronella natural"],["Zinc phosphide, warfarin","Rodenticides; aluminium phosphide = fumigant (phosphine)"],["2,4-D","Systemic selective herbicide (broadleaf), synthetic auxin; butachlor for paddy"],["Carbofuran, methyl parathion, phorate, triazophos","Banned (2018 order, Anupam Verma Committee)"],["BHC / Bordeaux","Insecticide / fungicide"],["Agent Orange","Defoliant with dioxin; Vietnam War (Operation Ranch Hand 1962–71)"]]},{"type":"bullet","text":"Mustard gas (sulphur mustard): blistering agent; first used by Germany at Ypres, 1915 (WWI); symptoms after 1–6 hr. Smoke screen: TiO₂ / ZnCl₂."}]},{"heading":"Glass, pigments, matches, batteries","items":[{"type":"table","headers":["Item","Fact"],"rows":[["Crookes glass","Cerium oxide; absorbs UV – sunglasses"],["Soda-lime glass","Bottles, windows"],["Pyrex / Jena","Borosilicate; heat-resistant lab ware"],["Zinc oxide","Philosopher's wool; pigment, ointment"],["Vermilion","HgS (from cinnabar)"],["Eosin / Titanium","Red ink dye / 'metal of future'"],["Match","Head: KClO₃ + S/Sb₂S₃; box: red phosphorus + glass; white P glows"],["Dry cell (Leclanché)","Zn–C; NH₄Cl/ZnCl₂, MnO₂; primary"],["Lead-acid battery","Dilute H₂SO₄; storage battery"],["Ni–Cd cell","Rechargeable; KOH electrolyte"]]},{"type":"bullet","text":"Firework colours: Sr red/crimson; Ba green; Na yellow; Ca orange; Cu blue; Mg white. Tungsten = bulb filament; U = atom bomb."},{"type":"bullet","text":"Cloud seeding: silver iodide (also KI, dry ice, NaCl). Fire extinguisher: soda-acid (NaHCO₃ + H₂SO₄ → CO₂); CCl₄ also."},{"type":"bullet","text":"CFC/Freon (CCl₂F₂): refrigerant; one Cl atom destroys >1 lakh ozone molecules. HFCs: refrigeration, foams (not lubricants). Ozone kills microbes in water. Dry-cleaning: petrol, benzene. Acetone: nail-polish remover. Phenyl = phenol germicide. Benadryl = antihistamine; Taxol = anticancer. KBr photography; KNO₃ gunpowder; K₂SO₄ fertiliser."},{"type":"bullet","text":"Carbon-14 (half-life 5,730 yr) dates wood/bone; U–Pb dating for age of Earth (Patterson). CNT: Sumio Iijima. BRIT (DAE, Vashi) – radiation & isotope tech. Anti-helium-4: 2011, Brookhaven."},{"type":"bullet","text":"Magnetron = microwave oven. Liquid H₂ (fuel) + liquid O₂ (oxidiser) in rockets. Urine smell = ammonia. LTTD desalination: Kavaratti 2005, NIOT, 1 lakh L/day. Lead in lipstick; brominated vegetable oil in soft drinks."}]},{"heading":"Nobel Prizes in Chemistry (recent)","items":[{"type":"table","headers":["Year","Topic / winners"],"rows":[["2019","Lithium-ion battery – Goodenough, Whittingham, Yoshino"],["2020","CRISPR-Cas9 – Charpentier, Doudna"],["2021","Asymmetric organocatalysis – List, MacMillan"],["2023","Quantum dots – Bawendi, Brus, Yekimov"],["2024","Protein design (Baker); structure prediction (Hassabis, Jumper)"],["2025","Metal–organic frameworks – Kitagawa, Robson, Yaghi"]]}]},{"heading":"Environment & chemistry","items":[{"type":"bullet","text":"Greenhouse share: water vapour ~60%, CO₂ ~26%, CH₄ 4–9%, O₃ 3–7%, N₂O ~1.5%, CFCs 0.1–0.4%. Carbon credit = right to emit 1 t CO₂ (Kyoto 1997). Paris Agreement: 22 Apr 2016, limit 2°C. Direct Air Capture: CO₂ from air → storage/fuels."},{"type":"bullet","text":"Pairs: skin cancer–UV; noise–decibel; global warming–CO₂; ozone hole–CFC; acid rain–SO₂; Bhopal–MIC; fluoride–teeth; green muffler = noise."},{"type":"bullet","text":"Smog = smoke + fog; photochemical smog: O₃, PAN, aldehydes from NOx + hydrocarbons in sunlight. H₂S: rotten-egg gas. PM2.5 = respirable particles; NAMP monitors SO₂, NO₂, PM10. India CO₂ ~1.9 t/capita (2023)."},{"type":"bullet","text":"Eutrophication: nitrates/phosphates → algal bloom → low O₂. BOD = O₂ needed by microbes (higher = more polluted). Membrane bioreactor = wastewater treatment. Activated carbon removes heavy metals. Pyrolysis/plasma gasification = waste-to-energy. Mercury: pesticides, amalgam, fluorescent lamps, coal plants."},{"type":"bullet","text":"Wet-bulb 35°C = human survivability limit (World Bank 2022 warning for India). Brazil mandatory ethanol blending since 1976."},{"type":"bullet","text":"Hydrogen colours: Green (renewable electrolysis), Blue (CH₄, CO₂ captured), Grey (CH₄, CO₂ emitted), Brown (coal). SMR: CH₄ + H₂O → CO + 3H₂ (700–1000°C, Ni). National Green Hydrogen Mission; PNGRB approves 5% H₂ blend in PNG (→20%); NTPC first green-H₂ blending project."},{"type":"bullet","text":"UN years: 2011 Chemistry & Forests; 2019 Periodic Table; 2023 Millets; 2025 Quantum Science & Technology; 2026 Rangelands & Pastoralists / Woman Farmer."},{"type":"bullet","text":"Dates: Technology Day 11 May (Pokhran 1998); Photography Day 19 Aug; Sports Day 29 Aug; Nagasaki Day 9 Aug. Alma-Ata 1978 (primary healthcare)."}]}]}]},{"name":"IV. Applied & Miscellaneous Chemistry","topics":[{"id":"chem-11","title":"Ncert Class 11–12 Supplement","category":"IV. Applied & Miscellaneous Chemistry","priority":"B","questions":73,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.5","sections":[{"heading":"Basic concepts & units","items":[{"type":"bullet","text":"States: solid, liquid, gas; 4th = plasma; 5th = Bose–Einstein condensate (near 0 K). Pure substance = element or compound. SI adopted by CGPM 1960. Weight (force) vs mass (constant). 1 L = 1 dm³; K = °C + 273.15."},{"type":"bullet","text":"SI base: metre (m), kilogram (kg), second (s), kelvin (K), mole (mol), ampere (A), candela (cd)."},{"type":"bullet","text":"Prefixes: yotta 10²⁴, zetta 10²¹, exa 10¹⁸, peta 10¹⁵, tera 10¹², giga 10⁹, mega 10⁶, kilo 10³, hecto 10², deca 10¹, deci 10⁻¹, centi 10⁻², milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹, pico 10⁻¹², femto 10⁻¹⁵, atto 10⁻¹⁸, zepto 10⁻²¹, yocto 10⁻²⁴."},{"type":"bullet","text":"Sig. figs: non-zero digits & zeros between count; leading zeros don't (0.0052 = 2); trailing after decimal count (0.200 = 3). Add/subtract → fewest decimals; multiply/divide → fewest sig. figs. Round-to-even for 5."},{"type":"bullet","text":"Five laws: Conservation of mass (Lavoisier 1789); Definite proportions (Proust); Multiple proportions (Dalton); Gaseous volumes (Gay-Lussac); Avogadro (equal volumes → equal molecules)."},{"type":"bullet","text":"1 amu = 1.66×10⁻²⁴ g; Cl = 35.5 u (³⁵Cl 75.77% + ³⁷Cl 24.23%). Avogadro 6.022×10²³ mol⁻¹; molar volume 22.4 L at STP (0°C, 1 atm); IUPAC STP (1 bar) = 22.7 L."},{"type":"bullet","text":"Molarity (mol/L) temperature-dependent; molality (mol/kg solvent) temperature-independent. Limiting reagent = consumed first. Precision (repeatability) vs accuracy (closeness to true)."}]},{"heading":"Atomic structure – extra","items":[{"type":"bullet","text":"Millikan oil-drop: e⁻ charge 1.6×10⁻¹⁹ C. Bohr (1913): mvr = nh/2π; explains H spectrum only; Bohr–Bury max e⁻ = 2n² (K2, L8, M18, N32)."},{"type":"bullet","text":"Planck 1900 E = hν, h = 6.626×10⁻³⁴ J s. Einstein: photoelectric effect (1905; Nobel 1921). de Broglie 1924 λ = h/mv. Heisenberg 1927 Δx·Δp ≥ h/4π. Schrödinger 1926: ψ², orbital = probability region."},{"type":"bullet","text":"Aufbau: lower (n+l) first. Pauli 1925: no two e⁻ with same four quantum numbers (orbital max 2 e⁻). Hund: fill degenerate orbitals singly first. Radial nodes = n–l–1; angular nodes = l."},{"type":"table","headers":["Subshell","Orbitals","Max e⁻","Shape"],"rows":[["s (l=0)","1","2","Spherical"],["p (l=1)","3","6","Dumbbell"],["d (l=2)","5","10","Double dumbbell"],["f (l=3)","7","14","Complex"]]},{"type":"bullet","text":"EM spectrum (↑ wavelength): γ < X-ray < UV < visible < IR < microwave < radio (energy falls)."}]},{"heading":"Periodicity – extra","items":[{"type":"bullet","text":"Newlands' octaves worked only up to Ca; Mendeleev predicted eka-silicon (= germanium); Moseley (Ar–K anomaly). Unnilquadium (104) = Rutherfordium. He is s-block but placed in Gr 18."},{"type":"bullet","text":"Ionic radius: cation < atom < anion. IE: noble gases highest, Cs lowest; big jump in successive IE = inner shell broken. EGE: halogens most negative; Cl > F; noble gases positive."},{"type":"bullet","text":"Electronegativity (Pauling): F = 4.0 highest. Diagonal pairs: Li–Mg, Be–Al, B–Si. First element of each group anomalous (small, no d-orbitals). d-block: variable oxidation states."}]},{"heading":"Chemical bonding","items":[{"type":"bullet","text":"Octet rule (Kössel–Lewis). Ionic: hard, brittle, high m.p., conduct only molten/aqueous; lattice enthalpy ↑ = stability. Covalent: G.N. Lewis 1916. Coordinate: NH₄⁺. Higher bond order → shorter, stronger."},{"type":"table","headers":["Hybridisation","Shape (angle)","Example"],"rows":[["sp","Linear 180°","BeCl₂, C₂H₂"],["sp²","Trigonal planar 120°","BF₃, C₂H₄"],["sp³","Tetrahedral 109.5°","CH₄, NH₄⁺"],["sp³ + 1 lp","Pyramidal ~107°","NH₃"],["sp³ + 2 lp","Bent ~104.5°","H₂O"],["sp³d","Trigonal bipyramidal","PCl₅"],["sp³d²","Octahedral 90°","SF₆"]]},{"type":"bullet","text":"Repulsion: lp–lp > lp–bp > bp–bp. VBT: Heitler–London, Pauling & Slater. MOT explains paramagnetism of O₂ (VBT can't); bond order 0 = molecule absent (He₂)."},{"type":"bullet","text":"H-bond (H with F/O/N): water's high b.p., ice floats. Dipole moment in Debye; CO₂, CCl₄, BF₃ nonpolar. Fajans: covalent character ↑ with small cation, large anion, high charge."}]},{"heading":"Thermodynamics & equilibrium","items":[{"type":"bullet","text":"Systems: open (matter + energy), closed (energy only), isolated (neither; thermos). State functions: U, H, S, G; path functions: q, w. First law ΔU = q + w; H = U + PV; exothermic ΔH < 0."},{"type":"bullet","text":"Hess's law; ΔfH° of element = 0. Second law: entropy of isolated system increases; S gas > liquid > solid. Third law: S = 0 for perfect crystal at 0 K. Zeroth law defines temperature. Bomb calorimeter: ΔU at constant V."},{"type":"bullet","text":"Gibbs: ΔG = ΔH – TΔS; ΔG <0 spontaneous, =0 equilibrium. ΔH–,ΔS+: always; ΔH+,ΔS–: never; ΔH–,ΔS–: low T; ΔH+,ΔS+: high T."},{"type":"bullet","text":"Equilibrium is dynamic; Le Chatelier; catalyst does NOT shift equilibrium or change K. K depends only on T; Kp = Kc(RT)^Δn. Q < K forward; Q > K backward. Pure solids/liquids excluded."},{"type":"bullet","text":"Acid–base: Arrhenius, Brønsted–Lowry (conjugate pairs), Lewis. Kw = 10⁻¹⁴ (25°C); pH + pOH = 14. Buffers: acidic = weak acid + salt (CH₃COOH + CH₃COONa); basic = NH₄OH + NH₄Cl. Common-ion effect; precipitation when ionic product > Ksp. Haber (NH₃) & Contact (H₂SO₄) processes use Le Chatelier."},{"type":"table","headers":["Substance","pH","Substance","pH"],"rows":[["Saturated NaOH","~15","Black coffee","5.0"],["0.1 M NaOH","13","Tomato juice","~4.2"],["Lime water","10.5","Soft drink / vinegar","~3.0"],["Milk of magnesia","10","Lemon juice","~2.2"],["Egg white / sea water","7.8","Gastric juice","~1.2"],["Human blood","7.4","1 M HCl","~0"],["Milk","6.8","Saliva","6.4"]]}]},{"heading":"Redox & electrochemistry","items":[{"type":"bullet","text":"Types: combination, decomposition, displacement (Fe + CuSO₄), double displacement (Pb(NO₃)₂ + KI → yellow PbI₂), neutralisation. Oxidation = loss of e⁻; reduction = gain. Ox. no.: H +1 (–1 in NaH); O –2 (–1 peroxides; +2 OF₂)."},{"type":"bullet","text":"Disproportionation: same element oxidised & reduced. Oxidants: KMnO₄ (also disinfectant), K₂Cr₂O₇, O₃, H₂O₂ (both), conc. HNO₃/H₂SO₄. Reductants: H₂, C, CO, SO₂, oxalic acid, FeSO₄, Zn. Anode = oxidation, cathode = reduction (always)."},{"type":"bullet","text":"Galvanic: anode –ve, cathode +ve; electrolytic: anode +ve, cathode –ve. SHE = 0.00 V. EMF = E°cathode – E°anode. Daniell cell: Zn | ZnSO₄ || CuSO₄ | Cu; salt bridge keeps neutrality. Kohlrausch law; molar conductivity rises on dilution."},{"type":"table","headers":["Couple","E° (V)","Couple","E° (V)"],"rows":[["F₂/F⁻","+2.87 (strongest oxidant)","Fe²⁺/Fe","–0.44"],["MnO₄⁻/Mn²⁺","+1.51","Zn²⁺/Zn","–0.76"],["Cl₂/Cl⁻","+1.36","Al³⁺/Al","–1.66"],["Cr₂O₇²⁻/Cr³⁺","+1.33","Na⁺/Na","–2.71"],["Ag⁺/Ag","+0.80","Li⁺/Li","–3.05 (strongest reductant)"],["Cu²⁺/Cu","+0.34","H⁺/H₂","0.00"]]},{"type":"bullet","text":"Primary cells: dry (Leclanché), mercury cell (hearing aids). Secondary: lead-acid, Ni–Cd, Li-ion (EVs; lithium reserve at Reasi, J&K). Fuel cell: H₂ + O₂ → water (Apollo). Cathodic protection: sacrificial Mg/Zn."}]},{"heading":"Chemical kinetics","items":[{"type":"bullet","text":"Order = sum of powers in experimental rate law (0, fraction possible); molecularity = whole number, elementary steps. Arrhenius k = Ae^(–Ea/RT); rate ~doubles per 10°C. Catalyst lowers Ea."},{"type":"bullet","text":"Zero order: rate independent of conc.; half-life ∝ initial conc. First order: rate ∝ conc.; constant half-life (radioactive decay). Pseudo-first order: ester hydrolysis in excess water. Collision theory: energy ≥ Ea + orientation."}]},{"heading":"Organic – extra","items":[{"type":"bullet","text":"Catenation: C > Si. Suffixes: –OH ol; –CHO al; >C=O one; –COOH oic acid; –NH₂ amine; –COOR ester; –O– ether. Isomerism: structural (chain, position, functional, metamerism) vs stereo (geometrical, optical)."},{"type":"bullet","text":"Effects: inductive (σ, permanent), resonance (π), hyperconjugation, electromeric (temporary). Homolytic fission → free radicals; heterolytic → carbocation/carbanion."},{"type":"bullet","text":"Purification: crystallisation, sublimation, distillation, extraction, chromatography. Lassaigne test: N (Prussian blue), S (violet with nitroprusside), halogens (AgNO₃ ppt). Estimation: Dumas/Kjeldahl (N), Carius (halogens, S, P), Liebig (C, H)."},{"type":"bullet","text":"Kekulé 1865 benzene; Hückel (4n+2) π e⁻. Markovnikov: H to C with more H; peroxide (Kharasch) effect: anti-Markovnikov, only HBr. Wurtz: alkyl halide + Na (dry ether) → higher alkane. PAHs (tobacco, coal, incomplete combustion) = carcinogenic."}]},{"heading":"Solutions – extra","items":[{"type":"bullet","text":"Raoult's law: partial vapour pressure ∝ mole fraction. Colligative properties depend on number of particles (RLVP, ΔTb, ΔTf, osmotic pressure). Isotonic: same osmotic pressure (normal saline vs blood)."},{"type":"bullet","text":"Van't Hoff factor: i > 1 dissociation (NaCl ≈ 2); i < 1 association (acetic acid in benzene). Ideal: benzene–toluene. Azeotrope: ethanol–water 95.6% (relevant to ethanol blending). Henry's law: gas solubility ∝ pressure → 'bends', soda fizz."}]},{"heading":"d- & f-block, coordination compounds","items":[{"type":"bullet","text":"Transition elements: partially filled d; Gr 3–12; 4 series; Zn, Cd, Hg not true. Features: variable oxidation states, coloured ions (d–d), catalysis (Fe Haber, Ni hydrogenation, V₂O₅ Contact), complexes, paramagnetism, alloys, interstitial compounds."},{"type":"bullet","text":"Max oxidation: Mn +7 (KMnO₄), Cr +6 (K₂Cr₂O₇). Zn only +2; Sc +3; Cu +1/+2. KMnO₄ dark purple; K₂Cr₂O₇ orange (leather tanning; primary standard); chromate (yellow, alkaline) ⇌ dichromate (orange, acidic), both Cr +6."},{"type":"bullet","text":"Lanthanides Z 58–71 (4f); lanthanide contraction → Zr–Hf, Nb–Ta near-identical. Actinides Z 90–103 (5f), all radioactive; beyond U = transuranium, synthetic. Hg: only liquid metal, first superconductor."},{"type":"bullet","text":"Werner (1893; Nobel 1913): primary valency (ionisable) & secondary (= coordination number). CN 2 linear; 4 tetrahedral/square planar; 6 octahedral. Ligands: unidentate (NH₃, H₂O, Cl⁻, CN⁻), bidentate (en, oxalate), hexadentate EDTA, ambidentate SCN⁻. Chelates more stable. CFT explains colour & magnetism."},{"type":"table","headers":["Compound","Metal","Role"],"rows":[["Haemoglobin","Fe²⁺","O₂ transport"],["Chlorophyll","Mg²⁺","Photosynthesis"],["Vitamin B₁₂","Co","RBC formation"],["Carbonic anhydrase","Zn","Enzymes"]]},{"type":"bullet","text":"Uses: EDTA (lead poisoning, hardness); cisplatin (Pt; anticancer); cyanide process [Ag(CN)₂]⁻, [Au(CN)₂]⁻ (Zn displaces); Wilkinson's catalyst (Rh); Mond process Ni(CO)₄; hypo dissolves AgBr; D-penicillamine removes Cu; desferrioxamine removes Fe."}]},{"heading":"Organic compounds – applied facts","items":[{"type":"bullet","text":"Chloroform stored in dark, full bottles (phosgene COCl₂ forms in light/air). Freon-12: non-toxic, inert; ozone depletion; Montreal Protocol 1987. CCl₄: ozone depleter, liver cancer risk. Iodoform CHI₃: old antiseptic. Haloarenes less reactive."},{"type":"bullet","text":"DDT: Paul Müller (1939; Nobel Medicine 1948). Grignard reagent R–Mg–X (dry ether). Phenol (carbolic acid): more acidic than alcohol; Lister 1867 first surgical antiseptic. Ethers: low b.p. Glycerol + HNO₃ → nitroglycerine."},{"type":"bullet","text":"Denatured alcohol: ethanol + CuSO₄ (colour) + pyridine (smell). Fermentation stops at ~14% alcohol. E20 EBP programme. Methanol → formic acid + formaldehyde (optic nerve)."},{"type":"bullet","text":"Formalin = 37–40% formaldehyde (specimens, Bakelite). Adipic acid → nylon-6,6. Vanillin (vanilla), cinnamaldehyde (cinnamon). Acetone = simplest ketone. Aldehydes more reactive than ketones."},{"type":"bullet","text":"Amines: aliphatic > NH₃ > aromatic (aniline) in basicity. Adrenaline, ephedrine raise BP; novocain local anaesthetic; benadryl antihistamine; histamine → allergy. Quaternary ammonium salts: cationic detergents."}]},{"heading":"Biomolecules","items":[{"type":"bullet","text":"Carbohydrates: glucose = aldohexose, fructose = ketohexose (C₆H₁₂O₆ isomers); sucrose = glucose + fructose; lactose = glucose + galactose; maltose = glucose + glucose; starch = amylose + amylopectin; glycogen = animal starch; cellulose – humans lack cellulase."},{"type":"bullet","text":"Proteins: peptide bonds; primary → quaternary (haemoglobin 4 subunits); α-helix, β-sheet. Essential amino acids: leucine, lysine, valine, threonine, tryptophan. Enzymes: pepsin (stomach), ptyalin/amylase (saliva), trypsin (pancreas), lipase (fats)."},{"type":"table","headers":["Vitamin","Source","Deficiency"],"rows":[["A Retinol","Fish-liver oil, carrot, butter","Night blindness, xerophthalmia"],["B₁ Thiamine","Yeast, cereals, milk","Beriberi"],["B₂ Riboflavin","Milk, egg white, liver","Cheilosis"],["B₃ Niacin","Meat, grains","Pellagra"],["B₆ Pyridoxine","Yeast, egg yolk, cereals","Convulsions, anaemia"],["B₁₂ Cobalamin","Meat, fish, egg, curd","Pernicious anaemia"],["C Ascorbic acid","Citrus, amla","Scurvy"],["D Calciferol","Sunlight, fish, egg yolk","Rickets / osteomalacia"],["E Tocopherol","Wheat germ, veg. oils","RBC fragility"],["K Phylloquinone","Green vegetables","Delayed clotting"]]},{"type":"bullet","text":"Water-soluble: B-complex, C. Fat-soluble: A, D, E, K (stored). DNA: Watson–Crick 1953 (Franklin's X-ray data); A–T 2 H-bonds, G–C 3 (Chargaff). Steroid hormones (testosterone, oestrogen, cortisol) vs peptide (insulin, glucagon, GH). Insulin (β-cells) lowers glucose, glucagon raises it. Thyroxine: iodine lack → goitre."}]},{"heading":"p-block, surface chemistry, metallurgy","items":[{"type":"bullet","text":"Gr 13: Al most abundant metal; bauxite (Odisha largest). Gr 14: diamond sp³, graphite sp²; silicones = Si–O polymers; tin pest; Pb toxic. Gr 15: N₂ 78%; white P glows (kept under water), red P (matches), black P (most stable). Gr 16: O₃ absorbs UV. Gr 17: F most electronegative; I for thyroxine. Gr 18: He (source natural gas), Rn (radioactive; lung cancer)."},{"type":"bullet","text":"Adsorption (surface) vs absorption (bulk). Physisorption: weak, reversible, multilayer; chemisorption: strong, irreversible, monolayer. Enzymes = best catalysts."},{"type":"bullet","text":"Colloids 1–1000 nm; Tyndall effect; Brownian motion; Hardy–Schulze rule; dialysis (kidney); gold number: smaller = greater protective power."},{"type":"bullet","text":"Ore dressing: gravity washing, froth flotation (sulphides, pine oil), magnetic separation, leaching (Bayer's process for bauxite). Roasting = sulphide in excess air → oxide; calcination = carbonate/hydroxide, limited air. Smelting with coke + flux → slag."},{"type":"bullet","text":"Refining: electrolytic (Cu, Ag, Au, Al), zone refining (Ge, Si), vapour-phase (Mond – Ni; van Arkel – Ti, Zr), distillation (Zn, Hg). Ellingham diagram → thermite (Al reduces Fe₂O₃; rail welding)."},{"type":"table","headers":["Ore","Principal Indian states"],"rows":[["Bauxite","Odisha (largest), Jharkhand"],["Haematite/magnetite","Odisha, Chhattisgarh, Jharkhand"],["Copper","Madhya Pradesh, Rajasthan, Jharkhand"],["Mica","Jharkhand, Andhra Pradesh"],["Manganese","Odisha, Madhya Pradesh"],["Chromite","Odisha (largest producer)"]]}]},{"heading":"Polymers, drugs, adulterants – extra","items":[{"type":"bullet","text":"Natural rubber = polyisoprene; Buna-S (tyres), Buna-N (oil-resistant), neoprene. Biodegradable: PHBV, nylon-2-nylon-6. Nylon-6,6 (ropes, parachutes); Terylene/Dacron = PET; melamine (crockery); Bakelite (switches)."},{"type":"bullet","text":"Dettol = chloroxylenol + terpineol; ibuprofen analgesic; cetirizine antihistamine; antacids NaHCO₃, Mg(OH)₂; saccharin oldest sweetener (~550×); aspartame unstable on cooking."},{"type":"table","headers":["Food","Adulterant"],"rows":[["Black pepper","Papaya seeds"],["Mustard oil","Argemone seeds (dropsy)"],["Milk","Detergent / water"],["Turmeric","Metanil yellow dye"],["Chilli powder","Brick powder / red dye"],["Tea leaves","Used tea / colour"]]}]},{"heading":"Names, alloys, explosives, fuels – extra","items":[{"type":"table","headers":["Common name","Chemical / formula"],"rows":[["Green vitriol","FeSO₄·7H₂O (iron tonic, ink)"],["White vitriol","ZnSO₄·7H₂O"],["Alum (phitkari)","KAl(SO₄)₂·12H₂O (coagulant, styptic)"],["Caustic potash","KOH (soft soap)"],["Indian saltpetre","KNO₃ (gunpowder)"],["Spirit of salt","HCl"],["Suhaga","Borax Na₂B₄O₇·10H₂O"]]},{"type":"bullet","text":"Washing soda Na₂CO₃·10H₂O (Solvay; pH ~11); bleaching powder = Cl₂ on dry slaked lime; POP: gypsum heated ~373 K (overheating → 'dead burnt plaster', won't set). Hypo = Na₂S₂O₃·5H₂O."},{"type":"table","headers":["Alloy","Composition / use"],"rows":[["Gun metal","Cu + Sn + Zn"],["Bell metal","Cu + higher Sn"],["Invar","Fe + Ni (clock pendulums)"],["Magnalium","Al + Mg (light aircraft/balances)"],["Wood's / Rose metal","Bi + Pb + Sn (± Cd); low m.p., sprinklers"],["Dental amalgam","Ag + Sn + Hg"]]},{"type":"bullet","text":"Jewellery gold usually 22 carat. Gunpowder: KNO₃ + S + charcoal (China; mixture). Nitroglycerine: Ascanio Sobrero (1847) → dynamite. TNT = standard for blast yield; RDX stronger than TNT; PETN, Semtex = plastic explosives."},{"type":"bullet","text":"Octane: iso-octane 100, n-heptane 0. Producer gas = CO + N₂; water gas = CO + H₂. Coke = blast-furnace reductant."},{"type":"table","headers":["Petroleum fraction (top → bottom)","Use"],"rows":[["Petroleum gas","LPG"],["Petrol","Motor fuel"],["Kerosene","Jet fuel, lighting"],["Diesel","Heavy vehicles"],["Lubricating oil","Machinery"],["Fuel oil","Industrial heating"],["Bitumen / residue","Roads"]]},{"type":"bullet","text":"Fertilisers: urea ~46% N (most subsidised; neem-coated; 'Bharat' brand); DAP second most used; superphosphate Ca(H₂PO₄)₂ from rock phosphate + H₂SO₄; ammonium sulphate N + S; NPK 10:26:26, 12:32:16; biofertilisers: Rhizobium, Azotobacter, BGA."}]},{"heading":"Misc one-liners","items":[{"type":"bullet","text":"Temporary hardness (bicarbonates; boiling) vs permanent (sulphates/chlorides; washing soda). Municipal water: chlorination + alum."},{"type":"bullet","text":"Copper patina = basic copper carbonate (Statue of Liberty). Anhydrous CuSO₄ white → blue with water. Malleability = sheets; ductility = wires."},{"type":"bullet","text":"Radiation: α most ionising; γ most penetrating (needs lead). Silica gel = desiccant. Smelling salt = ammonium carbonate. Moderators: heavy water & graphite. ZnCl₂ protects wood from termites."},{"type":"bullet","text":"AgNO₃ = indelible election ink. Iodine from seaweed. Water densest at 4°C. Wilson's disease = excess copper. Caesium-133 defines SI second. CO = 'silent killer'. Cavendish 1766 ('inflammable air'). LASER = light amplification by stimulated emission of radiation."}]}]},{"id":"chem-12","title":"Rapid-Fire Revision Sheets","category":"IV. Applied & Miscellaneous Chemistry","priority":"B","questions":34,"pyq_asks":"UPSC / UPPSC / BPSC Prelims Chemistry","page":"p.8","sections":[{"heading":"A. Common name → chemical name → formula","items":[{"type":"table","headers":["Common name","Chemical identity","Formula"],"rows":[["Quicklime","Calcium oxide","CaO"],["Limewater","Ca(OH)₂ solution (milky with CO₂)","Ca(OH)₂"],["Limestone / marble / calcite","Calcium carbonate","CaCO₃"],["Gypsum","Calcium sulphate dihydrate","CaSO₄·2H₂O"],["Plaster of Paris","Calcium sulphate hemihydrate","CaSO₄·½H₂O"],["Bleaching powder","Calcium hypochlorite/oxychloride","CaOCl₂"],["Baking soda / Eno","Sodium bicarbonate","NaHCO₃"],["Washing soda","Sodium carbonate","Na₂CO₃"],["Caustic soda","Sodium hydroxide","NaOH"],["Hypo","Sodium thiosulphate","Na₂S₂O₃"],["Chile saltpetre","Sodium nitrate","NaNO₃"],["Borax","Sodium tetraborate","Na₂B₄O₇·10H₂O"],["Glauber's salt","Sodium sulphate","Na₂SO₄·10H₂O"],["Blue vitriol","Copper sulphate","CuSO₄·5H₂O"],["Epsom salt","Magnesium sulphate","MgSO₄·7H₂O"],["Milk of magnesia","Magnesium hydroxide","Mg(OH)₂"],["Sand / quartz","Silicon dioxide","SiO₂"],["Ruby / sapphire / corundum","Aluminium oxide","Al₂O₃"],["Horn silver / Silver glance","Silver chloride / sulphide","AgCl / Ag₂S"],["Galena / Black jack / Cinnabar","Lead / zinc / mercury sulphide","PbS / ZnS / HgS"],["Loadstone","Magnetite","Fe₃O₄"],["Rust","Hydrated iron(III) oxide","Fe₂O₃·xH₂O"],["Philosopher's wool","Zinc oxide","ZnO"],["Marsh gas / Laughing gas","Methane / nitrous oxide","CH₄ / N₂O"],["Dry ice / Heavy water","Solid CO₂ / deuterium oxide","CO₂ / D₂O"],["Brimstone / Quicksilver","Sulphur / mercury","S / Hg"],["Aqua regia","3 HCl : 1 HNO₃","–"],["Wood spirit / Spirit of wine","Methanol / ethanol","CH₃OH / C₂H₅OH"],["Nobel's oil","Nitroglycerine (TNG)","C₃H₅(ONO₂)₃"],["Picric acid","Trinitrophenol (TNP)","(O₂N)₃C₆H₂OH"],["Teflon","Polytetrafluoroethylene","(C₂F₄)ₙ"],["Mustard gas","Dichlorodiethyl sulphide","C₄H₈Cl₂S"],["Urea","Amide fertiliser, 46% N","CO(NH₂)₂"],["Freon","Dichlorodifluoromethane","CCl₂F₂"],["Aspirin / Ajinomoto","Acetylsalicylic acid / MSG","–"]]}]},{"heading":"B. Gases – uses at a glance","items":[{"type":"bullet","text":"Gas Key use / fact Hydrogen Cleanest fuel, vanaspati ghee, liquid rocket fuel Helium Balloons, diving (heliox); 2nd most abundant in universe Neon / Argon Advertising tubes (red) / filament bulbs; 3rd in air (0.93%) Xenon 'Stranger gas'; flash lamps, ion thrusters, anaesthetic Nitrogen Aircraft tyres, chip packets, ammonia; 78% of air Oxygen ~21% of air; liquid O₂ rocket oxidiser CO₂ Extinguishers, soft drinks, dry ice, photosynthesis; limewater"},{"type":"bullet","text":"milky CO Poisonous; carboxyhaemoglobin; incomplete combustion SO₂ / NH₃ Bleaching, acid rain / fertiliser, liquid refrigerant Chlorine Disinfects water, bleaching powder Ethylene / Fruit ripening, polythene / welding, carbide lamps Acetylene Methane / LPG CNG, biogas, marsh gas / butane + propane N₂O / Ozone Laughing gas, anaesthetic / kills water microbes; depleted by CFCs"}]},{"heading":"C. Who discovered / invented?","items":[{"type":"table","headers":["Discovery","Person (year)"],"rows":[["Electron","J.J. Thomson (1897)"],["Proton","Goldstein rays 1886; Rutherford 1917–20"],["Neutron","James Chadwick (1932)"],["Nucleus","Rutherford (1911)"],["Atomic number basis","Moseley (1913)"],["Periodic table","Mendeleev (1869)"],["Octaves / Triads","Newlands (1865) / Döbereiner (1829)"],["Radioactivity","Becquerel (1896)"],["Polonium, radium","Marie & Pierre Curie (1898)"],["Deuterium / heavy water","Harold Urey (1931–32; Nobel 1934)"],["Technetium","Perrier & Segre (1937)"],["Xenon","Ramsay & Travers (1898)"],["H₂O₂","Thenard (1818)"],["Silicon / Selenium","Berzelius (1824 / 1817)"],["Pasteurisation","Louis Pasteur (1864)"],["Penicillin","Alexander Fleming (1928)"],["Fullerene","Kroto, Curl, Smalley (1985; Nobel 1996)"],["Graphene","Geim & Novoselov (2004; Nobel Physics 2010)"],["Carbon nanotube","Sumio Iijima"],["Kevlar","Stephanie Kwolek (1965)"],["Bakelite / Dynamite","Leo Baekeland (1907) / Alfred Nobel (1867)"],["RDX / MSG","G.F. Henning (1898) / Kikunae Ikeda (1908)"],["Higgs boson","Hypothesis 1964; confirmed 2012–13"],["Pi meson","Cecil Powell (1947)"],["Oxygen / hydrogen naming","Lavoisier (1778 / 1783)"],["Biogas pilot plant","S.V. Desai, IARI (1941–42)"]]}]},{"heading":"D. Numbers to remember","items":[{"type":"table","headers":["Item","Value"],"rows":[["Crust","O 46.6, Si 27.7, Al 8.1, Fe 5, Ca 3.65%"],["Air","N₂ 78%, O₂ ~21%, Ar 0.93%, CO₂ ~0.03%"],["Pure water pH","7 (25°C)"],["Mohs scale","Talc 1 → Diamond 10"],["Carat","200 mg; 24K pure; 18K = 75%"],["Steel carbon","≤2% (pig iron 3.5–4.5%, wrought <0.08%)"],["Alloys","Sterling 92.5% Ag; Brass Cu 68–71%; Bronze Cu 88 : Sn 12; Solder Sn 32 : Pb 68; German silver Cu 60, Zn 20, Ni 20"],["Coal carbon","Lignite 25–35, Sub-bit 35–45, Bit 45–86, Anthracite 86–97%"],["Methane","Natural gas 70–90%; biogas 50–70%"],["Temperatures","LNG –162°C; dry ice –78.5°C; H₂ b.p. –252.9°C"],["Rectified spirit","95.6% ethanol; vinegar 4–8% acetic acid"],["Fertilisers","Urea N 46%; DAP 18-46-0"],["Cement lime","60–65%"],["Carbon-14","Half-life 5,730 yr"],["Bhopal MIC","42 tonnes, 2–3 Dec 1984"],["Aqua regia","3 : 1"],["Hydrogenation","150–180°C, 8–10 atm, Ni"],["Elements known","118"],["C₆₀","12 pentagons + 20 hexagons"]]}]},{"heading":"E. Abbreviations","items":[{"type":"bullet","text":"RDX Research Dept eXplosive; HMX High Melting eXplosive; TNT trinitrotoluene; TNG trinitroglycerine; TNP trinitrophenol; CL-20 = HNIW."},{"type":"bullet","text":"PET polyethylene terephthalate; PVC polyvinyl chloride; PTFE Teflon; PHBV biodegradable polyester; PFAS 'forever chemicals'; BPA bisphenol A; PAN peroxyacyl nitrate."},{"type":"bullet","text":"SMR steam methane reforming; SAF sustainable aviation fuel; FCEV fuel-cell electric vehicle; FBTR Fast Breeder Test Reactor; MIC methyl isocyanate; CFC / HFC; BOD; RSPM; NAMP."},{"type":"bullet","text":"DAP, MOP, SOP; NBS nutrient-based subsidy; HPHT / CVD lab-grown diamond; PDLC smart film; ITO indium tin oxide; ALP alkaline phosphatase; LTTD low-temperature thermal desalination; BRIT."}]},{"heading":"F. Classic traps – quick checks","items":[{"type":"bullet","text":"Densest metal = Osmium; heaviest natural element = Uranium; among gold/silver/Hg/Pt → Platinum. Hardest metal = Tungsten; hardest substance = Diamond. Lightest = Lithium. Best conductor = Silver. Most reactive = Potassium."},{"type":"bullet","text":"Liquid at room T: Hg (metal), Br (non-metal). Mercury: poorest heat conductor among metals but best among given liquids."},{"type":"bullet","text":"German silver has NO silver; brass = Cu+Zn; bronze = Cu+Sn; solder = Sn+Pb; stainless = Fe+Cr (Ni → non-magnetic; Si not a constituent). Only iron doesn't form amalgam."},{"type":"bullet","text":"Iron weight increases on rusting; Na in kerosene because it reacts with air (not because it melts). Salt + ice lowers f.p.; impurity raises b.p."},{"type":"bullet","text":"RO: pressure on concentrated side; osmosis: dilute → concentrated. Isotopes same Z; isobars same A; isotones same n; deuteron & photon not atomic constituents."},{"type":"bullet","text":"γ: highest penetration, no deflection; α: highest ionisation; β: ± charge. Tritium radioactive; protium has no neutron; heavy water not radioactive but slows neutrons."},{"type":"bullet","text":"Dry HCl doesn't turn litmus; pH 3→6 = 1000× fewer H⁺; acid into water, never reverse. Graphite conducts, diamond doesn't; graphite most stable; oxocarbons not allotropes."},{"type":"bullet","text":"Soap fails in hard water, detergent works; detergent lowers surface tension. Natural ethylene ripens; carbide ripening illegal; ethephon accepted."},{"type":"bullet","text":"LPG ≠ methane (propane + butane); CNG = methane; biogas = CH₄ + CO₂; water gas = CO + H₂; coal gas = H₂ + CH₄ + CO. Xe is Gr 18; divers use He (not N₂); tyres N₂; balloons He."},{"type":"bullet","text":"Cellulose = most abundant organic compound; neoprene not thermoplastic; PVC not biodegradable; Kevlar/Lexan bullet-proof; Glyptal = paint resin."},{"type":"bullet","text":"Vit C = ascorbic acid; tartaric (grapes, tamarind, banana); lactic (curd, muscle fatigue); formic (ant, nettle). Methanol blinds; ethanol drinkable. Pasteurisation not for tea."}]},{"heading":"G. Assertion–Reason answers [PYQ]","items":[{"type":"bullet","text":"Reactions faster at higher T → both true, R explains A."},{"type":"bullet","text":"Salt + ice gives <0°C (A true); salt increases freezing point (R false)."},{"type":"bullet","text":"Electron affinity increases down group → A false; atomic radius increases down group → R true."},{"type":"bullet","text":"Galvanised iron doesn't rust & zinc oxidises faster → both true, R explains."},{"type":"bullet","text":"Rust = tannin → false (iron oxide). Na in kerosene (true); Na melts in air (false reason)."},{"type":"bullet","text":"Add acid to water; high specific heat of water → both true, R explains."},{"type":"bullet","text":"Formic acid stronger than acetic (true; CH₃ electron-donating)."},{"type":"bullet","text":"Detergent removes oil (true); raises surface tension (false). Synthetic detergent lathers in hard water → soluble Ca/Mg salts (both true)."},{"type":"bullet","text":"Ozone kills microbes (true); non-radioactive (true, not explanation). Invert sugar sweeter (true); formed by hydrolysis of sucrose (true; not explanation)."},{"type":"bullet","text":"Dry cell cannot be recharged (true); reversible reaction (false). LPG mainly methane → false; methane burns directly in homes → true. Phenyl germicide (true) – phenol derivative (explains)."},{"type":"table","headers":["14. PYQ FACT BANK (UPPSC / BPSC / UPSC / MPPSC / RAS) – ANSWER IN ONE LINE","Col 2","Col 3","Col 4"],"rows":[["Atomic structure & radioactivity","","",""],["Question cue","Answer","Question cue","Answer"],["Father of Modern Chemistry","Lavoisier","Mass no. with 18 e⁻ & 20 n","38"],["First atom model","J.J. Thomson (plum pudding)","Mass no. with 2p, 2n, 2e","4"],["Positive centre of atom","Nucleus (protons + neutrons)","Neutrons in ⁹⁴Pu²⁴²","148"],["Nucleus discoverer","Rutherford","Radioactivity measured by","Geiger counter"],["Neutron discoverer","Chadwick (1932)","Radioactivity discoverer","Becquerel"],["Particle with no charge","Neutron (also neutrino)","Antiparticle pair","Electron–positron"],["Negative emitted by radioactive element","β-particle","God particle","Higgs boson"],["Positive emitted","α-ray","Fundamental particle","Quark"],["α-particle mass equals","Helium nucleus","Order of orbital filling","Aufbau principle"],["Element without neutron","Hydrogen (protium)","Magnetic quantum number","Orientation of orbital"],["Changes, solutions, separation","","",""],["Question cue","Answer","Question cue","Answer"],["Physical change","Sugar dissolving, water → vapour, melting ice","Salt on cucumber → water out","Osmosis"],["Chemical change","Souring of milk, cooking vegetables, rusting","Desalination method","Reverse osmosis"],["Milk is","Emulsion (oil in water)","Solid → vapour","Sublimation (camphor, naphthalene, dry ice)"],["Fog is","Liquid in gas (aerosol)","Separates sand + naphthalene","Sublimation"],["Not a colloid","Honey","Distillation purifies","Liquids"],["Impurity effect on b.p.","Raises","Pasteurisation by","Louis Pasteur"],["Salt + ice","Freezing mixture, lowers m.p.","Alum clears muddy water","Coagulation"],["Water entering roots","Osmosis","Exothermic","H₂SO₄ dilution; CaO + water"],["Periodic table, metals, alloys","","",""],["Question cue","Answer","Question cue","Answer"],["2019 UNESCO year","150 yrs of periodic table","Plaster of Paris","CaSO₄·½H₂O from gypsum"],["Most abundant crust element","Oxygen; metal: Aluminium; then Si","Cement main ingredient","Lime + silica clay; clinker + gypsum"],["Most common in universe","Hydrogen","Tin coat on","Brass utensils, food cans"],["First artificial element","Technetium","Zn coat on iron","Galvanisation"],["Elements discovered 2016","Nh, Mc, Ts, Og","Anodised Al layer","Aluminium oxide"],["Metal found free","Gold","Black on silver","Ag₂S"],["Gold dissolves in","Aqua regia","Alloy for aircraft","Duralumin (Al)"],["Pure gold","24 carat","Brass / Bronze / Solder","Cu+Zn / Cu+Sn / Sn+Pb"],["Haematite mined at","Bailadila (Chhattisgarh)","Mercury alloys","Amalgam"],["Ilmenite / Monazite","Titanium ore / Thorium ore","Stainless steel non-magnetic via","Nickel"],["Bauxite","Aluminium ore","Steel hardness via","Carbon"],["Ore for tin / lead / zinc /","Cassiterite / galena / zinc blende / cinnabar","Yellow street lamp","Sodium vapour"],["mercury","","",""],["Pearl composition","CaCO₃ (aragonite) + conchiolin","Metals lighter than water","Li, Na, K"],["Ruby & sapphire","Al₂O₃","Paramagnetic example","Platinum"],["Non-metals, gases, acids","","",""],["Question cue","Answer","Question cue","Answer"],["Carbon allotropes","Graphite, diamond, fullerene","Noble gas in bulbs","Argon"],["Pencil lead / solid lubricant","Graphite","Tube-light","Mercury vapour + argon"],["Most stable carbon","Graphite","Neon use","Advertising tubes"],["Hardest natural substance","Diamond","Aqua regia","3 HCl : 1 HNO₃"],["Fullerene Nobel 1996","Kroto, Curl, Smalley","Acid rain main acid","H₂SO₄ (+HNO₃)"],["Dry ice","Solid CO₂","Taj Mahal damage","Acid rain (SO₂, NOx)"],["Highest carbon coal","Anthracite","Antacid","Base (Mg(OH)₂)"],["Heavy water use / discoverer","Moderator-coolant / Urey","Lewis acid","AlCl₃, BF₃ (not NH₃)"],["Hydrogen peroxide","Antiseptic, bleach","Baking soda / Washing soda","NaHCO₃ / Na₂CO₃"],["Vanaspati catalyst","Nickel (H₂ gas)","Bleaching powder plant","Hasenclever"],["Laughing gas","N₂O","Photography fixer / Antichlor","Hypo / Sodium thiosulphate"],["Stranger gas","Xenon","Fungicide","Copper sulphate"],["Divers' gas / Balloon gas","He + O₂ / Helium","Deep blue glass","Cobalt oxide"],["Aircraft tyres","Nitrogen","Pottery glaze","ZnO"],["Liquid non-metal","Bromine","Soap hardness salt","Calcium / Magnesium"],["Most reactive halogen","Fluorine","Sedative","Potassium bromide"]]}]},{"heading":"Organic chemistry, polymers, explosives","items":[{"type":"table","headers":["Question cue","Answer","Question cue","Answer"],"rows":[["Alkane / Alkene / Alkyne","CₙH₂ₙ₊₂ / CₙH₂ₙ / CₙH₂ₙ₋₂","Non-stick coating","Teflon (PTFE)"],["Cigarette lighter gas","Butane","Bullet-proof","Kevlar / Lexan"],["Marsh gas","Methane","Bakelite","Phenol + formaldehyde"],["Bhopal gas","MIC","Polythene monomer","Ethylene"],["Welding gas","Oxygen + acetylene","Not natural polymer","Nylon, ghee"],["Ripening hormone","Ethylene","Lactic acid","Curd; muscle fatigue"],["Benzene σ & π bonds","12 σ, 3 π","Citric / Tartaric acid","Lemon / grapes, tamarind, baking powder"],["Wood spirit / Liquor tragedy","Methanol","Oxalic acid","Rust-stain remover, photography"],["Yeast enzyme for alcohol","Zymase","Malic / Formic / Butyric","Apple / ant / butter"],["Rum from","Molasses","Nobel oil / Dynamite","Nitroglycerine / Alfred Nobel"],["Breath test","K₂Cr₂O₇ + H₂SO₄ (orange → green)","RDX","Cyclonite / hexogen / T-4"],["Natural rubber monomer","Isoprene","HMX","High Melting Explosive"],["Most abundant organic compound","Cellulose","Mine explosions","Methane + air"],["Artificial silk","Rayon","Not explosive","Chloropicrin"]]}]},{"heading":"Fuels, food, drugs, fertilisers","items":[{"type":"table","headers":["Question cue","Answer","Question cue","Answer"],"rows":[["Highest calorific fuel","Hydrogen","Sweetest sugar / artificial","Fructose / Alitame (2000×)"],["Cleanest fossil fuel","Natural gas","Aspirin","Antipyretic + analgesic"],["CNG main","Methane","First antibiotic","Penicillin (Fleming)"],["LPG main","Propane + butane (ethyl mercaptan odour)","Tranquilliser plant","Rauwolfia (reserpine)"],["Biogas main","Methane","Antiseptic vs disinfectant","Living tissue vs non-living"],["Gasohol","Petrol + ethanol","Detergent vs soap","Works in hard water vs not"],["Octane no. / Cetane no.","Antiknock of petrol / diesel quality","N % in urea","46%"],["Anti-knock","Tetraethyl lead","Leaf-spray fertiliser","Urea"],["Catalytic converter metals","Pt, Pd, Rh","Neem-coated urea","Slows nitrification"],["Antifreeze","Ethylene glycol","Alkaline soil reclamation","Gypsum"],["Food preservative","Sodium benzoate, sorbic acid","Green manure crop","Sunhemp, dhaincha"],["Chips packing gas","Nitrogen","Eutrophication cause","Nitrate/phosphate enrichment"]]}]},{"heading":"Miscellaneous","items":[{"type":"table","headers":["Question cue","Answer","Question cue","Answer"],"rows":[["Artificial rain","Silver iodide","Age of Earth","Uranium–lead dating"],["Mosquito coil","Pyrethrin / allethrin","Fossil age","Carbon-14 dating"],["Rat poison","Zinc phosphide","Carbon credit","1 tonne CO₂"],["Paddy weedicide","2,4-D / butachlor","Green muffler","Noise pollution"],["Red ink","Eosin","Photochemical smog","Ozone, PAN"],["Red firework","Strontium","BOD","Water pollution index"],["Dry cell electrolyte","NH₄Cl (ZnCl₂)","First desalination (LTTD)","Kavaratti, 2005"],["Car battery acid","H₂SO₄","Metal of future","Titanium"],["Rechargeable Ni–Cd","Ni & Cd, KOH","Vermilion","HgS"],["Dry washing","Petrol, benzene","WWI chemical weapon","Mustard gas"],["Fire extinguisher gas","CO₂","Agent Orange","Vietnam-war defoliant (dioxin)"],["Ozone destroyers","CFCs","",""]]}]}]}]}],"pyq_bank":[{"category":"I. Physical & Atomic Chemistry","exam":"BPSC/UPPSC PYQ","q":"Who discovered the neutron (1932) by bombarding beryllium?","a":"James Chadwick (electron: J.J. Thomson 1897; proton: Goldstein/Rutherford)"},{"category":"I. Physical & Atomic Chemistry","exam":"UPSC PYQ","q":"Atoms with the same atomic number (Z) but different mass numbers (A) are called:","a":"Isotopes (same mass number = Isobars; same neutrons = Isotones)"},{"category":"I. Physical & Atomic Chemistry","exam":"BPSC PYQ","q":"Who is called the 'Father of Modern Chemistry'?","a":"Antoine Lavoisier (named oxygen 1778, hydrogen 1783)"},{"category":"I. Physical & Atomic Chemistry","exam":"UPPSC PYQ","q":"What is heavy water used as a moderator in nuclear reactors?","a":"Deuterium oxide (D₂O)"},{"category":"I. Physical & Atomic Chemistry","exam":"BPSC PYQ","q":"Which gas is filled inside electric bulbs to prevent tungsten filament oxidation?","a":"Argon (or nitrogen — inert atmosphere)"},{"category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","exam":"BPSC PYQ","q":"What is the chemical name of Baking Soda vs Washing Soda?","a":"Baking soda: NaHCO₃ (sodium bicarbonate) | Washing soda: Na₂CO₃·10H₂O (sodium carbonate)"},{"category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","exam":"BPSC PYQ","q":"Chemical composition of Plaster of Paris (POP) vs Gypsum?","a":"POP: CaSO₄·½H₂O | Gypsum: CaSO₄·2H₂O"},{"category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","exam":"UPPSC PYQ","q":"Which acid is present in Aqua Regia (3:1 ratio, dissolves gold/platinum)?","a":"3 parts conc. HCl + 1 part conc. HNO₃"},{"category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","exam":"BPSC PYQ","q":"What is the main composition of Brass, Bronze and Stainless Steel?","a":"Brass: Cu + Zn | Bronze: Cu + Sn | Stainless Steel: Fe + Cr + Ni (+ C)"},{"category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","exam":"UPSC PYQ","q":"Which metal is liquid at room temperature, and which non-metal is liquid?","a":"Metal: Mercury (Hg) | Non-metal: Bromine (Br)"},{"category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","exam":"BPSC PYQ","q":"Galvanization coats iron with which metal to prevent rusting?","a":"Zinc (Zn)"},{"category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","exam":"UPPSC PYQ","q":"Hardness of water is caused by dissolved bicarbonates, chlorides and sulphates of:","a":"Calcium (Ca²⁺) and Magnesium (Mg²⁺)"},{"category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","exam":"BPSC PYQ","q":"Which acid is found in Vinegar, Lemon/Orange, Tamarind, and Ant sting?","a":"Vinegar: Acetic acid | Citrus: Citric acid | Tamarind: Tartaric | Ant sting: Formic (methanoic) acid"},{"category":"II. Inorganic Chemistry (Acids, Metals & Non-Metals)","exam":"BPSC PYQ","q":"What is Dry Ice?","a":"Solid carbon dioxide (CO₂) — sublimes directly to gas"},{"category":"III. Organic, Polymers & Everyday Chemistry","exam":"BPSC PYQ","q":"Main constituent of LPG vs CNG / Biogas?","a":"LPG: Butane + Propane (ethyl mercaptan odour) | CNG/Biogas: Methane (CH₄)"},{"category":"III. Organic, Polymers & Everyday Chemistry","exam":"UPSC PYQ","q":"Which allotropes of carbon are the hardest natural substance vs a good electrical conductor?","a":"Hardest: Diamond (sp³, insulator) | Conductor: Graphite (sp², layered)"},{"category":"III. Organic, Polymers & Everyday Chemistry","exam":"UPPSC PYQ","q":"Which polymer is used for non-stick cookware coating?","a":"Teflon (PTFE — polytetrafluoroethylene)"},{"category":"III. Organic, Polymers & Everyday Chemistry","exam":"BPSC PYQ","q":"Vulcanization of natural rubber heats it with which element?","a":"Sulphur (S) — improves strength and elasticity"},{"category":"III. Organic, Polymers & Everyday Chemistry","exam":"UPPSC PYQ","q":"Chemical used for artificial ripening of fruits & Bhopal Gas Tragedy gas?","a":"Ripening: Ethylene / Calcium carbide (acetylene) | Bhopal (1984): Methyl isocyanate (MIC)"},{"category":"III. Organic, Polymers & Everyday Chemistry","exam":"BPSC PYQ","q":"Which chemical is commonly used in cloud seeding (artificial rain)?","a":"Silver iodide (AgI) — also dry ice / NaCl"}]};const ALL_TOPICS = [];
+    DATA.categories.forEach(c => c.topics.forEach(t => ALL_TOPICS.push(t)));
+    ALL_TOPICS.sort((a, b) => a.id - b.id);
+
+    const STORAGE_KEY = 'mnotes_chemistry_v1';
+    let state = {
+      activeTab: 'notes',
+      viewMode: 'all', // 'all' = Full PDF (nothing hidden!) or 'single'
+      categoryFilter: 'all',
+      priorityFilter: 'all',
+      statusFilter: 'all',
+      search: '',
+      selectedTopicId: ALL_TOPICS[0]?.id || 1,
+      sortBy: 'id',
+      pyqCat: 'all',
+      pyqQuizMode: false,
+      pyqSprintMode: false,
+      mastered: {},
+      bookmarked: {},
+      savedSubtopics: {},
+      savedBullets: {},
+      highlights: {},
+      savedFilter: 'all',
+      subtopicDone: {},
+      subtopicCollapsed: {},
+      hiddenSubtopics: {},
+      hiddenBullets: {},
+      hideAllData: false,
+      topicNotes: {},
+      noteOpen: {},
+      dailyLog: {},
+      dailyGoal: 5,
+      revealedPyq: {}
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved.mastered) state.mastered = saved.mastered;
+      if (saved.bookmarked) state.bookmarked = saved.bookmarked;
+      if (saved.savedSubtopics) state.savedSubtopics = saved.savedSubtopics;
+      if (saved.savedBullets) state.savedBullets = saved.savedBullets;
+      if (saved.highlights) state.highlights = saved.highlights;
+      if (saved.subtopicDone) state.subtopicDone = saved.subtopicDone;
+      if (saved.subtopicCollapsed) state.subtopicCollapsed = saved.subtopicCollapsed;
+      if (saved.hiddenSubtopics) state.hiddenSubtopics = saved.hiddenSubtopics;
+      if (saved.hiddenBullets) state.hiddenBullets = saved.hiddenBullets;
+      if (saved.topicNotes) state.topicNotes = saved.topicNotes;
+      if (saved.dailyLog) state.dailyLog = saved.dailyLog;
+      if (saved.dailyGoal) state.dailyGoal = saved.dailyGoal;
+    } catch (_) {}
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mastered: state.mastered,
+          bookmarked: state.bookmarked,
+        savedSubtopics: state.savedSubtopics,
+        savedBullets: state.savedBullets,
+          highlights: state.highlights,
+          savedSubtopics: state.savedSubtopics,
+          savedBullets: state.savedBullets,
+          subtopicDone: state.subtopicDone,
+          subtopicCollapsed: state.subtopicCollapsed,
+          hiddenSubtopics: state.hiddenSubtopics,
+          hiddenBullets: state.hiddenBullets,
+          topicNotes: state.topicNotes,
+          dailyLog: state.dailyLog,
+          dailyGoal: state.dailyGoal
+        }));
+      } catch (_) {}
+    }
+
+    const ICON_EYE = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const ICON_EYE_OFF = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+    const ICON_CHEVRON = (collapsed) => '<svg class="w-3.5 h-3.5 transition-transform duration-150 ' + (collapsed ? '-rotate-90' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+
+    // Smartly mask key data, places, districts, states, people & important terms for active recall
+    function formatMaskedText(text, query) {
+      const DATA_RE = /(?:Rs\.?\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s*(?:lakh\s+crore|crore|lakh|thousand|million|billion|tonnes?))?|₹\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s*(?:lakh\s+crore|crore|lakh|million|billion))?|\$\s?\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s*(?:trillion|billion|million|thousand))?|\b\d+(?:\.\d+)?%|\b\d{1,2}(?:[–-]\d{1,2})?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)(?:\s+\d{4})?|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b|\b\d+(?:,\d+)*(?:\.\d+)?\s*(?:lakh\s+tonnes?|million\s+tonnes?|tonnes?|GW|MW|km|m|ha|crore|lakh|billion|million|seats?|beds?|years?|months?|days?)\b|\b(?:19|20)\d{2}(?:[–-]\d{2,4})?\b|\b(?:\d+(?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|highest|lowest|largest|smallest|richest|poorest|fastest-growing|longest|tallest|deepest|biggest|oldest|youngest)\b)/gi;
+
+      // Explicit Bihar districts, Indian states, UTs & key Indian/world places
+      const PLACES_RE = /\b(?:Araria|Arwal|Aurangabad|Banka|Begusarai|Bhagalpur|Bhojpur|Buxar|Darbhanga|East Champaran|West Champaran|Gaya|Gopalganj|Jamui|Jehanabad|Kaimur|Katihar|Khagaria|Kishanganj|Lakhisarai|Madhepura|Madhubani|Munger|Muzaffarpur|Nalanda|Nawada|Patna|Purnia|Rohtas|Saharsa|Samastipur|Saran|Sheikhpura|Sheohar|Sitamarhi|Siwan|Supaul|Vaishali|Andhra Pradesh|Arunachal Pradesh|Assam|Bihar|Chhattisgarh|Goa|Gujarat|Haryana|Himachal Pradesh|Jharkhand|Karnataka|Kerala|Madhya Pradesh|Maharashtra|Manipur|Meghalaya|Mizoram|Nagaland|Odisha|Punjab|Rajasthan|Sikkim|Tamil Nadu|Telangana|Tripura|Uttar Pradesh|Uttarakhand|West Bengal|Delhi|New Delhi|Ladakh|Jammu|Kashmir|Puducherry|Chandigarh|Lakshadweep|Andaman|Nicobar|Dadra|Daman|Diu|Kolkata|Mumbai|Chennai|Bengaluru|Hyderabad|Ahmedabad|Pune|Jaipur|Lucknow|Kochi|Thiruvananthapuram|Visakhapatnam|Guwahati|Shillong|Bhopal|Indore|Nagpur|Surat|Varanasi|Ayodhya|Haridwar|Dehradun|Jodhpur|Udaipur|Shimla|Ranchi|Raipur|Bhubaneswar|Cuttack|Puri|Auli|Mahajan|Bakloh|Chaubattia|Missamari|Pithoragarh|Rajgir|Bodh Gaya|Kadirabad|Bettiah|Motihari|Mithila|Seemanchal|Magadh|Kosi|Mechi|Sone|Gandak|Ganga)\b/g;
+
+      const STOP_PROPER = new Set([
+        'The','A','An','In','On','At','By','For','With','From','To','Of','And','Or','As','Is','Are','Was','Were','Be','Been','It','Its','Up','Down',
+        'Per','Real','Total','Gross','Net','Still','Also','Only','Both','More','Most','Least','New','Old','Data','Growth','Sector','Sectors','Secondary','Primary','Tertiary','Shares','Share',
+        'Survey','Budget','Report','Reports','Index','Indices','Ranking','Rankings','Scheme','Schemes','Tabled','Signed','Launched','Approved','Held','Hosted',
+        'Won','Awarded','Named','Chose','Finance','Minister','Ministers','Chief','Deputy','Governor','Speaker','Chairman','Chair','President','Prime','Director',
+        'Secretary','Justice','States','State','Districts','District','India','Indian','National','Union','Central','World','Global','First','Second','Third',
+        'Fourth','Fifth','Sixth','Seventh','Eighth','Ninth','Tenth','Highest','Lowest','Largest','Smallest','Richest','Poorest','Leading','Main','Key','Note',
+        'Do','Read','Foodgrains','Agriculture','Crops','Livestock','Fish','Eggs','Rice','Wheat','Maize','Service','Army','Navy','Air','Force','Theme','Place',
+        'Date','Next','Partner','Exercise','Post','Holder','Cabinet','Ministry','Earth','Sciences','Plastic','Loss','Damage','Fund','Grant','Idea','Begun',
+        'Nodal','Joint','Bid','Secretariat','Current','Constant','Prices','Year','Years','Earlier','Trend','Mix','Cropped','Land','Producer','Cover','Over'
+      ]);
+
+      const PROPER_RE = /\b(?:[A-Z]{2,}[-–]?\d+|[A-Z][A-Za-zÀ-ÿ'’-]+(?:\s+[A-Z][A-Za-zÀ-ÿ'’-]+){0,3})\b/g;
+
+      const wrapMask = (chunk) => '<span class="cloze-mask" data-cloze title="Click to reveal">' + highlight(chunk, query) + '</span>';
+      const styleDagger = (s) => s.replace(/†/g, '<span title="Recent fact not yet matched to a source" class="inline-block text-[10px] font-bold px-1 ml-0.5 rounded bg-[#f5b82e]/20 text-[#fbbf24] align-middle">†</span>');
+
+      function applyMaskToSegment(seg, isValueAfterColon) {
+        const spans = [];
+        let m;
+
+        // Pass 1: numbers, currency, quantities, %, dates, years, ordinals, superlatives
+        DATA_RE.lastIndex = 0;
+        while ((m = DATA_RE.exec(seg)) !== null) {
+          spans.push([m.index, m.index + m[0].length]);
+        }
+
+        // Pass 2: explicit Bihar districts, Indian states, UTs & key places
+        PLACES_RE.lastIndex = 0;
+        while ((m = PLACES_RE.exec(seg)) !== null) {
+          spans.push([m.index, m.index + m[0].length]);
+        }
+
+        // Pass 3: proper nouns (people, cities, countries, venues, organizations, awards, schemes)
+        PROPER_RE.lastIndex = 0;
+        while ((m = PROPER_RE.exec(seg)) !== null) {
+          const phrase = m[0];
+          const words = phrase.split(/\s+/);
+          let startIdx = 0;
+          while (startIdx < words.length && STOP_PROPER.has(words[startIdx].replace(/[.'’]+$/g, ''))) {
+            startIdx++;
+          }
+          let endIdx = words.length - 1;
+          while (endIdx >= startIdx && STOP_PROPER.has(words[endIdx].replace(/[.'’]+$/g, ''))) {
+            endIdx--;
+          }
+          if (startIdx <= endIdx) {
+            const kept = words.slice(startIdx, endIdx + 1).join(' ');
+            const offsetInPhrase = phrase.indexOf(kept);
+            if (kept.length >= 2) {
+              spans.push([m.index + offsetInPhrase, m.index + offsetInPhrase + kept.length]);
+            }
+          }
+        }
+
+        // Pass 4: Fallback if nothing matched in a qualitative sentence
+        if (!spans.length) {
+          if (isValueAfterColon) {
+            return seg.split('; ').map(p => wrapMask(p)).join('; ');
+          }
+          const w = seg.split(' ');
+          const splitAt = Math.max(2, Math.floor(w.length * 0.45));
+          return highlight(w.slice(0, splitAt).join(' '), query) + ' ' + wrapMask(w.slice(splitAt).join(' '));
+        }
+
+        // Trim trailing punctuation from individual spans so commas/periods stay outside pills
+        for (const sp of spans) {
+          while (sp[1] > sp[0] && /[,.;:]/.test(seg[sp[1] - 1])) sp[1]--;
+        }
+
+        // Sort & merge overlapping or adjacent space/hyphen-separated spans into clean pills
+        spans.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const merged = [spans[0].slice()];
+        for (let i = 1; i < spans.length; i++) {
+          const prev = merged[merged.length - 1];
+          const cur = spans[i];
+          const between = seg.slice(prev[1], cur[0]);
+          if (cur[0] <= prev[1] || /^[\s\-–]+$/.test(between)) {
+            prev[1] = Math.max(prev[1], cur[1]);
+          } else {
+            merged.push(cur.slice());
+          }
+        }
+
+        let out = '';
+        let pos = 0;
+        for (const [s, e] of merged) {
+          out += highlight(seg.slice(pos, s), query) + wrapMask(seg.slice(s, e));
+          pos = e;
+        }
+        out += highlight(seg.slice(pos), query);
+        return out;
+      }
+
+      // Preserve leading "Label: " cue when present
+      const colonIdx = text.indexOf(': ');
+      if (colonIdx > 1 && colonIdx <= 54) {
+        const label = text.slice(0, colonIdx + 1);
+        const rest = text.slice(colonIdx + 2);
+        return styleDagger('<strong class="font-semibold text-white">' + highlight(label, query) + '</strong> ' + applyMaskToSegment(rest, true));
+      }
+      return styleDagger(applyMaskToSegment(text, false));
+    }
+
+    // Rock-solid study session timer using Date.now() delta (no drift, works across tabs)
+    let timerBaseMs = 0;
+    let timerStartedAt = null;
+    let timerRunning = false;
+    let timerHandle = null;
+    function getTimerSeconds() {
+      const elapsed = timerBaseMs + (timerRunning && timerStartedAt ? (Date.now() - timerStartedAt) : 0);
+      return Math.floor(elapsed / 1000);
+    }
+    function formatTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    function paintTimer() {
+      const sec = getTimerSeconds();
+      const str = formatTime(sec);
+      const hd = document.getElementById('timer-display');
+      const dot = document.getElementById('timer-dot');
+      const ico = document.getElementById('timer-icon');
+      const wrap = document.getElementById('header-timer-wrap');
+      if (hd) hd.textContent = str;
+      if (ico) ico.textContent = timerRunning ? '⏸' : '▶';
+      if (dot) dot.className = timerRunning ? 'w-2 h-2 rounded-full bg-[#22c55e] animate-pulse' : (sec > 0 ? 'w-2 h-2 rounded-full bg-[#f5b82e]' : 'w-2 h-2 rounded-full bg-[#6b7280]');
+      if (wrap) wrap.style.borderColor = timerRunning ? '#22c55e' : 'rgba(245, 184, 46, 0.6)';
+      document.querySelectorAll('.card-timer-label').forEach(el => {
+        el.textContent = timerRunning ? ('Pause ' + str) : (sec > 0 ? ('Resume ' + str) : 'Start Timer');
+      });
+    }
+    function toggleTimer() {
+      if (timerRunning) {
+        timerBaseMs += Date.now() - timerStartedAt;
+        timerStartedAt = null;
+        timerRunning = false;
+        clearInterval(timerHandle);
+        timerHandle = null;
+      } else {
+        timerStartedAt = Date.now();
+        timerRunning = true;
+        if (timerHandle) clearInterval(timerHandle);
+        timerHandle = setInterval(paintTimer, 250);
+      }
+      paintTimer();
+    }
+    function resetTimer() {
+      timerBaseMs = 0;
+      timerStartedAt = timerRunning ? Date.now() : null;
+      paintTimer();
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlight(str, query) {
+      const safe = esc(str);
+      if (!query || query.length < 2) return safe;
+      const re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      return safe.replace(re, '<mark class="hl">$1</mark>');
+    }
+
+    function formatRichText(text, query) {
+      let out = highlight(text, query);
+      out = out.replace(/^([A-Za-z0-9][^:]{1,52}):(\s)/, '<strong class="font-semibold text-white">$1:</strong>$2');
+      out = out.replace(/†/g, '<span title="Recent fact not yet matched to a source" class="inline-block text-[10px] font-bold px-1 ml-0.5 rounded bg-[#f5b82e]/20 text-[#fbbf24] align-middle">†</span>');
+      return out;
+    }
+
+    function priorityStars(p) {
+      if (p === 'A') return '<span class="text-[#f5b82e] text-xs tracking-tight" title="Priority A (High Yield)">★★★</span>';
+      if (p === 'B') return '<span class="text-[#f5b82e] text-xs tracking-tight" title="Priority B (Core)">★★<span class="text-[#374151]">★</span></span>';
+      return '<span class="text-[#f5b82e] text-xs tracking-tight" title="Priority C (Quick Skim)">★<span class="text-[#374151]">★★</span></span>';
+    }
+
+    function priorityPill(p) {
+      if (p === 'A') return '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ef4444]/20 text-[#f87171]">Priority A</span>';
+      if (p === 'B') return '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1d4ed8]/25 text-[#60a5fa]">Priority B</span>';
+      return '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#374151]/50 text-[#d1d5db]">Priority C</span>';
+    }
+
+    function topicMatches(t) {
+      if (state.categoryFilter !== 'all' && t.category !== state.categoryFilter) return false;
+      if (state.priorityFilter !== 'all' && t.priority !== state.priorityFilter) return false;
+      if (state.statusFilter === 'mastered' && !state.mastered[t.id]) return false;
+      if (state.statusFilter === 'unmastered' && state.mastered[t.id]) return false;
+      if (state.statusFilter === 'bookmarked' && !state.bookmarked[t.id]) return false;
+
+      const q = state.search.trim().toLowerCase();
+      if (!q) return true;
+      if (t.title.toLowerCase().includes(q) || t.category.toLowerCase().includes(q) || (t.pyq_asks || '').toLowerCase().includes(q) || (state.topicNotes[t.id] || '').toLowerCase().includes(q)) return true;
+      for (const s of t.sections) {
+        if (s.heading.toLowerCase().includes(q)) return true;
+        for (const it of s.items) {
+          if (it.type === 'table') {
+            if (it.headers.some(h => h.toLowerCase().includes(q))) return true;
+            if (it.rows.some(r => r.some(c => c.toLowerCase().includes(q)))) return true;
+          } else if ((it.text || '').toLowerCase().includes(q)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function recordDailySubtopic(delta) {
+      const k = todayKey();
+      const cur = state.dailyLog[k] || 0;
+      state.dailyLog[k] = Math.max(0, cur + delta);
+    }
+    function computeStreak() {
+      let streak = 0;
+      const d = new Date();
+      for (let i = 0; i < 365; i++) {
+        const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        if ((state.dailyLog[k] || 0) > 0) {
+          streak++;
+        } else if (i === 0) {
+          // Allow streak from yesterday if user hasn't checked today yet
+        } else {
+          break;
+        }
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function getBoostMessage(pct) {
+      if (pct === 0) return 'Check off your first subtopic — momentum builds fast.';
+      if (pct < 15) return 'Nice start! Every checked subtopic counts.';
+      if (pct < 30) return 'Strong momentum! Keep stacking wins.';
+      if (pct < 50) return 'Closing in on halfway — solid consistency!';
+      if (pct < 75) return 'Past halfway! You are locking these facts in.';
+      if (pct < 100) return 'Final stretch — almost exam-ready!';
+      return '100% complete! Full PDF conquered!';
+    }
+
+    function updateProgressUI() {
+      let totalSubs = 0;
+      let doneSubs = 0;
+      ALL_TOPICS.forEach(t => {
+        t.sections.forEach((_, sIdx) => {
+          totalSubs++;
+          if (state.subtopicDone[`${t.id}::${sIdx}`]) doneSubs++;
+        });
+      });
+      const mCount = ALL_TOPICS.filter(t => state.mastered[t.id]).length;
+      const sTopicCount = ALL_TOPICS.filter(t => state.bookmarked[t.id]).length;
+      const sSubCount = Object.values(state.savedSubtopics).filter(Boolean).length;
+      const sBulletCount = Object.values(state.savedBullets).filter(Boolean).length;
+      const sCount = sTopicCount + sSubCount + sBulletCount;
+      const pct = totalSubs > 0 ? Math.round((doneSubs / totalSubs) * 100) : Math.round((mCount / ALL_TOPICS.length) * 100);
+      const isComplete = pct === 100;
+      const accent = isComplete ? '#22c55e' : '#f5b82e';
+
+      const bar = document.getElementById('progress-bar');
+      bar.style.width = pct + '%';
+      bar.style.backgroundColor = accent;
+
+      const pctLbl = document.getElementById('progress-pct-label');
+      pctLbl.textContent = pct + '%';
+      pctLbl.style.color = accent;
+
+      const subLbl = document.getElementById('progress-sub-count');
+      if (subLbl) subLbl.textContent = `${doneSubs}/${totalSubs} subtopics`;
+      const topLbl = document.getElementById('progress-topic-count');
+      if (topLbl) topLbl.textContent = `${mCount}/${ALL_TOPICS.length} topics`;
+
+      const msgEl = document.getElementById('progress-boost-msg');
+      if (msgEl) {
+        msgEl.textContent = getBoostMessage(pct);
+        msgEl.style.color = isComplete ? '#4ade80' : '#cbd5e1';
+      }
+
+      const ringLbl = document.getElementById('progress-ring-label');
+      ringLbl.textContent = pct + '%';
+      ringLbl.style.color = accent;
+      const ringCircle = document.getElementById('progress-ring-circle');
+      if (ringCircle) {
+        const circ = 97.39;
+        ringCircle.style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
+        ringCircle.style.stroke = accent;
+      }
+      const ringWrap = document.getElementById('progress-ring-wrap');
+      if (ringWrap) ringWrap.title = `${pct}% complete (${doneSubs}/${totalSubs} subtopics · ${mCount}/${ALL_TOPICS.length} topics)`;
+
+      const todayEl = document.getElementById('daily-today-label');
+      const tDone = state.dailyLog[todayKey()] || 0;
+      if (todayEl) {
+        todayEl.textContent = `${tDone}/${state.dailyGoal}`;
+        todayEl.style.color = tDone >= state.dailyGoal ? '#4ade80' : '#f5b82e';
+      }
+      const streakEl = document.getElementById('daily-streak-label');
+      if (streakEl) {
+        const st = computeStreak();
+        streakEl.textContent = st > 0 ? `🔥 ${st}d streak` : '0d streak';
+      }
+      document.getElementById('saved-nav-count').textContent = sCount;
+    }
+
+    function populateCategoryDropdowns() {
+      const catSel = document.getElementById('filter-category');
+      DATA.categories.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.name;
+        opt.textContent = `${c.name} (${c.topics.length})`;
+        catSel.appendChild(opt);
+      });
+
+      const pyqSel = document.getElementById('pyq-cat-filter');
+      const pyqCats = [...new Set(DATA.pyq_bank.map(p => p.category))];
+      pyqCats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        pyqSel.appendChild(opt);
+      });
+    }
+
+    function normId(v) { return /^\d+$/.test(String(v)) ? Number(v) : String(v); }
+    function renderJumpList(filtered) {
+      const list = document.getElementById('sidebar-jump-list');
+      document.getElementById('visible-topic-count').textContent = filtered.length;
+      if (!filtered.length) {
+        list.innerHTML = '<div class="text-xs text-[#6b7280] py-3 text-center">No matching topics</div>';
+        return;
+      }
+      list.innerHTML = filtered.map(t => {
+        const active = t.id === state.selectedTopicId;
+        const done = !!state.mastered[t.id];
+        const saved = !!state.bookmarked[t.id];
+        return `<button type="button" data-jump-topic="${t.id}" class="w-full text-left px-2.5 py-1.5 rounded-lg border border-transparent text-[14px] flex items-center gap-2 hover:bg-[#1a1e26] transition ${active ? 'topic-jump-active' : 'text-[#c9ced6]'}">
+          <span class="font-mono text-[#6b7280] w-5 shrink-0">${t.id}.</span>
+          <span class="flex-1 truncate ${done ? 'line-through opacity-60' : ''}">${esc(t.title)}</span>
+          ${saved ? '<span class="text-[#f5b82e]">★</span>' : ''}
+          ${done ? '<span class="text-[#22c55e] font-bold">✓</span>' : `<span class="text-[10px] font-mono text-[#6b7280]">${t.priority}</span>`}
+        </button>`;
+      }).join('');
+
+      list.querySelectorAll('[data-jump-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = normId(btn.dataset.jumpTopic);
+          state.selectedTopicId = id;
+          if (window.innerWidth < 1024) {
+            document.getElementById('left-sidebar').classList.add('hidden');
+          }
+          if (state.activeTab !== 'notes') {
+            switchTab('notes');
+          }
+          if (state.viewMode === 'all') {
+            renderJumpList(filtered);
+            const el = document.getElementById('topic-card-' + id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            renderNotesTab();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    function renderTopicCard(t, q, showPrevNext) {
+      const done = !!state.mastered[t.id];
+      const saved = !!state.bookmarked[t.id];
+      const idx = ALL_TOPICS.findIndex(x => x.id === t.id);
+      const prev = idx > 0 ? ALL_TOPICS[idx - 1] : null;
+      const next = idx < ALL_TOPICS.length - 1 ? ALL_TOPICS[idx + 1] : null;
+
+      let sectionsHtml = '';
+      let subDoneCount = 0;
+      t.sections.forEach((sec, sIdx) => {
+        const subKey = `${t.id}::${sIdx}`;
+        const subDone = !!state.subtopicDone[subKey];
+        const subCollapsed = !!state.subtopicCollapsed[subKey];
+        const subHidden = !!state.hiddenSubtopics[subKey] || state.hideAllData;
+        if (subDone) subDoneCount++;
+
+        let itemsHtml = '';
+        let openList = false;
+        const closeList = () => { if (openList) { itemsHtml += '</ol>'; openList = false; } };
+        let bulletNum = 1;
+
+        sec.items.forEach((it, iIdx) => {
+          const bKey = `${t.id}::${sIdx}::${iIdx}`;
+          const isMasked = subHidden || !!state.hiddenBullets[bKey];
+
+          if (it.type === 'bullet') {
+            if (!openList) {
+              itemsHtml += '<ol class="space-y-2.5 list-none pl-0">';
+              openList = true;
+            }
+            const bodyHtml = isMasked ? formatMaskedText(it.text, q) : formatRichText(it.text, q);
+            itemsHtml += `<li class="flex items-start gap-2.5 text-[16px] sm:text-[17px] leading-relaxed text-[#e9ecf2] group ${state.highlights[bKey] === 'yellow' ? 'sent-hl-yellow' : (state.highlights[bKey] === 'green' ? 'sent-hl-green' : '')}">
+              <span class="font-bold text-[#f5b82e] font-mono text-sm mt-0.5 w-6 shrink-0">${bulletNum}.</span>
+              <span class="min-w-0 flex-1">${bodyHtml}</span>
+              <div class="flex items-center gap-1 mt-0.5 shrink-0 no-print">
+                <button type="button" class="hl-btn ${state.highlights[bKey] === 'yellow' ? 'active-yellow' : ''}" data-hl-bullet="${bKey}" data-hl-color="yellow" title="Highlight yellow" aria-label="Highlight yellow">🟡</button>
+                <button type="button" class="hl-btn ${state.highlights[bKey] === 'green' ? 'active-green' : ''}" data-hl-bullet="${bKey}" data-hl-color="green" title="Highlight green" aria-label="Highlight green">🟩</button>
+                <button type="button" class="eye-btn ${state.savedBullets[bKey] ? 'active' : ''}" data-star-bullet="${bKey}" title="${state.savedBullets[bKey] ? 'Remove from Saved' : 'Star statement for revision'}" aria-label="Star statement">${state.savedBullets[bKey] ? '★' : '☆'}</button>
+                <button type="button" class="eye-btn ${isMasked ? 'active' : ''}" data-toggle-bullet="${bKey}" title="${isMasked ? 'Show key data' : 'Hide key data of this sentence'}" aria-label="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
+              </div>
+            </li>`;
+            bulletNum++;
+          } else if (it.type === 'alert') {
+            closeList();
+            const alertTxt = (isMasked ? formatMaskedText(it.text, q) : highlight(it.text, q)).replace(/^Do not confuse:/i, '<strong class="font-bold text-[#f87171]">Do not confuse:</strong>');
+            itemsHtml += `<div class="rounded-xl border-l-4 border-[#ef4444] bg-[#ef4444]/10 px-4 py-3 text-[15px] sm:text-[16px] leading-relaxed text-[#fee2e2] flex items-start gap-2.5">
+              <div class="flex-1 min-w-0">${alertTxt}</div>
+              <div class="flex items-center gap-1 shrink-0 no-print">
+                <button type="button" class="eye-btn ${state.savedBullets[bKey] ? 'active' : ''}" data-star-bullet="${bKey}" title="${state.savedBullets[bKey] ? 'Remove from Saved' : 'Star alert for revision'}" aria-label="Star alert">${state.savedBullets[bKey] ? '★' : '☆'}</button>
+                <button type="button" class="eye-btn ${isMasked ? 'active' : ''}" data-toggle-bullet="${bKey}" title="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
+              </div>
+            </div>`;
+          } else if (it.type === 'table') {
+            closeList();
+            itemsHtml += `<div class="overflow-x-auto scroll-thin rounded-xl border border-[#2f3542] bg-[#0f1218] shadow-inner">
+              <table class="w-full min-w-[560px] text-sm sm:text-[15px] text-left border-collapse">
+                <thead class="bg-[#1b1f29] border-b-2 border-[#f5b82e]/50">
+                  <tr class="divide-x divide-[#262b36]">${it.headers.map((h, hi) => `<th class="py-2.5 px-3.5 font-bold text-[#f5b82e] align-bottom ${hi === 0 ? 'min-w-[145px]' : 'min-w-[160px]'}">${highlight(h, q)}</th>`).join('')}</tr>
+                </thead>
+                <tbody class="divide-y divide-[#222733]">
+                  ${it.rows.map(r => `<tr class="divide-x divide-[#1c202a] even:bg-[#141720] hover:bg-[#1c212c] transition">${r.map((cell, ci) => `<td class="py-2.5 px-3.5 align-top leading-relaxed ${ci === 0 ? 'font-semibold text-white min-w-[145px]' : 'text-[#dde2ea]'}">${(isMasked && ci > 0) ? formatMaskedText(cell, q) : formatRichText(cell, q)}</td>`).join('')}</tr>`).join('')}
+                </tbody>
+              </table>
+            </div>`;
+          }
+        });
+        closeList();
+
+        sectionsHtml += `<div class="space-y-3 rounded-xl border border-transparent ${subDone ? 'opacity-80' : ''}">
+          <div class="flex items-center justify-between gap-2 border-b border-[#252932] pb-2">
+            <label class="flex items-center gap-2.5 cursor-pointer min-w-0 flex-1 select-none">
+              <input type="checkbox" class="sub-check no-print" data-sub-check="${subKey}" ${subDone ? 'checked' : ''} />
+              <h3 class="text-sm sm:text-[15px] font-bold uppercase tracking-wider truncate ${subDone ? 'text-[#4ade80] line-through' : 'text-[#60a5fa]'}">${highlight(sec.heading, q)}</h3>
+              <span class="text-[11px] font-mono text-[#6b7280] shrink-0">(${sec.items.length})</span>
+            </label>
+            <div class="flex items-center gap-1.5 shrink-0 no-print">
+              <button type="button" class="eye-btn ${state.savedSubtopics[subKey] ? 'active' : ''}" data-star-sub="${subKey}" title="${state.savedSubtopics[subKey] ? 'Remove subtopic from Saved' : 'Star subtopic for revision'}" aria-label="Star subtopic">${state.savedSubtopics[subKey] ? '★' : '☆'}</button>
+              <button type="button" class="eye-btn ${subHidden ? 'active' : ''}" data-sub-hide="${subKey}" title="${subHidden ? 'Show key data in this subtopic' : 'Hide key data in this subtopic'}" aria-label="Toggle hide subtopic key data">${subHidden ? ICON_EYE_OFF : ICON_EYE}</button>
+              <button type="button" class="eye-btn" data-sub-collapse="${subKey}" title="${subCollapsed ? 'Expand subtopic' : 'Collapse subtopic'}" aria-label="Collapse subtopic">${ICON_CHEVRON(subCollapsed)}</button>
+            </div>
+          </div>
+          <div class="space-y-3 ${subCollapsed ? 'hidden' : ''}">${itemsHtml}</div>
+        </div>`;
+      });
+
+      const subPct = t.sections.length > 0 ? Math.round((subDoneCount / t.sections.length) * 100) : 0;
+      const subProgressPill = t.sections.length > 0
+        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold border ${subPct === 100 ? 'bg-[#22c55e]/20 border-[#22c55e]/50 text-[#4ade80]' : subPct > 0 ? 'bg-[#f5b82e]/15 border-[#f5b82e]/40 text-[#f5b82e]' : 'bg-[#0b0d11] border-[#2b303a] text-[#9ca3af]'}" title="Subtopics completed">${subDoneCount}/${t.sections.length} sub · ${subPct}%</span>`
+        : '';
+
+      return `<article id="topic-card-${t.id}" class="print-card rounded-2xl bg-[#161920] border border-[#252932] p-4 sm:p-6 space-y-5 shadow-lg shadow-black/20">
+        <!-- Elena-style Pill Header Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#f5b82e] text-[#111318]">${esc(t.category)}</span>
+            ${priorityPill(t.priority)}
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#0b0d11] border border-[#2b303a] text-[#d1d5db] font-mono">${t.questions} PYQs</span>
+            ${subProgressPill}
+            <span class="text-[11px] text-[#6b7280] font-mono">p.${t.page}</span>
+            ${priorityStars(t.priority)}
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <button type="button" data-timer-toggle class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full border border-[#f5b82e]/50 text-[#f5b82e] hover:bg-[#f5b82e]/10 transition">
+              <span>▷</span> <span class="card-timer-label">${timerRunning ? ('Pause ' + formatTime(getTimerSeconds())) : (getTimerSeconds() > 0 ? ('Resume ' + formatTime(getTimerSeconds())) : 'Start Timer')}</span>
+            </button>
+            <button type="button" data-master="${t.id}" title="${done ? 'Mark as not mastered' : 'Mark mastered'}" class="w-8 h-8 rounded-full border flex items-center justify-center text-xs transition ${done ? 'bg-[#22c55e]/20 border-[#22c55e] text-[#4ade80]' : 'bg-[#0b0d11] border-[#2b303a] text-[#9ca3af] hover:border-[#22c55e] hover:text-white'}">
+              ✓
+            </button>
+            <button type="button" data-bookmark="${t.id}" title="${saved ? 'Remove bookmark' : 'Save topic'}" class="w-8 h-8 rounded-full border flex items-center justify-center text-xs transition ${saved ? 'bg-[#f5b82e]/20 border-[#f5b82e] text-[#f5b82e]' : 'bg-[#0b0d11] border-[#2b303a] text-[#9ca3af] hover:border-[#f5b82e] hover:text-white'}">
+              ${saved ? '★' : '☆'}
+            </button>
+            <button type="button" data-toggle-note="${t.id}" title="My personal note for this topic" class="relative w-8 h-8 rounded-full border flex items-center justify-center text-xs transition ${state.noteOpen[t.id] || state.topicNotes[t.id] ? 'bg-[#1d4ed8]/20 border-[#60a5fa]/60 text-[#60a5fa]' : 'bg-[#0b0d11] border-[#2b303a] text-[#9ca3af] hover:border-[#60a5fa] hover:text-white'}">
+              ✎${state.topicNotes[t.id]?.trim() ? '<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#f5b82e]"></span>' : ''}
+            </button>
+          </div>
+        </div>
+
+        <!-- Signature Amber Divider Line -->
+        <div class="amber-line"></div>
+
+        <!-- Topic Heading -->
+        <div class="space-y-2.5">
+          <h2 class="text-xl sm:text-[23px] font-extrabold text-white leading-snug tracking-tight">
+            <span class="text-[#f5b82e] font-mono mr-1.5">${t.id}.</span>${highlight(t.title, q)}
+          </h2>
+          ${t.pyq_asks ? `<div class="rounded-xl bg-[#0e1016] border border-[#262b36] px-4 py-3 text-sm sm:text-[15px] leading-relaxed">
+            <span class="font-bold text-[#f5b82e]">PYQ asks: </span>
+            <span class="text-[#c9ced6]">${highlight(t.pyq_asks, q)}</span>
+          </div>` : ''}
+        </div>
+
+        <!-- Collapsible Personal Note Box (replaces PDF "Space for extra notes") -->
+        <div id="note-box-${t.id}" class="${state.noteOpen[t.id] ? '' : 'hidden'} rounded-xl border border-[#60a5fa]/35 bg-[#0e1016] p-3 space-y-2 no-print">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold uppercase tracking-wider text-[#60a5fa]">My Note · Auto-saved</span>
+            <span class="text-[#6b7280]" id="note-status-${t.id}">${state.topicNotes[t.id]?.trim() ? 'Saved locally' : 'Type extra points or mnemonics'}</span>
+          </div>
+          <textarea data-note-input="${t.id}" rows="3" placeholder="Add your own trick, mnemonic, or latest current affairs update for Topic ${t.id}..." class="w-full rounded-lg bg-[#0b0d11] border border-[#2b303a] text-sm sm:text-[15px] text-[#eef0f4] placeholder:text-[#6b7280] p-2.5 focus:outline-none focus:border-[#f5b82e] resize-y">${esc(state.topicNotes[t.id] || '')}</textarea>
+        </div>
+
+        <!-- Subsections -->
+        <div class="space-y-6">${sectionsHtml}</div>
+
+        ${showPrevNext ? `<div class="flex items-center justify-between gap-2 pt-4 border-t border-[#252932] text-xs no-print">
+          ${prev ? `<button type="button" data-jump-single="${prev.id}" class="px-3.5 py-2 rounded-xl border border-[#2b303a] bg-[#0e1016] text-[#d1d5db] hover:border-[#f5b82e] transition truncate max-w-[48%]">← ${prev.id}. ${esc(prev.title)}</button>` : '<span></span>'}
+          ${next ? `<button type="button" data-jump-single="${next.id}" class="px-3.5 py-2 rounded-xl border border-[#2b303a] bg-[#0e1016] text-[#d1d5db] hover:border-[#f5b82e] transition truncate max-w-[48%]">${next.id}. ${esc(next.title)} →</button>` : '<span></span>'}
+        </div>` : ''}
+      </article>`;
+    }
+
+    function bindCardActions(root) {
+      root.querySelectorAll('[data-timer-toggle]').forEach(btn => {
+        btn.addEventListener('click', toggleTimer);
+      });
+      root.querySelectorAll('[data-master]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = normId(btn.dataset.master);
+          const next = !state.mastered[id];
+          state.mastered[id] = next;
+          const topic = ALL_TOPICS.find(x => x.id === id);
+          if (topic) {
+            let delta = 0;
+            topic.sections.forEach((_, sIdx) => {
+              const sk = `${id}::${sIdx}`;
+              const prev = !!state.subtopicDone[sk];
+              if (prev !== next) {
+                delta += next ? 1 : -1;
+                state.subtopicDone[sk] = next;
+                state.subtopicCollapsed[sk] = next;
+              }
+            });
+            if (delta !== 0) recordDailySubtopic(delta);
+          }
+          persist();
+          updateProgressUI();
+          if (state.activeTab === 'notes') renderNotesTab();
+          if (state.activeTab === 'saved') renderSavedTab();
+        });
+      });
+      root.querySelectorAll('[data-bookmark]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = normId(btn.dataset.bookmark);
+          state.bookmarked[id] = !state.bookmarked[id];
+          persist();
+          updateProgressUI();
+          if (state.activeTab === 'notes') renderNotesTab();
+          if (state.activeTab === 'saved') renderSavedTab();
+        });
+      });
+      root.querySelectorAll('[data-jump-single]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedTopicId = normId(btn.dataset.jumpSingle);
+          renderNotesTab();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      root.querySelectorAll('[data-sub-check]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const key = cb.dataset.subCheck;
+          const prevVal = !!state.subtopicDone[key];
+          state.subtopicDone[key] = cb.checked;
+          state.subtopicCollapsed[key] = cb.checked;
+          if (prevVal !== cb.checked) recordDailySubtopic(cb.checked ? 1 : -1);
+          const tid = normId(key.split('::')[0]);
+          const topic = ALL_TOPICS.find(x => x.id === tid);
+          if (topic && topic.sections.length > 0) {
+            state.mastered[tid] = topic.sections.every((_, sIdx) => !!state.subtopicDone[`${tid}::${sIdx}`]);
+          }
+          persist();
+          updateProgressUI();
+          if (state.activeTab === 'notes') renderNotesTab();
+          if (state.activeTab === 'saved') renderSavedTab();
+        });
+      });
+      root.querySelectorAll('[data-sub-hide]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.subHide;
+          const nextVal = !state.hiddenSubtopics[key];
+          state.hiddenSubtopics[key] = nextVal;
+          // If unhiding subtopic, also clear per-bullet overrides inside it
+          if (!nextVal) {
+            Object.keys(state.hiddenBullets).forEach(bk => {
+              if (bk.startsWith(key + '::')) delete state.hiddenBullets[bk];
+            });
+          }
+          persist();
+          if (state.activeTab === 'notes') renderNotesTab();
+          if (state.activeTab === 'saved') renderSavedTab();
+        });
+      });
+      root.querySelectorAll('[data-sub-collapse]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.subCollapse;
+          state.subtopicCollapsed[key] = !state.subtopicCollapsed[key];
+          persist();
+          if (state.activeTab === 'notes') renderNotesTab();
+          if (state.activeTab === 'saved') renderSavedTab();
+        });
+      });
+      root.querySelectorAll('[data-star-sub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.starSub;
+          state.savedSubtopics[key] = !state.savedSubtopics[key];
+          if (!state.savedSubtopics[key]) delete state.savedSubtopics[key];
+          persist();
+          updateProgressUI();
+          if (state.activeTab === 'notes') renderNotesTab();
+          if (state.activeTab === 'saved') renderSavedTab();
+        });
+      });
+      root.querySelectorAll('[data-star-bullet]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.starBullet;
+          state.savedBullets[key] = !state.savedBullets[key];
+          if (!state.savedBullets[key]) delete state.savedBullets[key];
+          persist();
+          updateProgressUI();
+          if (state.activeTab === 'notes') renderNotesTab();
+          if (state.activeTab === 'saved') renderSavedTab();
+        });
+      });
+      root.querySelectorAll('[data-toggle-bullet]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.toggleBullet;
+          state.hiddenBullets[key] = !state.hiddenBullets[key];
+          persist();
+          if (state.activeTab === 'notes') renderNotesTab();
+          if (state.activeTab === 'saved') renderSavedTab();
+        });
+      });
+      root.querySelectorAll('[data-cloze]').forEach(span => {
+        span.addEventListener('click', (e) => {
+          e.stopPropagation();
+          span.classList.toggle('revealed');
+        });
+      });
+      root.querySelectorAll('[data-toggle-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = normId(btn.dataset.toggleNote);
+          state.noteOpen[id] = !state.noteOpen[id];
+          const box = document.getElementById('note-box-' + id);
+          if (box) {
+            box.classList.toggle('hidden', !state.noteOpen[id]);
+            if (state.noteOpen[id]) {
+              const ta = box.querySelector('textarea');
+              if (ta) ta.focus();
+            }
+          }
+        });
+      });
+      root.querySelectorAll('[data-note-input]').forEach(ta => {
+        ta.addEventListener('input', () => {
+          const id = normId(ta.dataset.noteInput);
+          state.topicNotes[id] = ta.value;
+          persist();
+          const st = document.getElementById('note-status-' + id);
+          if (st) st.textContent = ta.value.trim() ? 'Saved ✓' : 'Empty';
+        });
+      });
+    }
+
+    function renderNotesTab() {
+      const q = state.search.trim();
+      const filtered = ALL_TOPICS.filter(topicMatches);
+      if (filtered.length && !filtered.some(t => t.id === state.selectedTopicId)) {
+        state.selectedTopicId = filtered[0].id;
+      }
+
+      renderJumpList(filtered);
+
+      const hasFilters = q || state.categoryFilter !== 'all' || state.priorityFilter !== 'all' || state.statusFilter !== 'all';
+      const banner = document.getElementById('search-banner');
+      if (hasFilters) {
+        banner.classList.remove('hidden');
+        document.getElementById('search-banner-text').innerHTML = `Showing <strong class="text-[#f5b82e]">${filtered.length}</strong> of 15 topics${q ? ` matching “${esc(q)}”` : ''}.`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const container = document.getElementById('notes-container');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="rounded-2xl bg-[#161920] border border-[#252932] p-10 text-center text-sm text-[#9ca3af]">No topics match your filters. Try clicking <strong class="text-[#f5b82e]">Reset filters</strong>.</div>`;
+        return;
+      }
+
+      const introBox = (!hasFilters && state.viewMode === 'all' && DATA.meta.intro_note)
+        ? `<div class="rounded-2xl bg-[#161920] border border-[#252932] px-5 py-3.5 text-sm sm:text-[15px] text-[#b4bac4] leading-relaxed flex flex-wrap items-start gap-2">
+            <span class="px-2 py-0.5 rounded bg-[#f5b82e]/15 text-[#f5b82e] font-bold text-[11px] shrink-0">PDF GUIDE</span>
+            <span class="flex-1 min-w-[200px]">${esc(DATA.meta.intro_note)}</span>
+          </div>`
+        : '';
+
+      if (state.viewMode === 'all') {
+        const ids = new Set(filtered.map(t => t.id));
+        let html = introBox;
+        DATA.categories.forEach(cat => {
+          const catTopics = cat.topics.filter(t => ids.has(t.id));
+          if (!catTopics.length) return;
+          const catQ = catTopics.reduce((a, t) => a + t.questions, 0);
+          html += `<div class="space-y-4">
+            <div class="flex items-center justify-between px-1 pt-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-5 rounded-full bg-[#f5b82e]"></span>
+                <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-wider text-white">${esc(cat.name)}</h2>
+              </div>
+              <span class="text-xs font-mono text-[#9ca3af]">${catTopics.length} topics · ${catQ} Q</span>
+            </div>
+            ${catTopics.map(t => renderTopicCard(t, q, false)).join('')}
+          </div>`;
+        });
+        container.innerHTML = html;
+      } else {
+        const topic = ALL_TOPICS.find(t => t.id === state.selectedTopicId) || filtered[0];
+        container.innerHTML = renderTopicCard(topic, q, true);
+      }
+
+      bindCardActions(container);
+    }
+
+    function renderOverviewTab() {
+      const s = DATA.meta.stats;
+      const kpis = [
+        { label: 'PYQ-Mapped Topics', value: s.topics, sub: `${s.categories} categories`, accent: '#f5b82e' },
+        { label: '2022–2025 Questions', value: s.total_pyq_q, sub: 'across 8 papers', accent: '#60a5fa' },
+        { label: 'Structured Facts', value: s.bullets, sub: `${s.tables} tables (${s.table_rows} rows)`, accent: '#4ade80' },
+        { label: 'Alerts & PYQ Bank', value: s.pyq_items, sub: `${s.alerts} trap alerts`, accent: '#f87171' },
+      ];
+      document.getElementById('kpi-cards').innerHTML = kpis.map(k => `
+        <div class="rounded-2xl bg-[#161920] border border-[#252932] p-4 space-y-1">
+          <div class="text-xs text-[#9ca3af]">${esc(k.label)}</div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums" style="color:${k.accent}">${k.value}</div>
+          <div class="text-[11px] text-[#6b7280]">${esc(k.sub)}</div>
+        </div>
+      `).join('');
+
+      const catStats = DATA.categories.map(c => ({
+        name: c.name,
+        topics: c.topics.length,
+        q: c.topics.reduce((a, t) => a + t.questions, 0),
+        firstId: c.topics[0]?.id || 1
+      })).sort((a, b) => b.q - a.q);
+      const maxQ = Math.max(...catStats.map(c => c.q), 1);
+
+      document.getElementById('weightage-bars').innerHTML = catStats.map(c => `
+        <button type="button" data-goto-topic="${c.firstId}" class="w-full text-left group">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="font-semibold text-[#e5e7eb] group-hover:text-[#f5b82e] transition">${esc(c.name)} <span class="text-[#6b7280] font-normal">(${c.topics})</span></span>
+            <span class="font-mono tabular-nums text-[#f5b82e] font-bold">${c.q} Q</span>
+          </div>
+          <div class="h-2 rounded-full bg-[#0b0d11] overflow-hidden border border-[#232730]">
+            <div class="h-full bg-[#f5b82e] rounded-full" style="width:${Math.round((c.q / maxQ) * 100)}%"></div>
+          </div>
+        </button>
+      `).join('');
+
+      const pCounts = ['A', 'B', 'C'].map(p => {
+        const list = ALL_TOPICS.filter(t => t.priority === p);
+        return {
+          p,
+          count: list.length,
+          qSum: list.reduce((a, t) => a + t.questions, 0),
+          mastered: list.filter(t => state.mastered[t.id]).length
+        };
+      });
+      const pDesc = {
+        A: 'Highest ROI — revise first & multiple times',
+        B: 'Core scoring — cover after Priority A',
+        C: 'Low frequency — quick skim before exam'
+      };
+      document.getElementById('priority-summary').innerHTML = pCounts.map(pc => `
+        <div class="rounded-xl bg-[#0e1016] border border-[#252932] p-3.5 flex items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              ${priorityPill(pc.p)}
+              <span class="text-sm font-bold text-white">${pc.count} topics</span>
+              ${priorityStars(pc.p)}
+            </div>
+            <p class="text-xs text-[#9ca3af]">${pDesc[pc.p]}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-mono font-bold text-sm text-[#f5b82e]">${pc.qSum} Q</div>
+            <div class="text-[11px] text-[#6b7280]">${pc.mastered}/${pc.count} done</div>
+          </div>
+        </div>
+      `).join('');
+
+      const pRank = { A: 0, B: 1, C: 2 };
+      const sorted = [...ALL_TOPICS].sort((a, b) => {
+        if (state.sortBy === 'questions') return b.questions - a.questions || a.id - b.id;
+        if (state.sortBy === 'priority') return pRank[a.priority] - pRank[b.priority] || b.questions - a.questions;
+        return a.id - b.id;
+      });
+      document.getElementById('topic-index-tbody').innerHTML = sorted.map(t => `
+        <tr class="hover:bg-[#1c2029] cursor-pointer transition" data-goto-topic="${t.id}">
+          <td class="py-2.5 pr-3 font-mono text-[#6b7280]">${t.id}</td>
+          <td class="py-2.5 pr-3 font-semibold text-white">${esc(t.title)}</td>
+          <td class="py-2.5 pr-3 text-[#9ca3af] whitespace-nowrap">${esc(t.category)}</td>
+          <td class="py-2.5 pr-3">${priorityPill(t.priority)}</td>
+          <td class="py-2.5 pr-3 text-right font-mono font-bold text-[#f5b82e]">${t.questions}</td>
+          <td class="py-2.5 pl-2 text-center">${state.mastered[t.id] ? '<span class="text-[#22c55e] font-bold">✓</span>' : '<span class="text-[#4b5563]">○</span>'}</td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('[data-goto-topic]').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = normId(el.dataset.gotoTopic);
+          state.selectedTopicId = id;
+          state.categoryFilter = 'all';
+          state.priorityFilter = 'all';
+          state.statusFilter = 'all';
+          syncSidebarDropdowns();
+          switchTab('notes');
+          if (state.viewMode === 'all') {
+            setTimeout(() => {
+              const target = document.getElementById('topic-card-' + id);
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          }
+        });
+      });
+    }
+
+    function renderAlertsTab() {
+      const q = state.search.trim().toLowerCase();
+      const alerts = [];
+      ALL_TOPICS.forEach(t => {
+        t.sections.forEach(s => {
+          s.items.forEach(it => {
+            if (it.type === 'alert') {
+              if (!q || it.text.toLowerCase().includes(q) || t.title.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)) {
+                alerts.push({ topic: t, section: s.heading, text: it.text });
+              }
+            }
+          });
+        });
+      });
+      document.getElementById('alerts-badge-text').textContent = `${alerts.length} Clarifications`;
+      const grid = document.getElementById('alerts-grid');
+      if (!alerts.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-2xl bg-[#161920] border border-[#252932] p-8 text-center text-sm text-[#9ca3af]">No alerts match “${esc(state.search)}”.</div>`;
+        return;
+      }
+      grid.innerHTML = alerts.map(a => `
+        <div class="rounded-2xl bg-[#161920] border border-[#252932] border-l-4 border-l-[#ef4444] p-4 flex flex-col justify-between gap-3">
+          <p class="text-base leading-relaxed text-[#f3f4f6]">${highlight(a.text, state.search.trim()).replace(/^Do not confuse:/i, '<strong class="font-bold text-[#f87171]">Do not confuse:</strong>')}</p>
+          <div class="flex items-center justify-between gap-2 text-xs pt-2 border-t border-[#252932]">
+            <span class="text-[#9ca3af] truncate">${esc(a.topic.category)} · ${esc(a.section)}</span>
+            <button type="button" data-alert-jump="${a.topic.id}" class="text-[#f5b82e] font-semibold hover:underline shrink-0">Topic ${a.topic.id} →</button>
+          </div>
+        </div>
+      `).join('');
+      grid.querySelectorAll('[data-alert-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = normId(btn.dataset.alertJump);
+          state.selectedTopicId = id;
+          switchTab('notes');
+          if (state.viewMode === 'all') {
+            setTimeout(() => {
+              const el = document.getElementById('topic-card-' + id);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          }
+        });
+      });
+    }
+
+    let pyqOrder = DATA.pyq_bank.map((_, i) => i);
+    function shufflePyqOrder() {
+      for (let i = pyqOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pyqOrder[i], pyqOrder[j]] = [pyqOrder[j], pyqOrder[i]];
+      }
+    }
+
+    function renderPyqTab() {
+      const q = state.search.trim().toLowerCase();
+      let items = pyqOrder.map(idx => ({ ...DATA.pyq_bank[idx], idx })).filter(it => {
+        if (state.pyqCat !== 'all' && it.category !== state.pyqCat) return false;
+        if (q && !it.q.toLowerCase().includes(q) && !it.a.toLowerCase().includes(q) && !it.category.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (state.pyqSprintMode) items = items.slice(0, 10);
+
+      document.getElementById('pyq-shown-label').textContent = `${items.length} question${items.length === 1 ? '' : 's'}`;
+      document.getElementById('pyq-sprint-badge').classList.toggle('hidden', !state.pyqSprintMode);
+      document.getElementById('pyq-exit-sprint').classList.toggle('hidden', !state.pyqSprintMode);
+      document.getElementById('pyq-quiz-toggle').textContent = state.pyqQuizMode ? 'Show Answers' : 'Hide Answers (Flashcards)';
+      document.getElementById('pyq-reveal-all').classList.toggle('hidden', !state.pyqQuizMode);
+
+      const grid = document.getElementById('pyq-grid');
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-2xl bg-[#161920] border border-[#252932] p-8 text-center text-sm text-[#9ca3af]">No past questions match your filter.</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(it => {
+        const hidden = state.pyqQuizMode && !state.revealedPyq[it.idx];
+        return `<div class="rounded-2xl bg-[#161920] border border-[#252932] p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded-full font-bold bg-[#f5b82e]/15 text-[#f5b82e]">${esc(it.category)}</span>
+              <span class="flex items-center gap-1.5 text-[#6b7280] font-mono">
+                ${it.exam ? '<span class="px-1.5 py-0.5 rounded bg-[#1d4ed8]/25 text-[#60a5fa] font-sans font-semibold text-[10px]">' + esc(it.exam) + '</span>' : ''}
+                #${it.idx + 1}
+              </span>
+            </div>
+            <p class="text-base font-semibold text-white leading-snug">${highlight(it.q, state.search.trim())}</p>
+          </div>
+          ${hidden
+            ? `<button type="button" data-reveal="${it.idx}" class="w-full py-2 rounded-xl bg-[#f5b82e]/15 border border-[#f5b82e]/40 text-[#f5b82e] font-bold text-xs hover:bg-[#f5b82e]/25 transition">Tap to Reveal Answer</button>`
+            : `<div class="rounded-xl bg-[#0b0d11] border border-[#22c55e]/35 px-3.5 py-2.5 text-base font-bold text-[#4ade80]">${highlight(it.a, state.search.trim())}</div>`
+          }
+        </div>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-reveal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.revealedPyq[btn.dataset.reveal] = true;
+          renderPyqTab();
+        });
+      });
+    }
+
+    function renderSavedTab() {
+      const q = state.search.trim();
+      const ql = q.toLowerCase();
+      const topicMap = new Map(ALL_TOPICS.map(t => [t.id, t]));
+
+      const savedTopics = ALL_TOPICS.filter(t => state.bookmarked[t.id] && (!ql || t.title.toLowerCase().includes(ql) || t.category.toLowerCase().includes(ql)));
+
+      const savedSubEntries = [];
+      Object.keys(state.savedSubtopics).forEach(subKey => {
+        if (!state.savedSubtopics[subKey]) return;
+        const [tidStr, sIdxStr] = subKey.split('::');
+        const t = topicMap.get(normId(tidStr));
+        const sIdx = Number(sIdxStr);
+        if (!t || !t.sections[sIdx]) return;
+        const sec = t.sections[sIdx];
+        if (ql && !sec.heading.toLowerCase().includes(ql) && !t.title.toLowerCase().includes(ql) && !sec.items.some(it => (it.text || '').toLowerCase().includes(ql))) return;
+        savedSubEntries.push({ subKey, topic: t, sIdx, sec });
+      });
+
+      const savedBulletEntries = [];
+      Object.keys(state.savedBullets).forEach(bKey => {
+        if (!state.savedBullets[bKey]) return;
+        const [tidStr, sIdxStr, iIdxStr] = bKey.split('::');
+        const t = topicMap.get(normId(tidStr));
+        const sIdx = Number(sIdxStr);
+        const iIdx = Number(iIdxStr);
+        if (!t || !t.sections[sIdx] || !t.sections[sIdx].items[iIdx]) return;
+        const sec = t.sections[sIdx];
+        const it = sec.items[iIdx];
+        if (ql && !(it.text || '').toLowerCase().includes(ql) && !sec.heading.toLowerCase().includes(ql) && !t.title.toLowerCase().includes(ql)) return;
+        savedBulletEntries.push({ bKey, topic: t, sIdx, sec, it });
+      });
+
+      const totalSaved = savedTopics.length + savedSubEntries.length + savedBulletEntries.length;
+      document.getElementById('sf-all').textContent = totalSaved;
+      document.getElementById('sf-topics').textContent = savedTopics.length;
+      document.getElementById('sf-subs').textContent = savedSubEntries.length;
+      document.getElementById('sf-bullets').textContent = savedBulletEntries.length;
+      document.getElementById('saved-subtitle').textContent = `${savedTopics.length} topic${savedTopics.length === 1 ? '' : 's'} · ${savedSubEntries.length} subtopic${savedSubEntries.length === 1 ? '' : 's'} · ${savedBulletEntries.length} statement${savedBulletEntries.length === 1 ? '' : 's'}`;
+
+      document.querySelectorAll('.saved-f-btn').forEach(b => {
+        const active = b.dataset.savedFilter === state.savedFilter;
+        b.classList.toggle('nav-pill-active', active);
+        b.classList.toggle('text-[#9ca3af]', !active);
+      });
+
+      const container = document.getElementById('saved-container');
+      if (!totalSaved) {
+        container.innerHTML = `<div class="rounded-2xl bg-[#161920] border border-[#252932] p-10 text-center text-base text-[#9ca3af] leading-relaxed">
+          No saved items yet.<br/>Click the <span class="text-[#f5b82e] font-bold">☆</span> star icon on any <strong class="text-white">topic</strong>, <strong class="text-white">subtopic</strong>, or <strong class="text-white">statement</strong> in Notes to collect it here for quick revision.
+        </div>`;
+        return;
+      }
+
+      let html = '';
+
+      // 1. Saved Statements
+      if ((state.savedFilter === 'all' || state.savedFilter === 'statements') && savedBulletEntries.length) {
+        html += `<div class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-1.5 h-5 rounded-full bg-[#f5b82e]"></span>
+            <h3 class="text-base font-extrabold uppercase tracking-wider text-white">Starred Statements (${savedBulletEntries.length})</h3>
+          </div>
+          <div class="grid grid-cols-1 gap-3">
+            ${savedBulletEntries.map(e => {
+              const isMasked = state.hideAllData || !!state.hiddenBullets[e.bKey];
+              const isAlert = e.it.type === 'alert';
+              const body = isMasked ? formatMaskedText(e.it.text, q) : (isAlert ? highlight(e.it.text, q).replace(/^Do not confuse:/i, '<strong class="font-bold text-[#f87171]">Do not confuse:</strong>') : formatRichText(e.it.text, q));
+              return `<div class="rounded-2xl bg-[#161920] border border-[#252932] ${isAlert ? 'border-l-4 border-l-[#ef4444]' : ''} p-4 sm:p-5 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex flex-wrap items-center gap-2 min-w-0">
+                    <span class="px-2 py-0.5 rounded-full font-bold bg-[#f5b82e] text-[#111318]">${esc(e.topic.category)}</span>
+                    <button type="button" data-saved-jump="${e.topic.id}" class="text-[#60a5fa] hover:underline font-semibold truncate">Topic ${e.topic.id} · ${esc(e.sec.heading)} →</button>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0 no-print">
+                    <button type="button" class="eye-btn active" data-star-bullet="${e.bKey}" title="Remove from Saved">★</button>
+                    <button type="button" class="eye-btn ${isMasked ? 'active' : ''}" data-toggle-bullet="${e.bKey}" title="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
+                  </div>
+                </div>
+                <p class="text-[16px] sm:text-[17px] leading-relaxed ${isAlert ? 'text-[#fee2e2]' : 'text-[#e9ecf2]'}">${body}</p>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+
+      // 2. Saved Subtopics
+      if ((state.savedFilter === 'all' || state.savedFilter === 'subtopics') && savedSubEntries.length) {
+        html += `<div class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-1.5 h-5 rounded-full bg-[#60a5fa]"></span>
+            <h3 class="text-base font-extrabold uppercase tracking-wider text-white">Starred Subtopics (${savedSubEntries.length})</h3>
+          </div>
+          ${savedSubEntries.map(e => {
+            const subHidden = !!state.hiddenSubtopics[e.subKey] || state.hideAllData;
+            const itemsHtml = e.sec.items.map((it, iIdx) => {
+              const bKey = `${e.topic.id}::${e.sIdx}::${iIdx}`;
+              const isMasked = subHidden || !!state.hiddenBullets[bKey];
+              if (it.type === 'bullet') {
+                return `<li class="flex items-start gap-2.5 text-[16px] sm:text-[17px] leading-relaxed text-[#e9ecf2]">
+                  <span class="font-bold text-[#f5b82e] font-mono text-sm mt-0.5 w-6 shrink-0">${iIdx + 1}.</span>
+                  <span class="min-w-0 flex-1">${isMasked ? formatMaskedText(it.text, q) : formatRichText(it.text, q)}</span>
+                  <div class="flex items-center gap-1 mt-0.5 shrink-0 no-print">
+                    <button type="button" class="eye-btn ${state.savedBullets[bKey] ? 'active' : ''}" data-star-bullet="${bKey}" title="${state.savedBullets[bKey] ? 'Remove statement from Saved' : 'Star statement'}">${state.savedBullets[bKey] ? '★' : '☆'}</button>
+                    <button type="button" class="eye-btn ${isMasked ? 'active' : ''}" data-toggle-bullet="${bKey}" title="${isMasked ? 'Show key data' : 'Hide key data'}">${isMasked ? ICON_EYE_OFF : ICON_EYE}</button>
+                  </div>
+                </li>`;
+              } else if (it.type === 'alert') {
+                const alertTxt = (isMasked ? formatMaskedText(it.text, q) : highlight(it.text, q)).replace(/^Do not confuse:/i, '<strong class="font-bold text-[#f87171]">Do not confuse:</strong>');
+                return `<div class="rounded-xl border-l-4 border-[#ef4444] bg-[#ef4444]/10 px-4 py-3 text-[15px] sm:text-[16px] leading-relaxed text-[#fee2e2] flex items-start gap-2.5">
+                  <div class="flex-1 min-w-0">${alertTxt}</div>
+                  <button type="button" class="eye-btn active shrink-0 no-print" data-star-bullet="${bKey}" title="Star alert">${state.savedBullets[bKey] ? '★' : '☆'}</button>
+                </div>`;
+              } else if (it.type === 'table') {
+                return `<div class="overflow-x-auto scroll-thin rounded-xl border border-[#2f3542] bg-[#0f1218] shadow-inner">
+                  <table class="w-full min-w-[560px] text-sm sm:text-[15px] text-left border-collapse">
+                    <thead class="bg-[#1b1f29] border-b-2 border-[#f5b82e]/50">
+                      <tr class="divide-x divide-[#262b36]">${it.headers.map((h, hi) => `<th class="py-2.5 px-3.5 font-bold text-[#f5b82e] align-bottom ${hi === 0 ? 'min-w-[145px]' : 'min-w-[160px]'}">${highlight(h, q)}</th>`).join('')}</tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#222733]">
+                      ${it.rows.map(r => `<tr class="divide-x divide-[#1c202a] even:bg-[#141720] hover:bg-[#1c212c] transition">${r.map((cell, ci) => `<td class="py-2.5 px-3.5 align-top leading-relaxed ${ci === 0 ? 'font-semibold text-white min-w-[145px]' : 'text-[#dde2ea]'}">${(isMasked && ci > 0) ? formatMaskedText(cell, q) : formatRichText(cell, q)}</td>`).join('')}</tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>`;
+              }
+              return '';
+            }).join('');
+
+            return `<div class="rounded-2xl bg-[#161920] border border-[#252932] p-4 sm:p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#252932]">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f5b82e] text-[#111318]">${esc(e.topic.category)}</span>
+                  <h4 class="text-sm sm:text-[15px] font-bold uppercase tracking-wider text-[#60a5fa]">${highlight(e.sec.heading, q)}</h4>
+                  <button type="button" data-saved-jump="${e.topic.id}" class="text-xs text-[#9ca3af] hover:text-[#f5b82e] transition">from Topic ${e.topic.id} →</button>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 no-print">
+                  <button type="button" class="eye-btn active" data-star-sub="${e.subKey}" title="Remove subtopic from Saved">★</button>
+                  <button type="button" class="eye-btn ${subHidden ? 'active' : ''}" data-sub-hide="${e.subKey}" title="${subHidden ? 'Show key data' : 'Hide key data'}">${subHidden ? ICON_EYE_OFF : ICON_EYE}</button>
+                </div>
+              </div>
+              <ol class="space-y-2.5 list-none pl-0">${itemsHtml}</ol>
+            </div>`;
+          }).join('')}
+        </div>`;
+      }
+
+      // 3. Saved Topics
+      if ((state.savedFilter === 'all' || state.savedFilter === 'topics') && savedTopics.length) {
+        html += `<div class="space-y-3">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-1.5 h-5 rounded-full bg-[#22c55e]"></span>
+            <h3 class="text-base font-extrabold uppercase tracking-wider text-white">Starred Topics (${savedTopics.length})</h3>
+          </div>
+          ${savedTopics.map(t => renderTopicCard(t, q, false)).join('')}
+        </div>`;
+      }
+
+      if (!html) {
+        html = `<div class="rounded-2xl bg-[#161920] border border-[#252932] p-8 text-center text-sm text-[#9ca3af]">No saved items in this filter yet.</div>`;
+      }
+
+      container.innerHTML = html;
+      bindCardActions(container);
+      container.querySelectorAll('[data-saved-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = normId(btn.dataset.savedJump);
+          state.selectedTopicId = id;
+          state.categoryFilter = 'all';
+          state.priorityFilter = 'all';
+          state.statusFilter = 'all';
+          syncSidebarDropdowns();
+          switchTab('notes');
+          if (state.viewMode === 'all') {
+            setTimeout(() => {
+              const el = document.getElementById('topic-card-' + id);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          }
+        });
+      });
+    }
+
+    function syncSidebarDropdowns() {
+      document.getElementById('filter-view-mode').value = state.viewMode;
+      document.getElementById('filter-category').value = state.categoryFilter;
+      document.getElementById('filter-priority').value = state.priorityFilter;
+      document.getElementById('filter-status').value = state.statusFilter;
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle('nav-pill-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      ['notes', 'overview', 'alerts', 'pyq', 'saved'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      if (tab === 'notes') renderNotesTab();
+      if (tab === 'overview') renderOverviewTab();
+      if (tab === 'alerts') renderAlertsTab();
+      if (tab === 'pyq') renderPyqTab();
+      if (tab === 'saved') renderSavedTab();
+    }
+
+    // Event wiring
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.addEventListener('click', () => switchTab(b.dataset.tab));
+    });
+    document.getElementById('header-timer-btn').addEventListener('click', toggleTimer);
+    document.getElementById('header-timer-reset').addEventListener('click', resetTimer);
+    document.getElementById('mobile-filter-btn').addEventListener('click', () => {
+      document.getElementById('left-sidebar').classList.toggle('hidden');
+    });
+    document.getElementById('filter-view-mode').addEventListener('change', e => {
+      state.viewMode = e.target.value;
+      if (state.activeTab !== 'notes') switchTab('notes');
+      else renderNotesTab();
+    });
+    document.getElementById('filter-category').addEventListener('change', e => {
+      state.categoryFilter = e.target.value;
+      if (state.activeTab !== 'notes') switchTab('notes');
+      else renderNotesTab();
+    });
+    document.getElementById('filter-priority').addEventListener('change', e => {
+      state.priorityFilter = e.target.value;
+      if (state.activeTab !== 'notes') switchTab('notes');
+      else renderNotesTab();
+    });
+    document.getElementById('filter-status').addEventListener('change', e => {
+      state.statusFilter = e.target.value;
+      if (state.activeTab !== 'notes') switchTab('notes');
+      else renderNotesTab();
+    });
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      state.categoryFilter = 'all';
+      state.priorityFilter = 'all';
+      state.statusFilter = 'all';
+      state.search = '';
+      document.getElementById('global-search').value = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      syncSidebarDropdowns();
+      renderNotesTab();
+    });
+    document.getElementById('btn-toggle-all-hide').addEventListener('click', () => {
+      state.hideAllData = !state.hideAllData;
+      if (!state.hideAllData) {
+        state.hiddenSubtopics = {};
+        state.hiddenBullets = {};
+      }
+      persist();
+      document.getElementById('toggle-all-hide-label').textContent = state.hideAllData ? 'Show All Key Data' : 'Hide All Key Data';
+      if (state.activeTab === 'notes') renderNotesTab();
+      if (state.activeTab === 'saved') renderSavedTab();
+    });
+    document.getElementById('btn-start-sprint').addEventListener('click', () => {
+      shufflePyqOrder();
+      state.pyqSprintMode = true;
+      state.pyqQuizMode = true;
+      state.revealedPyq = {};
+      if (!timerRunning) toggleTimer();
+      switchTab('pyq');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const searchInput = document.getElementById('global-search');
+    const clearBtn = document.getElementById('clear-search');
+    let sTimer = null;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(sTimer);
+      sTimer = setTimeout(() => {
+        state.search = searchInput.value;
+        clearBtn.classList.toggle('hidden', !state.search);
+        if (state.activeTab === 'notes') renderNotesTab();
+        if (state.activeTab === 'alerts') renderAlertsTab();
+        if (state.activeTab === 'pyq') renderPyqTab();
+        if (state.activeTab === 'saved') renderSavedTab();
+      }, 120);
+    });
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.search = '';
+      clearBtn.classList.add('hidden');
+      switchTab(state.activeTab);
+    });
+
+    document.querySelectorAll('.sort-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.sortBy = btn.dataset.sort;
+        document.querySelectorAll('.sort-btn').forEach(b => b.classList.toggle('nav-pill-active', b === btn));
+        renderOverviewTab();
+      });
+    });
+
+    document.getElementById('pyq-cat-filter').addEventListener('change', e => {
+      state.pyqCat = e.target.value;
+      renderPyqTab();
+    });
+    document.getElementById('pyq-quiz-toggle').addEventListener('click', () => {
+      state.pyqQuizMode = !state.pyqQuizMode;
+      state.revealedPyq = {};
+      renderPyqTab();
+    });
+    document.getElementById('pyq-reveal-all').addEventListener('click', () => {
+      DATA.pyq_bank.forEach((_, i) => state.revealedPyq[i] = true);
+      renderPyqTab();
+    });
+    document.getElementById('pyq-shuffle').addEventListener('click', () => {
+      shufflePyqOrder();
+      renderPyqTab();
+    });
+    document.getElementById('pyq-exit-sprint').addEventListener('click', () => {
+      state.pyqSprintMode = false;
+      renderPyqTab();
+    });
+
+
+    // Backup Export / Import (progress + checkboxes + bookmarks + personal notes + streak)
+    document.getElementById('btn-export-data').addEventListener('click', () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        mastered: state.mastered,
+        bookmarked: state.bookmarked,
+        subtopicDone: state.subtopicDone,
+        subtopicCollapsed: state.subtopicCollapsed,
+        hiddenSubtopics: state.hiddenSubtopics,
+        hiddenBullets: state.hiddenBullets,
+        topicNotes: state.topicNotes,
+        dailyLog: state.dailyLog,
+        dailyGoal: state.dailyGoal
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mnotes-chemistry-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById('input-import-data').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          ['mastered', 'bookmarked', 'savedSubtopics', 'savedBullets', 'subtopicDone', 'subtopicCollapsed', 'hiddenSubtopics', 'hiddenBullets', 'topicNotes', 'dailyLog'].forEach(k => {
+            if (parsed[k] && typeof parsed[k] === 'object') state[k] = parsed[k];
+          });
+          if (typeof parsed.dailyGoal === 'number') state.dailyGoal = parsed.dailyGoal;
+          persist();
+          updateProgressUI();
+          switchTab(state.activeTab);
+        } catch (_) {
+          alert('Invalid backup JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+
+    document.querySelectorAll('.saved-f-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.savedFilter = btn.dataset.savedFilter;
+        renderSavedTab();
+      });
+    });
+
+    // Init
+    populateCategoryDropdowns();
+    paintTimer();
+    document.getElementById('pyq-count').textContent = DATA.pyq_bank.length;
+    document.getElementById('alert-count').textContent = DATA.meta.stats.alerts;
+    updateProgressUI();
+    renderNotesTab();
+  
+    document.addEventListener('click', (e) => {
+      const hb = e.target.closest('[data-hl-bullet]');
+      if (!hb) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const key = hb.dataset.hlBullet;
+      const col = hb.dataset.hlColor;
+      if (!state.highlights) state.highlights = {};
+      const next = (state.highlights[key] === col) ? null : col;
+      if (next) state.highlights[key] = next;
+      else delete state.highlights[key];
+      // Instant DOM update (zero flicker)
+      const li = hb.closest('li');
+      if (li) {
+        li.classList.remove('sent-hl-yellow', 'sent-hl-green');
+        if (next === 'yellow') li.classList.add('sent-hl-yellow');
+        if (next === 'green') li.classList.add('sent-hl-green');
+        li.querySelectorAll('[data-hl-bullet]').forEach(b => {
+          b.classList.remove('active-yellow', 'active-green');
+          if (b.dataset.hlColor === next) b.classList.add(next === 'yellow' ? 'active-yellow' : 'active-green');
+        });
+      }
+      if (typeof persist === 'function') persist();
+    });
+
+  </script>
+</body>
+</html>

@@ -33,6 +33,7 @@
       { key: 'home', label: 'Home', ico: '🏠', href: '/' },
       { key: 'ca', label: 'CA', ico: '📰', href: '/bpsc/' },
       { key: 'bio', label: 'Bio', ico: '🧬', href: '/bpsc-biology/' },
+      { key: 'chem', label: 'Chem', ico: '⚗️', href: '/chemistry/' },
       { key: 'mh', label: 'History', ico: '🏛️', href: '/modern-history/' },
       { key: 'pol', label: 'Polity', ico: '⚖️', href: '/upsc/polity-static/' },
       { key: 'wm', label: 'War Mode', ico: '⚡', href: '/war-mode/' },
@@ -74,7 +75,7 @@
 
     // 3. Inject fixed thumb-friendly Mobile Bottom Navigation Bar (6 core routes)
     if (!document.querySelector('.mn-bottom-nav')) {
-      const bLinks = links.filter(l => l.key !== 'wm'); // War Mode stays 1 tap in top pill strip!
+      const bLinks = links.filter(l => l.key !== 'wm' && l.key !== 'chem'); // War Mode stays 1 tap in top pill strip!
       const bnav = document.createElement('nav');
       bnav.className = 'mn-bottom-nav';
       bnav.setAttribute('aria-label', 'Mobile navigation');
